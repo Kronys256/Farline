@@ -671,6 +671,8 @@ onBeforeUnmount(() => {
 });
 
 watch(marks, request);
+// A new interface language renames the countries.
+watch(countryNames, request);
 watch(() => connection.p2pOnly, request);
 watch(() => ui.focusRequest, frameCurrent);
 watch(

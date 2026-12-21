@@ -16,6 +16,7 @@ import {
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { LocalePreference, ThemePreference } from '@/backend';
+import { LANGUAGES } from '@/i18n';
 import { parseDnsList } from '@/lib/dns';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
@@ -76,11 +77,8 @@ const themes: { value: ThemePreference; label: string }[] = [
   { value: 'light', label: 'settings.themeLight' },
   { value: 'dark', label: 'settings.themeDark' },
 ];
-const locales: { value: LocalePreference; label: string }[] = [
-  { value: 'system', label: 'settings.languageSystem' },
-  { value: 'fr', label: 'Français' },
-  { value: 'en', label: 'English' },
-];
+// Each language is named in itself, so anyone can find theirs.
+const languages = LANGUAGES;
 </script>
 
 <template>
@@ -177,18 +175,16 @@ const locales: { value: LocalePreference; label: string }[] = [
             </div>
 
             <div class="setting">
-              <span id="locale-label">{{ t('settings.language') }}</span>
-              <RadioGroupRoot
-                class="segments"
-                aria-labelledby="locale-label"
-                orientation="horizontal"
-                :model-value="s.locale"
-                @update:model-value="(v) => store.update({ locale: v as LocalePreference })"
+              <label for="locale">{{ t('settings.language') }}</label>
+              <select
+                id="locale"
+                class="field select"
+                :value="s.locale"
+                @change="(e) => store.update({ locale: (e.target as HTMLSelectElement).value as LocalePreference })"
               >
-                <RadioGroupItem v-for="o in locales" :key="o.value" :value="o.value" class="segment">
-                  {{ o.value === 'system' ? t(o.label) : o.label }}
-                </RadioGroupItem>
-              </RadioGroupRoot>
+                <option value="system">{{ t('settings.languageSystem') }}</option>
+                <option v-for="l in languages" :key="l.code" :value="l.code" :lang="l.code">{{ l.name }}</option>
+              </select>
             </div>
           </section>
 
@@ -413,6 +409,15 @@ const locales: { value: LocalePreference; label: string }[] = [
 .sheet .segment[data-state='checked'] {
   background: var(--ink);
   color: var(--paper);
+}
+
+.sheet .select {
+  width: auto;
+  min-width: 11rem;
+  min-height: 30px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
 }
 
 .sheet .confirm {

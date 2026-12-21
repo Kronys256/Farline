@@ -7,6 +7,8 @@
  * (catalog.rs, model.rs) and crates/ipc (messages.rs).
  */
 
+import type { Locale } from '@/i18n';
+
 export type TunnelState =
   | 'disconnected'
   | 'connecting'
@@ -137,7 +139,8 @@ export interface ConnectOptions {
 }
 
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type LocalePreference = 'system' | 'fr' | 'en';
+/** `system`: the first Windows display language the app speaks, else English. */
+export type LocalePreference = 'system' | Locale;
 
 /** A place the user can save or come back to. */
 export type PlaceKey = `country:${number}` | `city:${number}` | `server:${number}`;
@@ -205,6 +208,8 @@ export interface Backend {
     minimize(): Promise<void>;
     toggleMaximize(): Promise<void>;
     close(): Promise<void>;
+    /** Theme of the window frame and its Mica backdrop; `null` follows Windows. */
+    setTheme(theme: 'light' | 'dark' | null): Promise<void>;
   };
 }
 

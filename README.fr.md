@@ -12,7 +12,7 @@ Un client Windows léger et libre qui se connecte aux serveurs NordVPN en WireGu
 - Une carte du monde : un clic sur une ville la choisit, un double-clic s'y connecte ou y bascule. Une liste des pays, avec drapeaux et filtre, fait de même.
 - Kill switch activé par défaut : rien ne sort du PC hors du tunnel, IPv6 compris, même pendant un changement de serveur ou après un plantage du tunnel.
 - DNS de Nord, ou un ou deux résolveurs publics de ton choix.
-- Favoris, lieux récents, filtre P2P, démarrage avec Windows, icône dans la zone de notification, thèmes clair et sombre, français et anglais.
+- Favoris, lieux récents, filtre P2P, démarrage avec Windows, icône dans la zone de notification, thème clair, sombre ou celui du système, en français, anglais, allemand, espagnol, italien et portugais du Brésil (la langue de Windows par défaut).
 - Aucune télémétrie. Les seuls appels réseau vont à l'API NordVPN (liste des serveurs, recommandations, ta clé WireGuard, ton IP publique).
 
 ## Prérequis

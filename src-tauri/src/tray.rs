@@ -17,21 +17,37 @@ const ICON_ON: &[u8] = include_bytes!("../icons/tray-on.png");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Lang {
-    Fr,
     En,
+    Fr,
+    De,
+    Es,
+    It,
+    Pt,
 }
 
 impl Lang {
+    /// The language of the window: the chosen one, or else the first Windows
+    /// display language the app speaks, or else English.
     fn of(settings: &Settings) -> Self {
-        let tag = match settings.locale.as_str() {
-            "system" => sys_locale::get_locale().unwrap_or_default(),
-            other => other.to_owned(),
-        };
-        if tag.to_ascii_lowercase().starts_with("fr") {
-            Self::Fr
-        } else {
-            Self::En
+        if settings.locale != "system" {
+            return Self::from_tag(&settings.locale).unwrap_or(Self::En);
         }
+        sys_locale::get_locales()
+            .find_map(|tag| Self::from_tag(&tag))
+            .unwrap_or(Self::En)
+    }
+
+    fn from_tag(tag: &str) -> Option<Self> {
+        let base = tag.split(['-', '_']).next()?.to_ascii_lowercase();
+        Some(match base.as_str() {
+            "en" => Self::En,
+            "fr" => Self::Fr,
+            "de" => Self::De,
+            "es" => Self::Es,
+            "it" => Self::It,
+            "pt" => Self::Pt,
+            _ => return None,
+        })
     }
 }
 
@@ -45,39 +61,129 @@ enum Text {
     NoService,
 }
 
+/// The menu texts, the same words as the window (`ui/src/i18n`).
 fn text(lang: Lang, t: Text) -> &'static str {
-    match (lang, t) {
-        (Lang::Fr, Text::Show) => "Afficher",
-        (Lang::Fr, Text::Quit) => "Quitter",
-        (Lang::Fr, Text::Connect) => "Connexion rapide",
-        (Lang::Fr, Text::Disconnect) => "Couper",
-        (Lang::Fr, Text::Cancel) => "Annuler",
-        (Lang::Fr, Text::NoService) => "Service arrêté",
-        (Lang::En, Text::Show) => "Show",
-        (Lang::En, Text::Quit) => "Quit",
-        (Lang::En, Text::Connect) => "Quick connect",
-        (Lang::En, Text::Disconnect) => "Disconnect",
-        (Lang::En, Text::Cancel) => "Cancel",
-        (Lang::En, Text::NoService) => "Service stopped",
+    use Text::{Cancel, Connect, Disconnect, NoService, Quit, Show};
+    let [show, quit, connect, disconnect, cancel, no_service] = match lang {
+        Lang::En => [
+            "Show",
+            "Quit",
+            "Quick connect",
+            "Disconnect",
+            "Cancel",
+            "Service stopped",
+        ],
+        Lang::Fr => [
+            "Afficher",
+            "Quitter",
+            "Connexion rapide",
+            "Couper",
+            "Annuler",
+            "Service arrêté",
+        ],
+        Lang::De => [
+            "Anzeigen",
+            "Beenden",
+            "Schnellverbindung",
+            "Trennen",
+            "Abbrechen",
+            "Dienst gestoppt",
+        ],
+        Lang::Es => [
+            "Mostrar",
+            "Salir",
+            "Conexión rápida",
+            "Desconectar",
+            "Cancelar",
+            "Servicio detenido",
+        ],
+        Lang::It => [
+            "Mostra",
+            "Esci",
+            "Connessione rapida",
+            "Disconnetti",
+            "Annulla",
+            "Servizio arrestato",
+        ],
+        Lang::Pt => [
+            "Mostrar",
+            "Sair",
+            "Conexão rápida",
+            "Desconectar",
+            "Cancelar",
+            "Serviço parado",
+        ],
+    };
+    match t {
+        Show => show,
+        Quit => quit,
+        Connect => connect,
+        Disconnect => disconnect,
+        Cancel => cancel,
+        NoService => no_service,
     }
 }
 
 /// The state word, the same as in the window (`state.*` in the UI strings).
 fn state_word(lang: Lang, state: TunnelState) -> &'static str {
-    match (lang, state) {
-        (Lang::Fr, TunnelState::Disconnected) => "Non protégé",
-        (Lang::Fr, TunnelState::Connecting) => "En route",
-        (Lang::Fr, TunnelState::Connected) => "Protégé",
-        (Lang::Fr, TunnelState::Reconnecting) => "Reconnexion",
-        (Lang::Fr, TunnelState::Disconnecting) => "Déconnexion",
-        (Lang::Fr, TunnelState::Error) => "Interrompu",
-        (Lang::En, TunnelState::Disconnected) => "Unprotected",
-        (Lang::En, TunnelState::Connecting) => "Under way",
-        (Lang::En, TunnelState::Connected) => "Protected",
-        (Lang::En, TunnelState::Reconnecting) => "Reconnecting",
-        (Lang::En, TunnelState::Disconnecting) => "Disconnecting",
-        (Lang::En, TunnelState::Error) => "Interrupted",
-    }
+    let words = match lang {
+        Lang::En => [
+            "Unprotected",
+            "Under way",
+            "Protected",
+            "Reconnecting",
+            "Disconnecting",
+            "Interrupted",
+        ],
+        Lang::Fr => [
+            "Non protégé",
+            "En route",
+            "Protégé",
+            "Reconnexion",
+            "Déconnexion",
+            "Interrompu",
+        ],
+        Lang::De => [
+            "Ungeschützt",
+            "Unterwegs",
+            "Geschützt",
+            "Neu verbinden",
+            "Trennen",
+            "Unterbrochen",
+        ],
+        Lang::Es => [
+            "Sin protección",
+            "En camino",
+            "Protegido",
+            "Reconectando",
+            "Desconectando",
+            "Interrumpido",
+        ],
+        Lang::It => [
+            "Non protetto",
+            "In viaggio",
+            "Protetto",
+            "Riconnessione",
+            "Disconnessione",
+            "Interrotto",
+        ],
+        Lang::Pt => [
+            "Desprotegido",
+            "A caminho",
+            "Protegido",
+            "Reconectando",
+            "Desconectando",
+            "Interrompido",
+        ],
+    };
+    words[match state {
+        TunnelState::Disconnected => 0,
+        TunnelState::Connecting => 1,
+        TunnelState::Connected => 2,
+        TunnelState::Reconnecting => 3,
+        TunnelState::Disconnecting => 4,
+        TunnelState::Error => 5,
+    }]
 }
 
 #[derive(Debug)]

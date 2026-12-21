@@ -16,7 +16,8 @@ First public preview.
 - Search by country, city or server name (`fr1282`), favourites and recent places, P2P filter.
 - Kill switch on by default, kept during server switches and after a tunnel crash; IPv6 blocked while connected.
 - Nord DNS or custom public resolvers.
-- Tray icon, start with Windows, light and dark themes, English and French.
+- Tray icon, start with Windows, light, dark or system theme.
+- English, French, German, Spanish, Italian and Brazilian Portuguese; the Windows display language by default, English otherwise.
 - Detection of the official NordVPN app: Farline refuses to connect while it is connected, and never touches it.
 - Installer that sets up the background service, and removes it with everything it created on uninstall.
 

@@ -242,6 +242,7 @@ export function createMockBackend(options: MockOptions = {}): Backend {
       async minimize() {},
       async toggleMaximize() {},
       async close() {},
+      async setTheme() {},
     },
   };
 }

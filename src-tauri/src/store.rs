@@ -12,6 +12,9 @@ use serde::{Deserialize, Serialize};
 pub const CATALOG_TTL: Duration = Duration::from_secs(3600);
 const MAX_PLACES: usize = 64;
 
+/// The interface languages (`ui/src/i18n/index.ts`), besides `system`.
+pub const LOCALES: [&str; 6] = ["en", "fr", "de", "es", "it", "pt"];
+
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct Coordinates {
     pub latitude: f64,
@@ -72,7 +75,7 @@ impl Settings {
         if !matches!(self.theme.as_str(), "system" | "light" | "dark") {
             return Err(SettingsError::Invalid("theme"));
         }
-        if !matches!(self.locale.as_str(), "system" | "fr" | "en") {
+        if self.locale != "system" && !LOCALES.contains(&self.locale.as_str()) {
             return Err(SettingsError::Invalid("locale"));
         }
         for list in [&self.favorites, &self.recents] {
@@ -197,6 +200,16 @@ mod tests {
             ..Settings::default()
         };
         assert!(s.validate().is_err());
+        s = Settings {
+            locale: "xx".into(),
+            ..Settings::default()
+        };
+        assert!(s.validate().is_err());
+        s = Settings {
+            locale: "pt".into(),
+            ..Settings::default()
+        };
+        assert!(s.validate().is_ok());
         s = Settings {
             favorites: vec!["file:C:/x".into()],
             ..Settings::default()

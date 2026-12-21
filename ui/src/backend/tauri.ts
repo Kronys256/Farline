@@ -57,6 +57,7 @@ export function createTauriBackend(): Backend {
       minimize: () => win.minimize(),
       toggleMaximize: () => win.toggleMaximize(),
       close: () => win.close(),
+      setTheme: (theme) => win.setTheme(theme),
     },
   };
 }

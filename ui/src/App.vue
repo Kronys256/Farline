@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import MapView from '@/components/MapView.vue';
 import NoticeBanner from '@/components/NoticeBanner.vue';
@@ -8,7 +8,8 @@ import PlaceBar from '@/components/PlaceBar.vue';
 import SettingsSheet from '@/components/SettingsSheet.vue';
 import StatusPanel from '@/components/StatusPanel.vue';
 import TitleBar from '@/components/TitleBar.vue';
-import { resolveLocale, setLocale, type Locale } from '@/i18n';
+import { useBackend } from '@/backend/instance';
+import { isLocale, resolveLocale, setLocale } from '@/i18n';
 import { useConnection } from '@/stores/connection';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
@@ -39,10 +40,15 @@ watchEffect(() => {
   document.documentElement.dataset.theme = theme.value;
 });
 
+// The Mica backdrop and the window frame follow the chosen theme, not only Windows'.
+watch(
+  () => settings.settings.theme,
+  (pref) => void useBackend().window.setTheme(pref === 'system' ? null : pref).catch(() => {}),
+  { immediate: true },
+);
+
 watchEffect(() => {
-  const locale: Locale =
-    forcedLocale === 'fr' || forcedLocale === 'en' ? forcedLocale : resolveLocale(settings.settings.locale);
-  setLocale(locale);
+  setLocale(isLocale(forcedLocale) ? forcedLocale : resolveLocale(settings.settings.locale));
 });
 
 onMounted(() => {

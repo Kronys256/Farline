@@ -49,19 +49,38 @@ export const useConnection = defineStore('connection', () => {
   /** The place the user asked for, kept for the recents list. */
   const pendingPlace = ref<PlaceKey | null>(null);
   const busy = ref(false);
+  /**
+   * A connection asked for and not settled yet. Between the click and the
+   * service's own connecting state the app picks a server (one API call),
+   * and while switching the service first checks the new server: show the
+   * course to the chosen place at once instead of the old state.
+   */
+  const request = shallowRef<{ key: PlaceKey | null; fromServerId?: number; seenConnecting: boolean } | null>(null);
 
   let unsubscribe: Unsubscribe | undefined;
   let clock: ReturnType<typeof setInterval> | undefined;
 
-  const state = computed(() => report.value.state);
+  const state = computed(() => {
+    const s = report.value.state;
+    return request.value && s !== 'connecting' && s !== 'reconnecting' ? 'connecting' : s;
+  });
   const isActive = computed(() => ['connecting', 'connected', 'reconnecting'].includes(state.value));
   const elapsedMs = computed(() => Math.max(0, now.value - report.value.sinceUnixMs));
 
-  /** Server and city of the current connection, from the catalog. */
+  /**
+   * Server and city of the current connection, from the catalog. While a new
+   * connection is asked for, the chosen place until the service names its server.
+   */
   const destination = computed(() => {
-    const server = report.value.server;
-    if (!server) return undefined;
     const catalog = useCatalog();
+    const server = report.value.server;
+    const pending = request.value;
+    const known = server && (!pending || (report.value.state === 'connecting' && server.id !== pending.fromServerId));
+    if (pending && !known) {
+      const place = pending.key ? catalog.place(pending.key) : undefined;
+      return place ? { server: undefined, info: undefined, place } : undefined;
+    }
+    if (!server) return undefined;
     const s = catalog.serverById(server.id);
     const place = s?.cityId != null ? catalog.place(`city:${s.cityId}`) : undefined;
     return { server: s, info: server, place };
@@ -71,6 +90,11 @@ export const useConnection = defineStore('connection', () => {
     serviceError.value = null;
     const previous = report.value.state;
     report.value = next;
+    const pending = request.value;
+    if (pending) {
+      if (next.state === 'connecting') request.value = { ...pending, seenConnecting: true };
+      else if (pending.seenConnecting && next.state !== 'reconnecting') request.value = null;
+    }
     if (next.state !== previous && (next.state === 'connected' || next.state === 'disconnected')) {
       if (next.state === 'disconnected') {
         stats.value = undefined;
@@ -156,11 +180,13 @@ export const useConnection = defineStore('connection', () => {
     actionError.value = null;
     pendingPlace.value = key;
     busy.value = true;
+    request.value = { key, fromServerId: report.value.server?.id, seenConnecting: false };
     try {
       const { killSwitch, dns } = settings.settings;
       await useBackend().connect(toTarget(key, p2pOnly.value), { killSwitch, dns });
       if (key) await settings.pushRecent(key);
     } catch (e) {
+      request.value = null;
       actionError.value = asError(e);
     } finally {
       busy.value = false;
@@ -169,6 +195,7 @@ export const useConnection = defineStore('connection', () => {
 
   async function disconnect() {
     actionError.value = null;
+    request.value = null;
     busy.value = true;
     try {
       await useBackend().disconnect();
@@ -205,6 +232,7 @@ export const useConnection = defineStore('connection', () => {
     isActive,
     elapsedMs,
     destination,
+    request,
     init,
     connect,
     disconnect,

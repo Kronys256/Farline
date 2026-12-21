@@ -36,7 +36,7 @@ const placeCountry = computed(() =>
 const server = computed(() => {
   if (!onCourse.value) return undefined;
   const dest = connection.destination;
-  if (!dest) return undefined;
+  if (!dest?.info) return undefined;
   return {
     name: shortName(dest.info.hostname),
     load: dest.server?.load,
@@ -54,7 +54,7 @@ const switchTo = computed(() => {
   if (!sel || !dest?.place) return undefined;
   const sameCity = sel.kind === 'city' && sel.key === dest.place.key;
   const sameCountry = sel.kind === 'country' && sel.country.id === dest.place.country.id;
-  const sameServer = sel.kind === 'server' && sel.server?.id === dest.info.id;
+  const sameServer = sel.kind === 'server' && sel.server?.id === dest.info?.id;
   return sameCity || sameCountry || sameServer ? undefined : (sel.city?.name ?? sel.label);
 });
 

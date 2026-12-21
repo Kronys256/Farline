@@ -81,8 +81,28 @@ pub trait ServerDirectory: Send + Sync + 'static {
     fn lookup(&self, id: u64) -> impl Future<Output = Result<Option<Server>, ApiError>> + Send;
 }
 
+/// Time allowed for one lookup. The general API timeout (30 s) is too long to
+/// keep someone waiting on a server switch.
+const LOOKUP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(8);
+
 impl ServerDirectory for ApiClient {
-    fn lookup(&self, id: u64) -> impl Future<Output = Result<Option<Server>, ApiError>> + Send {
-        self.server_by_id(id)
+    /// One retry after a network failure: during a switch the route to the
+    /// API changes with the exit server, and a first attempt may fail.
+    async fn lookup(&self, id: u64) -> Result<Option<Server>, ApiError> {
+        let attempt =
+            async || match tokio::time::timeout(LOOKUP_TIMEOUT, self.server_by_id(id)).await {
+                Ok(result) => result,
+                Err(_) => Err(ApiError::Http {
+                    endpoint: "servers",
+                    status: 504,
+                }),
+            };
+        match attempt().await {
+            Err(ApiError::Network { .. } | ApiError::Http { status: 504, .. }) => {
+                tokio::time::sleep(std::time::Duration::from_millis(400)).await;
+                attempt().await
+            }
+            other => other,
+        }
     }
 }

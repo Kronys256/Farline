@@ -13,7 +13,7 @@ import { PhGlobeHemisphereWest, PhMinus, PhPlus } from '@phosphor-icons/vue';
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { CityEntry, CountryEntry } from '@/backend';
-import { createChart, loadDetailedOutlines, niceScale, routePoints, type Chart, type Outlines } from '@/lib/chart';
+import { countryAnchors, createChart, loadDetailedOutlines, niceScale, routePoints, type Chart, type Outlines } from '@/lib/chart';
 import { formatCoordinates, formatKm } from '@/lib/format';
 import { useCatalog } from '@/stores/catalog';
 import { useConnection } from '@/stores/connection';
@@ -110,6 +110,21 @@ const marks = computed<Mark[]>(() => {
     }
   }
   return out;
+});
+
+/** Country names, biggest networks first (they win where names would overlap). */
+const countryNames = computed(() => {
+  const c = catalog.catalog;
+  if (!c || !chartReady.value || !chart) return [];
+  const anchors = countryAnchors(chart, c.countries);
+  return c.countries
+    .flatMap((country) => {
+      const a = anchors.get(country.id);
+      if (!a) return [];
+      const name = catalog.index?.byKey.get(`country:${country.id}`)?.label ?? country.name;
+      return [{ name: name.toLocaleUpperCase(), ...a, servers: country.serverCount }];
+    })
+    .sort((a, b) => b.servers - a.servers);
 });
 
 // ---- Transforms ----------------------------------------------------------------
@@ -287,6 +302,7 @@ function draw(now: number) {
 
   // Screen-space layers.
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
   const p2p = connection.p2pOnly;
   const visible: { m: Mark; sx: number; sy: number }[] = [];
   const dimmed: { m: Mark; sx: number; sy: number }[] = [];
@@ -295,6 +311,42 @@ function draw(now: number) {
     if (sx < -10 || sy < -10 || sx > width + 10 || sy > height + 10) continue;
     (p2p && !m.city.hasP2p ? dimmed : visible).push({ m, sx, sy });
   }
+  // Country names, under everything else: spaced capitals as on a chart. A
+  // name shows once its country is wide enough on screen to hold it, and never
+  // over a city mark (it moves up or down a little, or waits for more zoom).
+  type Box = [number, number, number, number];
+  const hits = (a: Box, list: Box[]) => list.some((b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
+  const markBoxes: Box[] = [...visible, ...dimmed].map(({ m, sx, sy }) => {
+    const r = markRadius(m.city) + 2;
+    return [sx - r, sy - r, sx + r, sy + r];
+  });
+  const taken: Box[] = [];
+  c.font = `600 9.5px 'Source Serif 4 Variable', Georgia, serif`;
+  c.letterSpacing = '1.4px';
+  c.textAlign = 'center';
+  c.lineJoin = 'round';
+  c.globalAlpha = 0.75;
+  for (const n of countryNames.value) {
+    const [sx, sy] = toScreen(n.x, n.y);
+    if (sx < -100 || sy < -20 || sx > width + 100 || sy > height + 20) continue;
+    const w = c.measureText(n.name).width;
+    if (n.span * k < w * 1.1) continue;
+    for (const dy of [0, -11, 11, -20, 20]) {
+      const box: Box = [sx - w / 2 - 3, sy + dy - 8, sx + w / 2 + 3, sy + dy + 3];
+      if (hits(box, markBoxes) || hits(box, taken)) continue;
+      taken.push(box);
+      c.lineWidth = 3;
+      c.strokeStyle = pal.land;
+      c.strokeText(n.name, sx, sy + dy);
+      c.fillStyle = pal.ink2;
+      c.fillText(n.name, sx, sy + dy);
+      break;
+    }
+  }
+  c.globalAlpha = 1;
+  c.letterSpacing = '0px';
+  c.textAlign = 'start';
+
   // Small hubs first, so the larger marks stay on top where they overlap.
   const bySize = (a: { m: Mark }, b: { m: Mark }) => a.m.city.serverCount - b.m.city.serverCount;
   c.lineWidth = 1.5;
@@ -322,7 +374,6 @@ function draw(now: number) {
   // City names once zoomed in, biggest first, without overlaps; the chosen
   // place keeps its own label and the space around its marker.
   if (view.k >= 2.5) {
-    const taken: [number, number, number, number][] = [];
     if (place && placeScreen) {
       c.font = `italic 14px 'Source Serif 4 Variable', Georgia, serif`;
       const [px, py] = placeScreen;
@@ -360,9 +411,10 @@ function draw(now: number) {
     const pts = routePoints(chart, [home.longitude, home.latitude], [place.lon, place.lat]).map((p) => toScreen(p[0], p[1]));
     let fraction = 1;
     if (state === 'connecting' && !reducedMotion) {
-      // Drawn at the pace of the attempt; never reaches the end before the handshake.
-      const p = Math.min(1, (now - courseStart) / 1200);
-      fraction = 0.92 * (1 - (1 - p) ** 2);
+      // Drawn out to the destination, then the dashes keep moving until the
+      // handshake turns the course solid orange.
+      const p = Math.min(1, (now - courseStart) / 1000);
+      fraction = 1 - (1 - p) ** 2;
       keepAnimating = true;
     }
     const last = Math.max(1, Math.round(fraction * (pts.length - 1)));

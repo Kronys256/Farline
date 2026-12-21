@@ -24,6 +24,9 @@ export default {
     hint: 'un clic : le meilleur serveur',
     connect: 'Se connecter au meilleur serveur : {country}',
     servers: '{n} serveur | {n} serveurs',
+    filter: 'Filtrer les pays',
+    clear: 'Effacer le filtre',
+    none: 'Aucun pays ne correspond.',
   },
   status: {
     label: 'État de la connexion',

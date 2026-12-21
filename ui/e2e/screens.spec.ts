@@ -82,10 +82,11 @@ test('onboarding rejects a bad token, then accepts a good one', async ({ page })
   await expect(page.getByRole('region', { name: 'État de la connexion' })).toBeVisible();
 });
 
-test('no network request leaves the page', async ({ page }) => {
+test('no network request leaves the page', async ({ page, baseURL }) => {
   const outside: string[] = [];
+  const origin = new URL(baseURL ?? '').origin;
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://localhost:5173')) outside.push(r.url());
+    if (new URL(r.url()).origin !== origin) outside.push(r.url());
   });
   await open(page, 'connected', 'light');
   await settle(page);

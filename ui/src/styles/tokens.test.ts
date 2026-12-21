@@ -54,7 +54,7 @@ const GRAPHICS: [string, string][] = [
   ['balise', 'land'],
   ['carmine', 'water'],
   ['ink', 'water'],
-  ['city', 'land'], // survey crosses
+  ['city', 'land'], // city marks
   ['city', 'water'],
   ['coast', 'water'],
 ];

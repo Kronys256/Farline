@@ -53,7 +53,8 @@
   /* Borders between countries: lighter than the coast, decorative. */
   --border: #b3a78c;
   --graticule: #c9d3d9;
-  --city: #6b7684;
+  /* Chart blue: reads as clickable, apart from the orange of a connection. */
+  --city: #1f6f8b;
 
   --balise: #d9581a;
   --on-balise: #1c1208;
@@ -81,7 +82,7 @@
   --coast: #8995a5;
   --border: #4d5d72;
   --graticule: #26323f;
-  --city: #7d8898;
+  --city: #6bb3cf;
 
   --balise: #f0893c;
   --on-balise: #1a1006;

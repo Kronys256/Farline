@@ -4,10 +4,12 @@
  * server of that country at that moment (NordVPN's own ranking, as for quick
  * connect), or moves there when already connected.
  */
+import { PhMagnifyingGlass, PhX } from '@phosphor-icons/vue';
 import { computed, nextTick, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { PlaceKey } from '@/backend';
 import { flagUrl } from '@/lib/flags';
+import { normalize } from '@/lib/search';
 import { useCatalog } from '@/stores/catalog';
 import { useConnection } from '@/stores/connection';
 import { useUi } from '@/stores/ui';
@@ -40,6 +42,14 @@ const rows = computed<Row[]>(() => {
   return out.sort((a, b) => a.label.localeCompare(b.label, locale.value));
 });
 
+/** Filter typed above the list: accents and case do not matter, ISO codes work too. */
+const query = ref('');
+const shown = computed(() => {
+  const q = normalize(query.value);
+  if (!q) return rows.value;
+  return rows.value.filter((r) => normalize(r.label).includes(q) || r.code.toLowerCase() === q);
+});
+
 const flags = ref<Record<string, string>>({});
 watchEffect(() => {
   for (const row of rows.value) {
@@ -59,7 +69,7 @@ const currentKey = computed(() => {
 /** Keep the current country in sight, without moving the rest of the page. */
 const list = ref<HTMLUListElement>();
 watch(
-  [currentKey, () => rows.value.length],
+  [currentKey, () => shown.value.length],
   async () => {
     await nextTick();
     const el = list.value;
@@ -93,8 +103,24 @@ function pick(row: Row) {
       <h2 class="title">{{ t('countries.title') }}</h2>
       <span class="hint">{{ t('countries.hint') }}</span>
     </header>
+    <div class="filter">
+      <PhMagnifyingGlass :size="14" class="lens" aria-hidden="true" />
+      <input
+        v-model="query"
+        class="field input"
+        type="search"
+        :placeholder="t('countries.filter')"
+        :aria-label="t('countries.filter')"
+        autocomplete="off"
+        spellcheck="false"
+        @keydown.esc.prevent="query = ''"
+      />
+      <button v-if="query" class="btn btn-quiet btn-icon clear" type="button" :aria-label="t('countries.clear')" :title="t('countries.clear')" @click="query = ''">
+        <PhX :size="12" />
+      </button>
+    </div>
     <ul ref="list" class="list" role="list">
-      <li v-for="row in rows" :key="row.key">
+      <li v-for="row in shown" :key="row.key">
         <button
           class="row"
           type="button"
@@ -110,6 +136,7 @@ function pick(row: Row) {
           <span class="count num" :aria-label="t('countries.servers', { n: row.servers })">{{ row.servers }}</span>
         </button>
       </li>
+      <li v-if="!shown.length" class="empty">{{ t('countries.none') }}</li>
     </ul>
   </section>
 </template>
@@ -143,6 +170,48 @@ function pick(row: Row) {
 
 .hint {
   font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.filter {
+  position: relative;
+  margin-top: var(--space-2);
+}
+
+.lens {
+  position: absolute;
+  top: 50%;
+  left: var(--space-2);
+  transform: translateY(-50%);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.input {
+  min-height: 30px;
+  padding-left: calc(var(--space-2) + 20px);
+  padding-right: 30px;
+  font-size: var(--text-sm);
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 26px;
+  min-height: 26px;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+}
+
+.empty {
+  padding: var(--space-3) var(--space-2);
+  font-size: var(--text-sm);
   font-style: italic;
   color: var(--ink-2);
 }

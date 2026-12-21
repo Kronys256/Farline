@@ -25,6 +25,9 @@ const en: typeof fr = {
     hint: 'one click: the best server',
     connect: 'Connect to the best server: {country}',
     servers: '{n} server | {n} servers',
+    filter: 'Filter countries',
+    clear: 'Clear the filter',
+    none: 'No country matches.',
   },
   status: {
     label: 'Connection status',

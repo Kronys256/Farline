@@ -1,0 +1,25 @@
+//! Local IPC between the unprivileged UI (or dev CLI) and the privileged
+//! KroVPN manager service.
+//!
+//! The protocol is deliberately small (see `docs/ipc.md`):
+//! - a frame is a little-endian `u32` length followed by UTF-8 JSON, at most
+//!   [`MAX_FRAME_LEN`] bytes;
+//! - the client starts with [`ClientMessage::Hello`];
+//! - requests are `connect`, `disconnect`, `status` and `subscribe`;
+//! - `connect` carries keys and an endpoint, never a raw configuration or a file
+//!   path. Unknown fields are rejected.
+//!
+//! This crate is transport agnostic: the Windows named pipe lives in the
+//! service and app crates, a Unix socket can be used on Linux later.
+
+pub mod codec;
+pub mod messages;
+
+pub use codec::{FrameError, MAX_FRAME_LEN, read_frame, write_frame};
+pub use messages::*;
+
+/// Bumped on any incompatible change of [`messages`].
+pub const PROTOCOL_VERSION: u32 = 1;
+
+/// Name of the manager's named pipe on Windows.
+pub const PIPE_NAME: &str = r"\\.\pipe\krovpn-manager";

@@ -805,6 +805,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "krovpn-ipc"
+version = "0.1.0"
+dependencies = [
+ "krovpn-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "zeroize",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

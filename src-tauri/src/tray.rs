@@ -3,7 +3,7 @@
 
 use std::sync::{Arc, Mutex};
 
-use app_ipc::{ConnectOptions, StatusReport, TunnelState};
+use app_ipc::{StatusReport, TunnelState};
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
@@ -16,7 +16,7 @@ const ICON_OFF: &[u8] = include_bytes!("../icons/tray-off.png");
 const ICON_ON: &[u8] = include_bytes!("../icons/tray-on.png");
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Lang {
+pub(crate) enum Lang {
     En,
     Fr,
     De,
@@ -28,7 +28,7 @@ enum Lang {
 impl Lang {
     /// The language of the window: the chosen one, or else the first Windows
     /// display language the app speaks, or else English.
-    fn of(settings: &Settings) -> Self {
+    pub(crate) fn of(settings: &Settings) -> Self {
         if settings.locale != "system" {
             return Self::from_tag(&settings.locale).unwrap_or(Self::En);
         }
@@ -125,7 +125,7 @@ fn text(lang: Lang, t: Text) -> &'static str {
 }
 
 /// The state word, the same as in the window (`state.*` in the UI strings).
-fn state_word(lang: Lang, state: TunnelState) -> &'static str {
+pub(crate) fn state_word(lang: Lang, state: TunnelState) -> &'static str {
     let words = match lang {
         Lang::En => [
             "Unprotected",
@@ -273,10 +273,7 @@ fn toggle(app: &AppHandle) {
     tauri::async_runtime::spawn(async move {
         let result = match state {
             Some(TunnelState::Disconnected | TunnelState::Error) => {
-                let options = ConnectOptions {
-                    kill_switch: settings.kill_switch,
-                    dns: settings.dns,
-                };
+                let options = settings.connect_options();
                 vpn.connect(&Target::Quick { p2p: false }, options).await
             }
             Some(_) => vpn.disconnect().await,

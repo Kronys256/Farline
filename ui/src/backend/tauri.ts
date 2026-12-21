@@ -52,6 +52,8 @@ export function createTauriBackend(): Backend {
     },
     loadSettings: () => call('load_settings'),
     saveSettings: (settings) => call('save_settings', { settings }),
+    shortcuts: () => call('shortcuts'),
+    setShortcut: (kind, enabled) => call('set_shortcut', { kind, enabled }),
     openTokenPage: () => call('open_token_page'),
     window: {
       minimize: () => win.minimize(),

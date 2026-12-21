@@ -4,6 +4,8 @@
 mod commands;
 mod error;
 mod monitor;
+mod notify;
+mod shell;
 mod store;
 mod token;
 mod tray;
@@ -14,8 +16,11 @@ use std::sync::Arc;
 use tauri::{Manager, WindowEvent};
 use tauri_plugin_window_state::StateFlags;
 
-/// Passed by the autostart entry: start in the notification area only.
-const HIDDEN_ARG: &str = "--hidden";
+/// Passed by the autostart entry. The window then stays in the notification
+/// area if the user asked for it.
+const AUTOSTART_ARG: &str = "--hidden";
+/// The app's icon, shown by notifications.
+const NOTIFICATION_ICON: &[u8] = include_bytes!("../icons/128x128.png");
 
 fn init_logging() {
     use tracing_subscriber::EnvFilter;
@@ -34,7 +39,17 @@ fn init_logging() {
 /// When the window system cannot start at all.
 pub fn run() {
     init_logging();
-    let hidden = std::env::args().any(|a| a == HIDDEN_ARG);
+    let autostarted = std::env::args().any(|a| a == AUTOSTART_ARG);
+    let context = tauri::generate_context!();
+    let identity = shell::Identity {
+        id: context.config().identifier.clone(),
+        name: context
+            .config()
+            .product_name
+            .clone()
+            .unwrap_or_else(|| app_brand::NAME.to_owned()),
+    };
+    identity.claim();
 
     tauri::Builder::default()
         // First, so a second launch only brings the running window back.
@@ -48,23 +63,41 @@ pub fn run() {
         )
         .plugin(
             tauri_plugin_autostart::Builder::new()
-                .args([HIDDEN_ARG])
+                .args([AUTOSTART_ARG])
                 .build(),
         )
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_notification::init())
         .setup(move |app| {
             let handle = app.handle().clone();
             let store =
                 store::Store::new(&app.path().app_config_dir()?, &app.path().app_cache_dir()?);
             let settings = store.load_settings();
             let api = app_core::ApiClient::new()?;
-            app.manage(Arc::new(vpn::Vpn::new(api, store.clone())));
+            let vpn = Arc::new(vpn::Vpn::new(api, store.clone()));
+            app.manage(vpn.clone());
             app.manage(store);
+            let icon = app.path().app_local_data_dir()?.join("notification.png");
+            if std::fs::read(&icon).ok().as_deref() != Some(NOTIFICATION_ICON) {
+                let written = icon
+                    .parent()
+                    .map_or(Ok(()), std::fs::create_dir_all)
+                    .and_then(|()| std::fs::write(&icon, NOTIFICATION_ICON));
+                if let Err(e) = written {
+                    tracing::info!("notification icon not written: {e}");
+                }
+            }
+            identity.register_notifications(icon.is_file().then_some(icon.as_path()));
+            app.manage(identity.clone());
             let monitor = Arc::new(monitor::Monitor::default());
             app.manage(monitor.clone());
             tray::build(&handle, &settings)?;
             tauri::async_runtime::spawn(async move { monitor.run(handle).await });
-            if !hidden {
+            if let Some(target) = vpn::launch_target(&settings) {
+                let options = settings.connect_options();
+                tauri::async_runtime::spawn(vpn.connect_on_launch(target, options));
+            }
+            if !(autostarted && settings.start_minimized) {
                 tray::show_main(app.handle());
             }
             Ok(())
@@ -93,7 +126,9 @@ pub fn run() {
             commands::load_settings,
             commands::save_settings,
             commands::open_token_page,
+            commands::shortcuts,
+            commands::set_shortcut,
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("error while running the app");
 }

@@ -21,13 +21,25 @@ pub struct Coordinates {
     pub longitude: f64,
 }
 
-/// Mirrors `Settings` in `ui/src/backend/types.ts`.
+/// Mirrors `Settings` in `ui/src/backend/types.ts`. Independent switches,
+/// saved as JSON booleans.
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
     pub kill_switch: bool,
     pub dns: DnsChoice,
+    /// Local network reachable outside the tunnel (DNS excepted).
+    pub allow_lan: bool,
     pub autostart: bool,
+    /// Started with Windows: stay in the notification area.
+    pub start_minimized: bool,
+    /// `off`, `quick` (least busy server nearby) or `last` (most recent place).
+    pub connect_on_launch: String,
+    /// Windows notifications on connection changes.
+    pub notifications: bool,
+    /// Never pick or offer servers in a virtual location.
+    pub hide_virtual: bool,
     pub theme: String,
     pub locale: String,
     pub favorites: Vec<String>,
@@ -40,7 +52,12 @@ impl Default for Settings {
         Self {
             kill_switch: true,
             dns: DnsChoice::Nord,
+            allow_lan: false,
             autostart: false,
+            start_minimized: true,
+            connect_on_launch: "off".into(),
+            notifications: true,
+            hide_virtual: false,
             theme: "system".into(),
             locale: "system".into(),
             favorites: Vec::new(),
@@ -69,6 +86,15 @@ fn is_place_key(key: &str) -> bool {
 }
 
 impl Settings {
+    /// The options of a connection made by the app itself (tray, launch).
+    pub fn connect_options(&self) -> app_ipc::ConnectOptions {
+        app_ipc::ConnectOptions {
+            kill_switch: self.kill_switch,
+            dns: self.dns.clone(),
+            allow_lan: self.allow_lan,
+        }
+    }
+
     /// Checks what the web view sends before it is saved or used.
     pub fn validate(&self) -> Result<(), SettingsError> {
         validate_dns(&self.dns).map_err(|e| SettingsError::Dns(e.to_string()))?;
@@ -77,6 +103,9 @@ impl Settings {
         }
         if self.locale != "system" && !LOCALES.contains(&self.locale.as_str()) {
             return Err(SettingsError::Invalid("locale"));
+        }
+        if !matches!(self.connect_on_launch.as_str(), "off" | "quick" | "last") {
+            return Err(SettingsError::Invalid("connectOnLaunch"));
         }
         for list in [&self.favorites, &self.recents] {
             if list.len() > MAX_PLACES || !list.iter().all(|k| is_place_key(k)) {

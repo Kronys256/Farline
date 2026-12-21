@@ -12,7 +12,9 @@ A lightweight, open-source Windows client that connects to NordVPN servers over 
 - A chart of the world: click a city to choose it, double-click to connect or to move there. A country list with flags and a filter does the same.
 - Kill switch on by default: nothing leaves the PC outside the tunnel, IPv6 included, even while switching servers or after a tunnel crash.
 - DNS through Nord, or one or two public resolvers of your choice.
-- Favourites, recent places, a P2P filter, start with Windows, tray icon, light, dark or system theme, in English, French, German, Spanish, Italian and Brazilian Portuguese (the Windows language by default).
+- Optional local network access (printers, NAS, casting) while connected, with DNS kept in the tunnel.
+- Connect when the app starts (quick connect or last place), Windows notifications, hide virtual locations, desktop and Start menu shortcuts that can be changed at any time.
+- Favourites, recent places, a P2P filter, start with Windows (in the notification area or not), tray icon, light, dark or system theme, in English, French, German, Spanish, Italian and Brazilian Portuguese (the Windows language by default).
 - No telemetry. The only network calls go to the NordVPN API (server list, recommendations, your WireGuard key, your public IP).
 
 ## Requirements

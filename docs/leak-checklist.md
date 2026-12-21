@@ -59,12 +59,17 @@ The script writes details to `%TEMP%\farline-leak-test`.
 - [ ] **Reboot while connected (kill switch on)**: after the reboot, `svc status` shows `Connected` or `Reconnecting` before any browser can load a page outside the tunnel.
 - [ ] **Manager restart (admin)**: run `Restart-Service FarlineManager` while connected. The tunnel survives, and `svc status` shows `Connected` again.
 - [ ] **Official app conflict**: connect the official app, then try `svc connect`. It is refused with `conflictOfficialApp`, and nothing of the official app is changed.
+- [ ] **Local network access** (setting on, kill switch on, then connect from the app): the router answers `ping` (its address is in `ipconfig`), a printer or NAS of the network is reachable, `Resolve-DnsName example.com -Server <router address>` fails, `leak-test.ps1 -CrashTest` passes (traffic to the Internet stays blocked while the tunnel is down), and dnsleaktest.com shows only NordVPN resolvers.
 - [ ] **Disconnect**: `svc disconnect` gives the real IP back. In an elevated terminal, `netsh wfp show filters` written to a file contains no `Farline guard` entry.
 
 ## 4. Interface
 
 - [ ] The interface opens without administrator rights (Task Manager, Details tab: the `Elevated` column says No for `farline.exe`), including when started from the installer's last page.
 - [ ] Pasting the token, connecting from the map, the country list and the search, switching countries and disconnecting all work, and the tray icon follows the state.
+- [ ] With the window hidden, a connection change shows a Windows notification (setting on), and none shows while the window is in front.
+- [ ] The desktop and Start menu shortcut switches add and remove `Farline.lnk` in the user's Desktop and Start menu Programs folders; the app pinned from either shows a single taskbar button when running.
+- [ ] "Start with Windows" plus "Start in the notification area": after signing in again, only the tray icon appears. "When the app starts: Quick connect" connects once the service answers.
+- [ ] "Hide virtual locations": virtual cities disappear from the chart, the list and the search, and a country connection never picks a virtual server.
 
 ## 5. Uninstall leaves no trace (admin)
 

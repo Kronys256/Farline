@@ -13,6 +13,7 @@ import {
   type IpInsights,
   type Server,
   type Settings,
+  type Shortcuts,
   type StatusReport,
   type Subscription,
   type Target,
@@ -45,6 +46,7 @@ export function createMockBackend(options: MockOptions = {}): Backend {
 
   let hasToken = scenario !== 'onboarding';
   let settings: Settings = defaultSettings();
+  const shortcuts: Shortcuts = { desktop: true, startMenu: true };
   // As if a previous session had seen the user unprotected in Lyon.
   if (scenario !== 'onboarding') settings.lastHome = { latitude: 45.8, longitude: 4.9 };
   let report: StatusReport = { state: 'disconnected', sinceUnixMs: now(), trafficBlocked: false };
@@ -234,6 +236,15 @@ export function createMockBackend(options: MockOptions = {}): Backend {
     },
     async saveSettings(next) {
       settings = structuredClone(next);
+    },
+    async shortcuts() {
+      await wait(30);
+      return { ...shortcuts };
+    },
+    async setShortcut(kind, enabled) {
+      await wait(60);
+      shortcuts[kind] = enabled;
+      return { ...shortcuts };
     },
     async openTokenPage() {
       // The mock never opens anything.

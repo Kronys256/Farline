@@ -37,6 +37,10 @@ for (const theme of THEMES) {
     await expect(page.getByRole('dialog')).toBeVisible();
     await settle(page);
     await page.screenshot({ path: `e2e/screens/${theme}-settings.png` });
+    // The app section, at the bottom of the sheet.
+    await page.getByLabel('Raccourci dans le menu Démarrer').scrollIntoViewIfNeeded();
+    await settle(page);
+    await page.screenshot({ path: `e2e/screens/${theme}-settings-app.png` });
   });
 
   test(`${theme} search`, async ({ page }) => {

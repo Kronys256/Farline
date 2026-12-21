@@ -99,11 +99,14 @@ foreach ($rel in $LiteralFiles | Select-Object -Unique) {
     $path = Join-Path $root $rel
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
     $text = [IO.File]::ReadAllText($path)
+    # Keep a byte order mark where there is one (the NSIS hooks need it).
+    $head = [IO.File]::ReadAllBytes($path) | Select-Object -First 3
+    $bom = ($head.Count -eq 3 -and $head[0] -eq 0xEF -and $head[1] -eq 0xBB -and $head[2] -eq 0xBF)
     $updated = $text.Replace($oldRepo, $repoToken)
     foreach ($p in $pairs) { $updated = $updated.Replace($p[0], $p[1]) }
     $updated = $updated.Replace($repoToken, $newRepo)
     if ($updated -cne $text -and $PSCmdlet.ShouldProcess($rel, 'replace old names')) {
-        [IO.File]::WriteAllText($path, $updated, $utf8)
+        [IO.File]::WriteAllText($path, $updated, [System.Text.UTF8Encoding]::new($bom))
         Write-Host "[+] $rel"
     }
 }

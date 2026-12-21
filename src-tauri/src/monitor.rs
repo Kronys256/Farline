@@ -106,15 +106,21 @@ impl Monitor {
             StreamEvent::Stats(_) => None,
         };
         if let Some(next) = next {
-            crate::tray::update(
-                app,
-                match &next {
-                    Last::Report(r) => Some(r),
+            let report = match &next {
+                Last::Report(r) => Some(r),
+                _ => None,
+            };
+            crate::tray::update(app, report);
+            let before = self.last.lock().ok().and_then(|mut last| {
+                let before = match &*last {
+                    Last::Report(r) => Some(r.clone()),
                     _ => None,
-                },
-            );
-            if let Ok(mut last) = self.last.lock() {
-                *last = next;
+                };
+                *last = next.clone();
+                before
+            });
+            if let Some(after) = report {
+                crate::notify::on_state(app, before.as_ref(), after);
             }
         }
         // Send outside the lock: a send may wait on the web view.

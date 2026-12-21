@@ -31,9 +31,20 @@ tauri-plugin-opener = "2.7"
 tauri-plugin-single-instance = "2.5"
 tauri-plugin-window-state = "2.5"
 sys-locale = "0.3"
+tauri-plugin-notification = "2.8"
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.101", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Security_Credentials",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Registry",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
 
 [dev-dependencies]
 tempfile = "3"

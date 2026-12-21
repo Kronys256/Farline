@@ -5,14 +5,14 @@
 //! this app's traffic, and a retry must not need the API. It is wiped on sign
 //! out and when the app exits.
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use app_core::catalog::Catalog;
 use app_core::conf::validate_dns;
 use app_core::model::Server;
 use app_core::{ApiClient, PrivateKey, RecommendFilter};
-use app_ipc::{ConnectOptions, ConnectRequest, Request};
+use app_ipc::{ConnectOptions, ConnectRequest, Request, Response, TunnelState};
 use serde::Deserialize;
 use tokio::sync::Mutex as AsyncMutex;
 
@@ -159,14 +159,20 @@ impl Vpn {
             Target::City { city_id, p2p } => (None, Some(city_id), p2p),
             Target::Server { .. } => unreachable!("handled above"),
         };
+        // A server picked by name is taken as is; places skip virtual
+        // locations when the user asked for it.
+        let physical_only = self.store.load_settings().hide_virtual;
+        let usable = |s: &Server| !physical_only || !s.virtual_location;
         let filter = RecommendFilter {
             country_id,
             city_id,
             p2p,
-            limit: 1,
+            limit: if physical_only { 10 } else { 1 },
         };
         match self.api.recommendations(&filter).await {
-            Ok(list) if !list.is_empty() => return Ok(list.into_iter().next().expect("not empty")),
+            Ok(list) if list.iter().any(usable) => {
+                return Ok(list.into_iter().find(usable).expect("checked above"));
+            }
             Ok(_) => tracing::info!("no recommendation, falling back to the least loaded server"),
             Err(e) => tracing::warn!(
                 "recommendations failed ({e}), falling back to the least loaded server"
@@ -187,9 +193,10 @@ impl Vpn {
             (None, None) => None,
         };
         catalog
-            .least_loaded(code.as_deref(), city_id, p2p, 1)
-            .first()
-            .map(|s| (*s).clone())
+            .least_loaded(code.as_deref(), city_id, p2p, usize::MAX)
+            .into_iter()
+            .find(|s| usable(s))
+            .cloned()
             .ok_or_else(|| AppError::new("noServer", "no server matches the target"))
     }
 
@@ -218,12 +225,98 @@ impl Vpn {
     }
 }
 
+impl Target {
+    /// The target of a saved place (`country:74`, `city:2`, `server:958391`).
+    pub fn from_place_key(key: &str) -> Option<Self> {
+        let (kind, id) = key.split_once(':')?;
+        let id: u64 = id.parse().ok()?;
+        Some(match kind {
+            "country" => Self::Country {
+                country_id: id,
+                p2p: false,
+            },
+            "city" => Self::City {
+                city_id: id,
+                p2p: false,
+            },
+            "server" => Self::Server { server_id: id },
+            _ => return None,
+        })
+    }
+}
+
+/// Where to connect when the app starts, if the user asked for it.
+pub fn launch_target(settings: &crate::store::Settings) -> Option<Target> {
+    let quick = Target::Quick { p2p: false };
+    match settings.connect_on_launch.as_str() {
+        "quick" => Some(quick),
+        "last" => Some(
+            settings
+                .recents
+                .first()
+                .and_then(|k| Target::from_place_key(k))
+                .unwrap_or(quick),
+        ),
+        _ => None,
+    }
+}
+
+impl Vpn {
+    /// Connects once the service answers, unless a tunnel is already up or
+    /// being set up (the tunnel belongs to the service and outlives the app).
+    pub async fn connect_on_launch(self: Arc<Self>, target: Target, options: ConnectOptions) {
+        if !token::exists() {
+            return;
+        }
+        // Started with Windows, the service may not be running yet.
+        for _ in 0..30 {
+            let state = match manager().await {
+                Ok(mut client) => match client.request(Request::Status).await {
+                    Ok(Response::Status(s)) => Some(s.state),
+                    _ => None,
+                },
+                Err(_) => None,
+            };
+            match state {
+                Some(TunnelState::Disconnected) => {
+                    tracing::info!("connecting on launch");
+                    if let Err(e) = self.connect(&target, options).await {
+                        tracing::warn!("connection on launch failed: {e}");
+                    }
+                    return;
+                }
+                Some(_) => return,
+                None => tokio::time::sleep(Duration::from_secs(2)).await,
+            }
+        }
+        tracing::warn!("no connection on launch: the service did not answer");
+    }
+}
+
 /// How long the web view may wait for a command before we give up on the pipe.
 pub const COMMAND_TIMEOUT: Duration = Duration::from_secs(30);
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn launch_targets() {
+        let mut settings = crate::store::Settings::default();
+        assert!(launch_target(&settings).is_none());
+        settings.connect_on_launch = "last".into();
+        assert!(matches!(
+            launch_target(&settings),
+            Some(Target::Quick { p2p: false })
+        ));
+        settings.recents = vec!["city:2".into(), "country:74".into()];
+        assert!(matches!(
+            launch_target(&settings),
+            Some(Target::City { city_id: 2, .. })
+        ));
+        assert!(Target::from_place_key("file:1").is_none());
+        assert!(Target::from_place_key("server:x").is_none());
+    }
 
     #[test]
     fn targets_in_the_ui_shape() {

@@ -182,8 +182,8 @@ export const useConnection = defineStore('connection', () => {
     busy.value = true;
     request.value = { key, fromServerId: report.value.server?.id, seenConnecting: false };
     try {
-      const { killSwitch, dns } = settings.settings;
-      await useBackend().connect(toTarget(key, p2pOnly.value), { killSwitch, dns });
+      const { killSwitch, dns, allowLan } = settings.settings;
+      await useBackend().connect(toTarget(key, p2pOnly.value), { killSwitch, dns, allowLan });
       if (key) await settings.pushRecent(key);
     } catch (e) {
       request.value = null;

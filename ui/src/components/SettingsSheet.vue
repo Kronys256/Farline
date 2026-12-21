@@ -13,9 +13,10 @@ import {
   SwitchRoot,
   SwitchThumb,
 } from 'reka-ui';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { LocalePreference, ThemePreference } from '@/backend';
+import type { LaunchConnection, LocalePreference, ShortcutKind, Shortcuts, ThemePreference } from '@/backend';
+import { useBackend } from '@/backend/instance';
 import { LANGUAGES } from '@/i18n';
 import { parseDnsList } from '@/lib/dns';
 import { useSession } from '@/stores/session';
@@ -79,6 +80,43 @@ const themes: { value: ThemePreference; label: string }[] = [
 ];
 // Each language is named in itself, so anyone can find theirs.
 const languages = LANGUAGES;
+
+const launches: { value: LaunchConnection; label: string }[] = [
+  { value: 'off', label: 'settings.launchOff' },
+  { value: 'quick', label: 'settings.launchQuick' },
+  { value: 'last', label: 'settings.launchLast' },
+];
+
+// The shortcuts are files of this Windows user, not settings: read them each
+// time the sheet opens (the user may have deleted one by hand).
+const shortcuts = ref<Shortcuts>();
+const shortcutError = ref(false);
+
+async function readShortcuts() {
+  try {
+    shortcuts.value = await useBackend().shortcuts();
+  } catch {
+    shortcuts.value = undefined;
+  }
+}
+
+async function setShortcut(kind: ShortcutKind, enabled: boolean) {
+  shortcutError.value = false;
+  try {
+    shortcuts.value = await useBackend().setShortcut(kind, enabled);
+  } catch {
+    shortcutError.value = true;
+    await readShortcuts();
+  }
+}
+
+onMounted(readShortcuts);
+watch(
+  () => ui.settingsOpen,
+  (open) => {
+    if (open) void readShortcuts();
+  },
+);
 </script>
 
 <template>
@@ -108,6 +146,21 @@ const languages = LANGUAGES;
                 class="switch"
                 :model-value="s.killSwitch"
                 @update:model-value="(v: boolean) => store.update({ killSwitch: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+
+            <div class="setting">
+              <div class="text">
+                <label for="allow-lan">{{ t('settings.allowLan') }}</label>
+                <p class="hint">{{ t('settings.allowLanHint') }}</p>
+              </div>
+              <SwitchRoot
+                id="allow-lan"
+                class="switch"
+                :model-value="s.allowLan"
+                @update:model-value="(v: boolean) => store.update({ allowLan: v })"
               >
                 <SwitchThumb class="thumb" />
               </SwitchRoot>
@@ -146,6 +199,24 @@ const languages = LANGUAGES;
           </section>
 
           <section>
+            <h2 class="eyebrow">{{ t('settings.servers') }}</h2>
+            <div class="setting">
+              <div class="text">
+                <label for="hide-virtual">{{ t('settings.hideVirtual') }}</label>
+                <p class="hint">{{ t('settings.hideVirtualHint') }}</p>
+              </div>
+              <SwitchRoot
+                id="hide-virtual"
+                class="switch"
+                :model-value="s.hideVirtual"
+                @update:model-value="(v: boolean) => store.update({ hideVirtual: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+          </section>
+
+          <section>
             <h2 class="eyebrow">{{ t('settings.app') }}</h2>
             <div class="setting">
               <label for="autostart">{{ t('settings.autostart') }}</label>
@@ -158,6 +229,70 @@ const languages = LANGUAGES;
                 <SwitchThumb class="thumb" />
               </SwitchRoot>
             </div>
+            <div v-if="s.autostart" class="setting sub">
+              <label for="start-minimized">{{ t('settings.startMinimized') }}</label>
+              <SwitchRoot
+                id="start-minimized"
+                class="switch"
+                :model-value="s.startMinimized"
+                @update:model-value="(v: boolean) => store.update({ startMinimized: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+
+            <div class="setting">
+              <label for="launch">{{ t('settings.connectOnLaunch') }}</label>
+              <select
+                id="launch"
+                class="field select"
+                :value="s.connectOnLaunch"
+                @change="(e) => store.update({ connectOnLaunch: (e.target as HTMLSelectElement).value as LaunchConnection })"
+              >
+                <option v-for="o in launches" :key="o.value" :value="o.value">{{ t(o.label) }}</option>
+              </select>
+            </div>
+
+            <div class="setting">
+              <div class="text">
+                <label for="notifications">{{ t('settings.notifications') }}</label>
+                <p class="hint">{{ t('settings.notificationsHint') }}</p>
+              </div>
+              <SwitchRoot
+                id="notifications"
+                class="switch"
+                :model-value="s.notifications"
+                @update:model-value="(v: boolean) => store.update({ notifications: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+
+            <template v-if="shortcuts">
+              <div class="setting">
+                <label for="desktop-shortcut">{{ t('settings.desktopShortcut') }}</label>
+                <SwitchRoot
+                  id="desktop-shortcut"
+                  class="switch"
+                  :model-value="shortcuts.desktop"
+                  @update:model-value="(v: boolean) => setShortcut('desktop', v)"
+                >
+                  <SwitchThumb class="thumb" />
+                </SwitchRoot>
+              </div>
+              <div class="setting">
+                <label for="start-menu-shortcut">{{ t('settings.startMenuShortcut') }}</label>
+                <SwitchRoot
+                  id="start-menu-shortcut"
+                  class="switch"
+                  :model-value="shortcuts.startMenu"
+                  @update:model-value="(v: boolean) => setShortcut('startMenu', v)"
+                >
+                  <SwitchThumb class="thumb" />
+                </SwitchRoot>
+              </div>
+              <p v-if="shortcutError" class="error" role="alert">{{ t('settings.shortcutFailed') }}</p>
+            </template>
 
             <div class="setting">
               <span id="theme-label">{{ t('settings.theme') }}</span>
@@ -300,6 +435,14 @@ const languages = LANGUAGES;
 
 .sheet .setting.stacked {
   display: block;
+}
+
+/* Depends on the setting above it. */
+.sheet .setting.sub {
+  margin-top: calc(-1 * var(--space-1));
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--rule-2);
+  font-size: var(--text-sm);
 }
 
 .sheet legend {

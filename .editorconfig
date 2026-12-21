@@ -15,5 +15,9 @@ indent_size = 4
 end_of_line = crlf
 indent_size = 4
 
+# makensis reads a file without a byte order mark in the system code page.
+[*.nsh]
+charset = utf-8-bom
+
 [*.md]
 trim_trailing_whitespace = false

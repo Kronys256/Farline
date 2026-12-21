@@ -21,6 +21,7 @@ use zeroize::Zeroizing;
 
 use crate::error::{AppError, AppResult};
 use crate::monitor::{Monitor, StreamEvent, manager};
+use crate::shell::{Identity, ShortcutKind, Shortcuts};
 use crate::store::{Settings, Store};
 use crate::token;
 use crate::vpn::{COMMAND_TIMEOUT, Target, Vpn};
@@ -132,6 +133,21 @@ pub fn save_settings(app: AppHandle, store: State<'_, Store>, settings: Settings
     store.save_settings(&settings)?;
     crate::tray::relabel(&app, &settings);
     Ok(())
+}
+
+#[tauri::command(async)]
+pub fn shortcuts(identity: State<'_, Identity>) -> Shortcuts {
+    identity.shortcuts()
+}
+
+#[tauri::command(async)]
+pub fn set_shortcut(
+    identity: State<'_, Identity>,
+    kind: ShortcutKind,
+    enabled: bool,
+) -> AppResult<Shortcuts> {
+    identity.set_shortcut(kind, enabled)?;
+    Ok(identity.shortcuts())
 }
 
 #[tauri::command(async)]

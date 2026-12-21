@@ -135,6 +135,8 @@ export type DnsChoice = { kind: 'nord' } | { kind: 'custom'; servers: string[] }
 
 export interface ConnectOptions {
   killSwitch: boolean;
+  /** Local network reachable outside the tunnel (DNS excepted). */
+  allowLan?: boolean;
   dns: DnsChoice;
 }
 
@@ -145,10 +147,19 @@ export type LocalePreference = 'system' | Locale;
 /** A place the user can save or come back to. */
 export type PlaceKey = `country:${number}` | `city:${number}` | `server:${number}`;
 
+/** What to do when the app starts. */
+export type LaunchConnection = 'off' | 'quick' | 'last';
+
 export interface Settings {
   killSwitch: boolean;
   dns: DnsChoice;
+  allowLan: boolean;
   autostart: boolean;
+  /** Started with Windows: stay in the notification area. */
+  startMinimized: boolean;
+  connectOnLaunch: LaunchConnection;
+  notifications: boolean;
+  hideVirtual: boolean;
   theme: ThemePreference;
   locale: LocalePreference;
   favorites: PlaceKey[];
@@ -165,7 +176,12 @@ export interface Settings {
 export const defaultSettings = (): Settings => ({
   killSwitch: true,
   dns: { kind: 'nord' },
+  allowLan: false,
   autostart: false,
+  startMinimized: true,
+  connectOnLaunch: 'off',
+  notifications: true,
+  hideVirtual: false,
   theme: 'system',
   locale: 'system',
   favorites: [],
@@ -201,6 +217,10 @@ export interface Backend {
   loadSettings(): Promise<Settings>;
   saveSettings(settings: Settings): Promise<void>;
 
+  /** The app's shortcuts for this Windows user. */
+  shortcuts(): Promise<Shortcuts>;
+  setShortcut(kind: ShortcutKind, enabled: boolean): Promise<Shortcuts>;
+
   /** Opens the Nord Account page where access tokens are created. */
   openTokenPage(): Promise<void>;
 
@@ -212,6 +232,9 @@ export interface Backend {
     setTheme(theme: 'light' | 'dark' | null): Promise<void>;
   };
 }
+
+export type ShortcutKind = 'desktop' | 'startMenu';
+export type Shortcuts = Record<ShortcutKind, boolean>;
 
 export const TOKEN_PAGE_URL = 'https://my.nordaccount.com/dashboard/nordvpn/access-tokens/';
 

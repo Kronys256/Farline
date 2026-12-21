@@ -4,17 +4,24 @@ import type { Catalog, PlaceKey } from '@/backend';
 import { useBackend } from '@/backend/instance';
 import { countryName, i18n, type Locale } from '@/i18n';
 import { buildIndex, type Place } from '@/lib/search';
+import { withoutVirtual } from '@/lib/virtual';
+import { useSettings } from '@/stores/settings';
 
 export const useCatalog = defineStore('catalog', () => {
-  const catalog = shallowRef<Catalog>();
+  const raw = shallowRef<Catalog>();
+  const settings = useSettings();
+  /** What the interface offers: without virtual locations if the user asked so. */
+  const catalog = computed(() =>
+    raw.value && settings.settings.hideVirtual ? withoutVirtual(raw.value) : raw.value,
+  );
   const loading = shallowRef(false);
   const locale = computed(() => i18n.global.locale.value as Locale);
 
   async function load() {
-    if (catalog.value || loading.value) return;
+    if (raw.value || loading.value) return;
     loading.value = true;
     try {
-      catalog.value = await useBackend().catalog();
+      raw.value = await useBackend().catalog();
     } finally {
       loading.value = false;
     }

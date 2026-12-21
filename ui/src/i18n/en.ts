@@ -20,6 +20,12 @@ const en: typeof fr = {
     disconnecting: 'Disconnecting',
     error: 'Interrupted',
   },
+  countries: {
+    title: 'Countries',
+    hint: 'one click: the best server',
+    connect: 'Connect to the best server: {country}',
+    servers: '{n} server | {n} servers',
+  },
   status: {
     label: 'Connection status',
     via: 'via {server}',

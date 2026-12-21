@@ -50,6 +50,8 @@
   --water: #e4ecef;
   --land: #f8f5ec;
   --coast: #3a4658;
+  /* Borders between countries: lighter than the coast, decorative. */
+  --border: #b3a78c;
   --graticule: #c9d3d9;
   --city: #6b7684;
 
@@ -77,6 +79,7 @@
   --water: #111a24;
   --land: #243242;
   --coast: #8995a5;
+  --border: #4d5d72;
   --graticule: #26323f;
   --city: #7d8898;
 

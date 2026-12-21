@@ -2,6 +2,7 @@
 import { PhShieldCheck, PhStar, PhWarning } from '@phosphor-icons/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import CountryList from '@/components/CountryList.vue';
 import { formatBytes, formatDuration, formatPercent, formatRate } from '@/lib/format';
 import { shortName } from '@/lib/search';
 import { useCatalog } from '@/stores/catalog';
@@ -154,6 +155,8 @@ const disabled = computed(
       </button>
     </div>
 
+    <CountryList />
+
     <dl class="readings">
       <div class="row">
         <dt>{{ t('status.ip') }}</dt>
@@ -194,6 +197,8 @@ const disabled = computed(
 .status {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
   gap: var(--space-4);
   padding: var(--space-5);
 }
@@ -332,7 +337,7 @@ const disabled = computed(
 .readings {
   display: grid;
   gap: var(--space-2);
-  margin: auto 0 0;
+  margin: 0;
   padding-top: var(--space-4);
   border-top: 1px solid var(--rule);
 }

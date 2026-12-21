@@ -19,6 +19,12 @@ export default {
     disconnecting: 'Déconnexion',
     error: 'Interrompu',
   },
+  countries: {
+    title: 'Pays',
+    hint: 'un clic : le meilleur serveur',
+    connect: 'Se connecter au meilleur serveur : {country}',
+    servers: '{n} serveur | {n} serveurs',
+  },
   status: {
     label: 'État de la connexion',
     via: 'via {server}',

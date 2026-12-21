@@ -94,12 +94,13 @@ impl TunnelBackend for FakeBackend {
 
 struct FakeDirectory {
     server: Option<Server>,
-    fail: bool,
+    /// Shared, so a test can make the API fail after a first connection.
+    fail: Arc<AtomicBool>,
 }
 
 impl ServerDirectory for FakeDirectory {
     fn lookup(&self, id: u64) -> impl Future<Output = Result<Option<Server>, ApiError>> + Send {
-        std::future::ready(if self.fail {
+        std::future::ready(if self.fail.load(Ordering::SeqCst) {
             Err(ApiError::RateLimited)
         } else {
             Ok(self.server.clone().filter(|s| s.id == id))
@@ -156,7 +157,7 @@ fn setup(directory: FakeDirectory) -> (Arc<FakeBackend>, Manager<FakeBackend, Fa
 fn ok_directory() -> FakeDirectory {
     FakeDirectory {
         server: Some(server()),
-        fail: false,
+        fail: Arc::default(),
     }
 }
 
@@ -266,7 +267,7 @@ async fn refuses_endpoint_or_key_not_matching_the_api() {
 async fn unknown_server_and_api_failure() {
     let (_, manager) = setup(FakeDirectory {
         server: None,
-        fail: false,
+        fail: Arc::default(),
     });
     manager.connect(request(true)).await.unwrap();
     assert_eq!(
@@ -280,7 +281,7 @@ async fn unknown_server_and_api_failure() {
 
     let (_, manager) = setup(FakeDirectory {
         server: Some(server()),
-        fail: true,
+        fail: Arc::new(AtomicBool::new(true)),
     });
     manager.connect(request(true)).await.unwrap();
     assert_eq!(
@@ -291,6 +292,38 @@ async fn unknown_server_and_api_failure() {
             .code,
         ErrorCode::ApiUnreachable
     );
+}
+
+#[tokio::test]
+async fn failed_switch_keeps_the_tunnel_and_its_start_time() {
+    let fail = Arc::new(AtomicBool::new(false));
+    let (backend, manager) = setup(FakeDirectory {
+        server: Some(server()),
+        fail: Arc::clone(&fail),
+    });
+    backend.peer_answers.store(true, Ordering::SeqCst);
+    manager.connect(request(true)).await.unwrap();
+    let connected = wait_for(&manager, TunnelState::Connected).await;
+    tokio::time::sleep(Duration::from_millis(30)).await;
+
+    // The API cannot be reached for the switch: nothing is touched.
+    fail.store(true, Ordering::SeqCst);
+    let mut events = manager.subscribe();
+    manager.connect(request(true)).await.unwrap();
+    let report = loop {
+        if let Event::State(s) = events.recv().await.unwrap()
+            && s.state != TunnelState::Connecting
+        {
+            break s;
+        }
+    };
+    assert_eq!(report.state, TunnelState::Connected);
+    assert_eq!(report.error.unwrap().code, ErrorCode::ApiUnreachable);
+    assert_eq!(
+        report.since_unix_ms, connected.since_unix_ms,
+        "the tunnel never dropped"
+    );
+    assert_eq!(backend.starts.load(Ordering::SeqCst), 1);
 }
 
 #[tokio::test]

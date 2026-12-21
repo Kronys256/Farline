@@ -4,8 +4,8 @@
  * canvas transform, so panning and zooming never re-project anything.
  */
 import { geoEqualEarth, geoGraticule, geoInterpolate, geoPath, type GeoProjection } from 'd3-geo';
-import { feature } from 'topojson-client';
-import land110 from 'world-atlas/land-110m.json';
+import { feature, mesh } from 'topojson-client';
+import countries110 from 'world-atlas/countries-110m.json';
 
 export const REF_WIDTH = 1000;
 
@@ -14,17 +14,28 @@ export interface Chart {
   sphere: Path2D;
   graticule: Path2D;
   land: Path2D;
+  /** Land borders between countries (not the coastline). */
+  borders: Path2D;
   /** Reference-space box of the latitudes worth showing at the widest zoom. */
   band: [[number, number], [number, number]];
   project(lon: number, lat: number): [number, number];
 }
 
 type Topology = Parameters<typeof feature>[0];
-type LandTopology = Topology & { objects: { land: Parameters<typeof feature>[1] } };
+type TopoObject = Parameters<typeof feature>[1];
+type CountriesTopology = Topology & { objects: { land: TopoObject; countries: TopoObject } };
 
-function landPath(topology: LandTopology, projection: GeoProjection): Path2D {
-  const geo = feature(topology, topology.objects.land);
-  return new Path2D(geoPath(projection).digits(2)(geo) ?? '');
+export interface Outlines {
+  land: Path2D;
+  borders: Path2D;
+}
+
+/** Land and the borders between countries, from one world-atlas countries file. */
+function outlines(topology: CountriesTopology, projection: GeoProjection): Outlines {
+  const path = geoPath(projection).digits(2);
+  const land = feature(topology, topology.objects.land);
+  const borders = mesh(topology, topology.objects.countries as Parameters<typeof mesh>[1], (a, b) => a !== b);
+  return { land: new Path2D(path(land) ?? ''), borders: new Path2D(path(borders) ?? '') };
 }
 
 export function createChart(): Chart {
@@ -32,7 +43,7 @@ export function createChart(): Chart {
   const path = geoPath(projection).digits(2);
   const sphere = new Path2D(path({ type: 'Sphere' }) ?? '');
   const graticule = new Path2D(path(geoGraticule().step([10, 10])()) ?? '');
-  const land = landPath(land110 as unknown as LandTopology, projection);
+  const { land, borders } = outlines(countries110 as unknown as CountriesTopology, projection);
 
   // Inhabited band: 58°S to 75°N, across all longitudes.
   const samples: [number, number][] = [];
@@ -51,15 +62,16 @@ export function createChart(): Chart {
     sphere,
     graticule,
     land,
+    borders,
     band,
     project: (lon, lat) => (projection([lon, lat]) ?? [Number.NaN, Number.NaN]) as [number, number],
   };
 }
 
-/** The detailed coastline (50m), loaded the first time the user zooms in. */
-export async function loadDetailedLand(projection: GeoProjection): Promise<Path2D> {
-  const { default: topology } = await import('world-atlas/land-50m.json');
-  return landPath(topology as unknown as LandTopology, projection);
+/** The detailed coastline and borders (50m), loaded the first time the user zooms in. */
+export async function loadDetailedOutlines(projection: GeoProjection): Promise<Outlines> {
+  const { default: topology } = await import('world-atlas/countries-50m.json');
+  return outlines(topology as unknown as CountriesTopology, projection);
 }
 
 /** Great-circle route between two [lon, lat] points, projected, `steps + 1` points. */

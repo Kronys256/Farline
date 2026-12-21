@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /*
- * The chart: Canvas 2D, Equal Earth, cities as survey crosses (+), the chosen
+ * The chart: Canvas 2D, Equal Earth with coasts and borders, cities as round
+ * marks of a fixed size on screen (bigger for the larger hubs), the chosen
  * place as ⊕, and while connecting a great-circle course drawn in dashes from
  * where the user is to the server. Orange (« balise ») only ever means
  * "protected": it appears on the course and the destination once connected.
@@ -12,7 +13,7 @@ import { PhGlobeHemisphereWest, PhMinus, PhPlus } from '@phosphor-icons/vue';
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { CityEntry, CountryEntry } from '@/backend';
-import { createChart, loadDetailedLand, niceScale, routePoints, type Chart } from '@/lib/chart';
+import { createChart, loadDetailedOutlines, niceScale, routePoints, type Chart, type Outlines } from '@/lib/chart';
 import { formatCoordinates, formatKm } from '@/lib/format';
 import { useCatalog } from '@/stores/catalog';
 import { useConnection } from '@/stores/connection';
@@ -30,13 +31,14 @@ const pointer = shallowRef<[number, number]>();
 const scale = ref({ km: 1000, px: 96 });
 
 const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HIT_RADIUS = 12;
+/** Generous on purpose: the marks are small, the click target is not. */
+const HIT_RADIUS = 16;
 const DETAIL_ZOOM = 3;
 
 let chart: Chart | undefined;
 /** `chart` is not reactive (it holds Path2D objects); this flag is. */
 const chartReady = ref(false);
-let detailedLand: Path2D | undefined;
+let detailed: Outlines | undefined;
 let detailedLoading = false;
 let ctx: CanvasRenderingContext2D | null = null;
 let width = 0;
@@ -58,6 +60,7 @@ interface Palette {
   water: string;
   land: string;
   coast: string;
+  border: string;
   graticule: string;
   city: string;
   ink: string;
@@ -76,6 +79,7 @@ function readColors() {
     water: v('--water'),
     land: v('--land'),
     coast: v('--coast'),
+    border: v('--border'),
     graticule: v('--graticule'),
     city: v('--city'),
     ink: v('--ink'),
@@ -194,6 +198,13 @@ function request() {
   if (!frame) frame = requestAnimationFrame(draw);
 }
 
+/** Radius on screen of a city mark: the same at every zoom, a bit larger for hubs. */
+function markRadius(city: CityEntry): number {
+  if (city.serverCount >= 100) return 5.5;
+  if (city.serverCount >= 20) return 4.5;
+  return 3.5;
+}
+
 function cross(c: CanvasRenderingContext2D, x: number, y: number, r: number) {
   c.moveTo(x - r, y);
   c.lineTo(x + r, y);
@@ -259,9 +270,13 @@ function draw(now: number) {
   c.lineWidth = 0.7 / k;
   c.strokeStyle = pal.graticule;
   c.stroke(chart.graticule);
-  const land = view.k >= DETAIL_ZOOM && detailedLand ? detailedLand : chart.land;
+  const outlines = view.k >= DETAIL_ZOOM && detailed ? detailed : chart;
+  const land = outlines.land;
   c.fillStyle = pal.land;
   c.fill(land);
+  c.lineWidth = 0.7 / k;
+  c.strokeStyle = pal.border;
+  c.stroke(outlines.borders);
   c.lineWidth = 0.9 / k;
   c.lineJoin = 'round';
   c.strokeStyle = pal.coast;
@@ -273,30 +288,30 @@ function draw(now: number) {
   // Screen-space layers.
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const p2p = connection.p2pOnly;
-  const crossR = Math.min(5, 2.5 + view.k * 0.35);
-  c.lineWidth = 1.1;
-  c.lineCap = 'butt';
-  c.strokeStyle = pal.city;
-  c.beginPath();
-  const dimmed: [number, number][] = [];
   const visible: { m: Mark; sx: number; sy: number }[] = [];
+  const dimmed: { m: Mark; sx: number; sy: number }[] = [];
   for (const m of marks.value) {
     const [sx, sy] = toScreen(m.x, m.y);
     if (sx < -10 || sy < -10 || sx > width + 10 || sy > height + 10) continue;
-    if (p2p && !m.city.hasP2p) {
-      dimmed.push([sx, sy]);
-      continue;
-    }
-    cross(c, sx, sy, crossR);
-    visible.push({ m, sx, sy });
+    (p2p && !m.city.hasP2p ? dimmed : visible).push({ m, sx, sy });
   }
-  c.stroke();
-  if (dimmed.length) {
-    c.globalAlpha = 0.3;
+  // Small hubs first, so the larger marks stay on top where they overlap.
+  const bySize = (a: { m: Mark }, b: { m: Mark }) => a.m.city.serverCount - b.m.city.serverCount;
+  c.lineWidth = 1.5;
+  c.strokeStyle = pal.paper;
+  c.fillStyle = pal.city;
+  c.globalAlpha = 0.3;
+  for (const { m, sx, sy } of dimmed) {
     c.beginPath();
-    for (const [sx, sy] of dimmed) cross(c, sx, sy, crossR);
+    c.arc(sx, sy, markRadius(m.city), 0, Math.PI * 2);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+  for (const { m, sx, sy } of [...visible].sort(bySize)) {
+    c.beginPath();
+    c.arc(sx, sy, markRadius(m.city), 0, Math.PI * 2);
+    c.fill();
     c.stroke();
-    c.globalAlpha = 1;
   }
 
   const state = connection.state;
@@ -322,10 +337,11 @@ function draw(now: number) {
     for (const { m, sx, sy } of sorted) {
       if (place && m.city.name === place.name) continue;
       const w = c.measureText(m.city.name).width;
-      const box: [number, number, number, number] = [sx + 6, sy - 14, sx + 10 + w, sy + 2];
+      const r = markRadius(m.city);
+      const box: [number, number, number, number] = [sx + r + 2, sy - 14, sx + r + 6 + w, sy + 2];
       if (taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
       taken.push(box);
-      label(c, m.city.name, sx + 7, sy - 4, pal.ink2);
+      label(c, m.city.name, sx + r + 4, sy - 4, pal.ink2);
     }
   }
 
@@ -379,12 +395,17 @@ function draw(now: number) {
     const m = marks.value.find((x) => x.city.id === hovered.value?.city.id);
     if (m) {
       const [sx, sy] = toScreen(m.x, m.y);
+      const r = markRadius(m.city);
       c.beginPath();
-      c.arc(sx, sy, 7, 0, Math.PI * 2);
-      c.lineWidth = 1.2;
+      c.arc(sx, sy, r, 0, Math.PI * 2);
+      c.fillStyle = pal.ink;
+      c.fill();
+      c.beginPath();
+      c.arc(sx, sy, r + 4, 0, Math.PI * 2);
+      c.lineWidth = 1.5;
       c.strokeStyle = pal.ink;
       c.stroke();
-      label(c, `${m.city.name}`, sx + 10, sy + 16, pal.ink, 13);
+      label(c, m.city.name, sx + r + 7, sy + r + 12, pal.ink, 13);
     }
   }
 
@@ -540,10 +561,10 @@ onMounted(async () => {
       .scaleExtent([1, 40])
       .on('zoom', (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => {
         view = e.transform;
-        if (view.k >= DETAIL_ZOOM && !detailedLand && !detailedLoading && chart) {
+        if (view.k >= DETAIL_ZOOM && !detailed && !detailedLoading && chart) {
           detailedLoading = true;
-          void loadDetailedLand(chart.projection).then((p) => {
-            detailedLand = p;
+          void loadDetailedOutlines(chart.projection).then((o) => {
+            detailed = o;
             request();
           });
         }

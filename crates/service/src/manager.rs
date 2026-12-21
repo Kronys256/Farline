@@ -187,8 +187,11 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
         let report = {
             let mut inner = self.inner();
             let before = inner.report.state;
+            let since_before = inner.report.since_unix_ms;
             update(&mut inner.report);
-            if inner.report.state != before {
+            // A restored report keeps its own start time (a failed switch
+            // leaves the running tunnel as it was).
+            if inner.report.state != before && inner.report.since_unix_ms == since_before {
                 inner.report.since_unix_ms = now_ms();
                 info!(from = ?before, to = ?inner.report.state, "state change");
             }

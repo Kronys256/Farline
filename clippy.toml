@@ -1,0 +1,4 @@
+doc-valid-idents = [
+    "KroVPN", "NordVPN", "NordLynx", "WireGuard", "WireGuardNT", "OpenVPN", "IPv4", "IPv6",
+    "Curve25519", "DPAPI", "..",
+]

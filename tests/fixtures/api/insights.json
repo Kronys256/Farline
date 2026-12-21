@@ -1,0 +1,13 @@
+{
+  "city": "Lyon",
+  "country": "France",
+  "country_code": "FR",
+  "ip": "203.0.113.7",
+  "isp": "Example ISP",
+  "isp_asn": 64500,
+  "latitude": 45.75,
+  "longitude": 4.85,
+  "protected": false,
+  "state_code": "ARA",
+  "zip_code": "69001"
+}

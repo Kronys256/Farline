@@ -1,0 +1,4694 @@
+[
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5341.nordvpn.com",
+    "id": 958391,
+    "load": 28,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5341",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "212.102.33.104",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5341.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5341.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "1QKn7yyg6qDYpvcNG0vUvBJqmDsMHOxI1Z0unr4Gu2Q="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5818.nordvpn.com",
+    "id": 962960,
+    "load": 25,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5818",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.32",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5818.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5818.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "I9cjqFd201dpx9lRttIs0pXdw5UzHfcNs+WIQzfOZEo="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5819.nordvpn.com",
+    "id": 962963,
+    "load": 20,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5819",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.34",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5819.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5819.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Kf61jvfezz8xn82UBQ+GYDwIlAteCjODSrPxSzoV3mQ="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5820.nordvpn.com",
+    "id": 962966,
+    "load": 19,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5820",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.36",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5820.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5820.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "cBwDIl6KtN3QC5mKQugtL4cSzoW6upFGcEV+9VPjPTM="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5821.nordvpn.com",
+    "id": 962969,
+    "load": 18,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5821",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.38",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5821.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5821.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "HVq/MsZYZx/OXr+x+lMWql8a4oqbUPVagwpfNlM55Ao="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5822.nordvpn.com",
+    "id": 962972,
+    "load": 20,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5822",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.40",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5822.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5822.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "97EhYMmAFFP4cfCQii58ssRaD9Z7on8nluA1IP0Iq3A="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5823.nordvpn.com",
+    "id": 962975,
+    "load": 21,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5823",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.42",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5823.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5823.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Mis6byvQKPmcrgk4xpzQ1DEJUs4wnt4D4YGX9eGVGzc="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5824.nordvpn.com",
+    "id": 962978,
+    "load": 17,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5824",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.44",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5824.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5824.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "wqBPgKqgTC0r20j2HRgS34oquKroASYLyq4yekgSTH8="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5825.nordvpn.com",
+    "id": 962981,
+    "load": 20,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5825",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.46",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5825.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5825.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "sSSLs/2Dc7G53h6sVpd9nJBYmkhsbVqkV6N9QZRgigk="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us5826.nordvpn.com",
+    "id": 962984,
+    "load": 17,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8971718,
+            "name": "New York"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #5826",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "62.182.99.48",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5826.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us5826.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "AmEtqedLnV+SVyLhf8lAq0HvPGvXx1i2pdI9U1HQN1Q="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "ch334.nordvpn.com",
+    "id": 983239,
+    "load": 24,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland #334",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "178.239.165.14",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch334.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch334.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "ULiLcxoVy+vHYV0WWapxF9LavMQ7ihcZgCgHRyDSSEM="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "ch335.nordvpn.com",
+    "id": 983242,
+    "load": 15,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland #335",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "178.239.165.16",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch335.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch335.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "de+6nE+naYOpiUeZTQKzeHxIhq8VMX7a5XYi3Cu1PQo="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "ch336.nordvpn.com",
+    "id": 983245,
+    "load": 16,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland #336",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "178.239.165.18",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch336.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch336.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "UzvTyOUibwrPUAL11s5kQFrdi4JWCEJUQzmUVuUnvC4="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "ch337.nordvpn.com",
+    "id": 983248,
+    "load": 23,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland #337",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "178.239.165.20",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch337.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch337.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "QiRooMS8WEkScjLWkrCX8705udj75N3olTmZiDK59U0="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "ch338.nordvpn.com",
+    "id": 983251,
+    "load": 17,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland #338",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "178.239.165.22",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch338.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch338.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "LLWzpRZ98qtxHSN3qjMqvwzNrhZXq9N30AjHT87nGGA="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "ch339.nordvpn.com",
+    "id": 983254,
+    "load": 17,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland #339",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "178.239.165.24",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch339.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "ch339.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "SqGQrBt7UEeXT/m6i5dpsPQWRvlw053NY3YqqJVbhSQ="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr896.nordvpn.com",
+    "id": 991817,
+    "load": 18,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #896",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.14",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr896.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr896.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "zQVuEY1HyV2UGxvo09Ax1S1hDA6LxCzSfFI1FFk+zmA="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr897.nordvpn.com",
+    "id": 991820,
+    "load": 31,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #897",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.15",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr897.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr897.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "AgJ4KK7o9U8y3XEhrNolCUatSVeJZmBxKpy0o4UeXgc="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr898.nordvpn.com",
+    "id": 991823,
+    "load": 21,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #898",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.16",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr898.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr898.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "ceWOy95A4OluBgBo1n23TAy4raoYe7PsHRXsQp/e+jk="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr899.nordvpn.com",
+    "id": 991826,
+    "load": 15,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #899",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.17",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr899.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr899.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Mt8IJf4ecUUqBTBjAX+8JaTWk6dBOMvxSaJqmShNwVI="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr900.nordvpn.com",
+    "id": 991829,
+    "load": 17,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #900",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.18",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr900.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr900.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "VRvwCyKyyUnqBlmBBbjRfnHRMRk474TzutWmeB9SZUA="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr901.nordvpn.com",
+    "id": 991832,
+    "load": 27,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #901",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.19",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr901.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr901.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Y1v4OgTMIifKYtieATA9y+M3vL1N2Ho27kvByw76CiM="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr902.nordvpn.com",
+    "id": 991835,
+    "load": 17,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #902",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.20",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr902.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr902.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Ly8NSZxF7jMCYLX6wW6D/SHOmoI/o75P0s3ZEXarOFY="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr903.nordvpn.com",
+    "id": 991838,
+    "load": 16,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #903",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.21",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr903.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr903.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "4Hxg3QVX7SDYqthdZWZjZw7IPqz8D1OWlodLttSPfjo="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr904.nordvpn.com",
+    "id": 991841,
+    "load": 26,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #904",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.22",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr904.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr904.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "74Y4keRUt6NR8ZK0hshFtIr/8iDM4cLVAoPewY8bqSc="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr905.nordvpn.com",
+    "id": 991844,
+    "load": 16,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #905",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.23",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr905.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr905.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "kkFnn5mwruGlDpdhd7HBtpKrKK96HNGDVw+QPwnQ3j0="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr906.nordvpn.com",
+    "id": 991847,
+    "load": 21,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #906",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.24",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr906.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr906.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "hzyOlAPYZTm6UDmph3sk4tlUB6PTp6ZVJjFOwQtWaGo="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "fr907.nordvpn.com",
+    "id": 991850,
+    "load": 18,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 2886284,
+            "name": "Paris"
+          },
+          "code": "FR"
+        }
+      }
+    ],
+    "name": "France #907",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "185.61.156.25",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr907.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr907.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "D8Or+YXzA8pER1ttr1J1iDYSe63iLyjQIKsbUeOLSwk="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "asia_pacific"
+      }
+    ],
+    "hostname": "jp838.nordvpn.com",
+    "id": 1008662,
+    "load": 13,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 4633349,
+            "name": "Tokyo"
+          },
+          "code": "JP"
+        }
+      }
+    ],
+    "name": "Japan #838",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "186.247.39.6",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp838.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp838.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "w+LQKq/m/+hl+b+gHkJWwX0s1bO+GJ6XEm9h3SxgpRw="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "asia_pacific"
+      }
+    ],
+    "hostname": "jp839.nordvpn.com",
+    "id": 1008663,
+    "load": 20,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 4633349,
+            "name": "Tokyo"
+          },
+          "code": "JP"
+        }
+      }
+    ],
+    "name": "Japan #839",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "186.247.39.20",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp839.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp839.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "jmMQBpnUFnG7/lmH/jGnIxJDJUSw4KS8sHlAZjsyYQo="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "asia_pacific"
+      }
+    ],
+    "hostname": "jp840.nordvpn.com",
+    "id": 1008664,
+    "load": 14,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 4633349,
+            "name": "Tokyo"
+          },
+          "code": "JP"
+        }
+      }
+    ],
+    "name": "Japan #840",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "186.247.39.34",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp840.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp840.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "b0rxKgiBi+ETLes84WKYYkI186IAm0XWTKt3+qTgK2A="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "asia_pacific"
+      }
+    ],
+    "hostname": "jp841.nordvpn.com",
+    "id": 1008665,
+    "load": 16,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 4633349,
+            "name": "Tokyo"
+          },
+          "code": "JP"
+        }
+      }
+    ],
+    "name": "Japan #841",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "186.247.39.48",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp841.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp841.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "MYj8ncUOcB3h4bfxRpLeUL16FfP2wBXMIYmvajMtfnQ="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "asia_pacific"
+      }
+    ],
+    "hostname": "jp842.nordvpn.com",
+    "id": 1008666,
+    "load": 16,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 4633349,
+            "name": "Tokyo"
+          },
+          "code": "JP"
+        }
+      }
+    ],
+    "name": "Japan #842",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "186.247.39.62",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp842.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp842.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "gCUdRsPEYbPZMyV7qSasGabtmsqm8MQW2moWMr/Z9io="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "asia_pacific"
+      }
+    ],
+    "hostname": "jp843.nordvpn.com",
+    "id": 1008667,
+    "load": 15,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 4633349,
+            "name": "Tokyo"
+          },
+          "code": "JP"
+        }
+      }
+    ],
+    "name": "Japan #843",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "186.247.39.76",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp843.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "jp843.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "zuBl2LzZw98BKukJhlRAvCPYFhbUYGb6SYrCCbo7BlE="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us12487.nordvpn.com",
+    "id": 1007938,
+    "load": 13,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8808860,
+            "name": "Honolulu"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #12487",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      },
+      {
+        "identifier": "virtual_location",
+        "values": [
+          {
+            "value": "true"
+          }
+        ]
+      }
+    ],
+    "station": "216.203.31.2",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us12487.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us12487.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "1wQHDjvRcxjp55N/VBVYJ/qJaeaOVKQxDxAPYh4b80U="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_standard"
+      },
+      {
+        "identifier": "legacy_p2p"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us12488.nordvpn.com",
+    "id": 1007939,
+    "load": 14,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 8808860,
+            "name": "Honolulu"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #12488",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.1.0"
+          }
+        ]
+      },
+      {
+        "identifier": "virtual_location",
+        "values": [
+          {
+            "value": "true"
+          }
+        ]
+      }
+    ],
+    "station": "216.203.31.12",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us12488.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "53e9Oez8U9lxfwRjMeLHa1FHA076NA5e/biXoXKKZgo="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us12488.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_double_vpn"
+      },
+      {
+        "identifier": "europe"
+      }
+    ],
+    "hostname": "uk-nl10.nordvpn.com",
+    "id": 979997,
+    "load": 26,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 6076868,
+            "name": "Amsterdam"
+          },
+          "code": "NL"
+        }
+      }
+    ],
+    "name": "United Kingdom - Netherlands #10",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.0.0"
+          }
+        ]
+      },
+      {
+        "identifier": "entry_location_country_code",
+        "values": [
+          {
+            "value": "GB"
+          }
+        ]
+      }
+    ],
+    "station": "109.70.150.97",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "M5MDMkOiGcIe+bl0obzf14E5Rg/X4qIcCiu07QUtJCE="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "europe"
+      },
+      {
+        "identifier": "legacy_onion_over_vpn"
+      }
+    ],
+    "hostname": "ch-onion2.nordvpn.com",
+    "id": 975293,
+    "load": 23,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 1171814,
+            "name": "Zurich"
+          },
+          "code": "CH"
+        }
+      }
+    ],
+    "name": "Switzerland Onion #2",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.0.0"
+          }
+        ]
+      }
+    ],
+    "station": "37.120.137.172",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "ikev2",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Vr3jqcNKyiFWd9sAIzsOAURyfxTw8Xw7G4mjYOl8R2I="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "identifier": "legacy_dedicated_ip"
+      },
+      {
+        "identifier": "the_americas"
+      }
+    ],
+    "hostname": "us2943.nordvpn.com",
+    "id": 947235,
+    "load": 0,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "id": 9080300,
+            "name": "Dallas"
+          },
+          "code": "US"
+        }
+      }
+    ],
+    "name": "United States #2943",
+    "specifications": [
+      {
+        "identifier": "version",
+        "values": [
+          {
+            "value": "2.0.0"
+          }
+        ]
+      }
+    ],
+    "station": "89.187.175.97",
+    "status": "online",
+    "technologies": [
+      {
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_dedicated_udp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "openvpn_dedicated_tcp",
+        "metadata": [],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Nj2WMWsK6N+zd1ovyQGrRwYEgIijVIO92fbDlZAriEg="
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us2943.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      },
+      {
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "us2943.proxy.nordvpn.com"
+          }
+        ],
+        "pivot": {
+          "status": "online"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[package]
+name = "krovpn-devcli"
+description = "Developer command line for KroVPN (API exploration, config generation, service control)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "devcli"
+path = "src/main.rs"
+
+[dependencies]
+krovpn-core.workspace = true
+clap.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

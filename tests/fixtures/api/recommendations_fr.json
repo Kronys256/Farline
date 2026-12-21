@@ -1,0 +1,764 @@
+[
+  {
+    "created_at": "2026-08-12 09:17:06",
+    "groups": [
+      {
+        "created_at": "2017-06-13 13:43:00",
+        "id": 11,
+        "identifier": "legacy_standard",
+        "title": "Standard VPN servers",
+        "type": {
+          "created_at": "2017-06-13 13:40:17",
+          "id": 3,
+          "identifier": "legacy_group_category",
+          "title": "Legacy category",
+          "updated_at": "2017-06-13 13:40:23"
+        },
+        "updated_at": "2017-06-13 13:43:00"
+      },
+      {
+        "created_at": "2017-06-13 13:43:38",
+        "id": 15,
+        "identifier": "legacy_p2p",
+        "title": "P2P",
+        "type": {
+          "created_at": "2017-06-13 13:40:17",
+          "id": 3,
+          "identifier": "legacy_group_category",
+          "title": "Legacy category",
+          "updated_at": "2017-06-13 13:40:23"
+        },
+        "updated_at": "2017-06-13 13:43:38"
+      },
+      {
+        "created_at": "2017-10-27 14:17:17",
+        "id": 19,
+        "identifier": "europe",
+        "title": "Europe",
+        "type": {
+          "created_at": "2017-10-27 14:16:30",
+          "id": 5,
+          "identifier": "regions",
+          "title": "Regions",
+          "updated_at": "2017-10-27 14:16:30"
+        },
+        "updated_at": "2017-10-27 14:17:17"
+      }
+    ],
+    "hostname": "fr1261.nordvpn.com",
+    "id": 1013780,
+    "ips": [
+      {
+        "created_at": "2026-08-12 09:17:06",
+        "id": 2807203,
+        "ip": {
+          "id": 48846253,
+          "ip": "187.13.198.185",
+          "version": 4
+        },
+        "ip_id": 48846253,
+        "server_id": 1013780,
+        "type": "entry",
+        "updated_at": "2026-08-12 09:17:06"
+      }
+    ],
+    "ipv6_station": "",
+    "load": 13,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "dns_name": "marseille",
+            "hub_score": 0,
+            "id": 2867102,
+            "identifier": "fr_marseille",
+            "latitude": 43.285413,
+            "longitude": 5.37606,
+            "name": "Marseille"
+          },
+          "code": "FR",
+          "id": 74,
+          "name": "France",
+          "subdivision": null
+        },
+        "created_at": "2021-04-13 13:03:39",
+        "id": 4061,
+        "latitude": 43.285413,
+        "longitude": 5.37606,
+        "updated_at": "2021-04-13 13:03:39"
+      }
+    ],
+    "name": "France #1261",
+    "services": [
+      {
+        "created_at": "2017-03-21 12:00:45",
+        "id": 1,
+        "identifier": "vpn",
+        "name": "VPN",
+        "updated_at": "2017-05-25 13:13:31"
+      },
+      {
+        "created_at": "2017-05-29 19:38:30",
+        "id": 5,
+        "identifier": "proxy",
+        "name": "Proxy",
+        "updated_at": "2017-05-29 19:39:30"
+      }
+    ],
+    "specifications": [
+      {
+        "id": 8,
+        "identifier": "version",
+        "title": "Version",
+        "values": [
+          {
+            "id": 257,
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "187.13.198.185",
+    "status": "online",
+    "technologies": [
+      {
+        "created_at": "2017-03-21 12:00:24",
+        "id": 1,
+        "identifier": "ikev2",
+        "metadata": [],
+        "name": "IKEv2/IPSec",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 1
+        },
+        "updated_at": "2017-09-05 14:20:16"
+      },
+      {
+        "created_at": "2017-05-04 08:03:24",
+        "id": 3,
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "name": "OpenVPN UDP",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 3
+        },
+        "updated_at": "2017-05-09 19:27:37"
+      },
+      {
+        "created_at": "2017-05-09 19:28:14",
+        "id": 5,
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "name": "OpenVPN TCP",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 5
+        },
+        "updated_at": "2017-05-09 19:28:14"
+      },
+      {
+        "created_at": "2017-10-02 12:45:14",
+        "id": 21,
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr1261.proxy.nordvpn.com"
+          }
+        ],
+        "name": "HTTP Proxy (SSL)",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 21
+        },
+        "updated_at": "2017-10-02 12:45:14"
+      },
+      {
+        "created_at": "2017-10-02 12:50:49",
+        "id": 23,
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr1261.proxy.nordvpn.com"
+          }
+        ],
+        "name": "HTTP CyberSec Proxy (SSL)",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 23
+        },
+        "updated_at": "2017-10-02 12:50:49"
+      },
+      {
+        "created_at": "2019-02-14 14:08:43",
+        "id": 35,
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "IeWovayrrFdA47IQAvrWIyRCMO0cJWqYwOKRy/jJJW0="
+          }
+        ],
+        "name": "Wireguard",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 35
+        },
+        "updated_at": "2019-02-14 14:08:43"
+      },
+      {
+        "created_at": "2024-10-07 10:17:17",
+        "id": 51,
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "name": "NordWhisper",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 51
+        },
+        "updated_at": "2024-10-07 10:17:17"
+      },
+      {
+        "created_at": "2026-03-20 14:24:49",
+        "id": 56,
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "name": "NordWhisper UDP",
+        "pivot": {
+          "server_id": 1013780,
+          "status": "online",
+          "technology_id": 56
+        },
+        "updated_at": "2026-03-20 14:24:49"
+      }
+    ],
+    "updated_at": "2026-12-21 10:21:21"
+  },
+  {
+    "created_at": "2026-07-29 11:51:46",
+    "groups": [
+      {
+        "created_at": "2017-06-13 13:43:00",
+        "id": 11,
+        "identifier": "legacy_standard",
+        "title": "Standard VPN servers",
+        "type": {
+          "created_at": "2017-06-13 13:40:17",
+          "id": 3,
+          "identifier": "legacy_group_category",
+          "title": "Legacy category",
+          "updated_at": "2017-06-13 13:40:23"
+        },
+        "updated_at": "2017-06-13 13:43:00"
+      },
+      {
+        "created_at": "2017-06-13 13:43:38",
+        "id": 15,
+        "identifier": "legacy_p2p",
+        "title": "P2P",
+        "type": {
+          "created_at": "2017-06-13 13:40:17",
+          "id": 3,
+          "identifier": "legacy_group_category",
+          "title": "Legacy category",
+          "updated_at": "2017-06-13 13:40:23"
+        },
+        "updated_at": "2017-06-13 13:43:38"
+      },
+      {
+        "created_at": "2017-10-27 14:17:17",
+        "id": 19,
+        "identifier": "europe",
+        "title": "Europe",
+        "type": {
+          "created_at": "2017-10-27 14:16:30",
+          "id": 5,
+          "identifier": "regions",
+          "title": "Regions",
+          "updated_at": "2017-10-27 14:16:30"
+        },
+        "updated_at": "2017-10-27 14:17:17"
+      }
+    ],
+    "hostname": "fr1286.nordvpn.com",
+    "id": 1011009,
+    "ips": [
+      {
+        "created_at": "2026-07-29 11:51:46",
+        "id": 2761187,
+        "ip": {
+          "id": 48846541,
+          "ip": "187.13.199.217",
+          "version": 4
+        },
+        "ip_id": 48846541,
+        "server_id": 1011009,
+        "type": "entry",
+        "updated_at": "2026-07-29 11:51:46"
+      }
+    ],
+    "ipv6_station": "",
+    "load": 12,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "dns_name": "marseille",
+            "hub_score": 0,
+            "id": 2867102,
+            "identifier": "fr_marseille",
+            "latitude": 43.285413,
+            "longitude": 5.37606,
+            "name": "Marseille"
+          },
+          "code": "FR",
+          "id": 74,
+          "name": "France",
+          "subdivision": null
+        },
+        "created_at": "2021-04-13 13:03:39",
+        "id": 4061,
+        "latitude": 43.285413,
+        "longitude": 5.37606,
+        "updated_at": "2021-04-13 13:03:39"
+      }
+    ],
+    "name": "France #1286",
+    "services": [
+      {
+        "created_at": "2017-03-21 12:00:45",
+        "id": 1,
+        "identifier": "vpn",
+        "name": "VPN",
+        "updated_at": "2017-05-25 13:13:31"
+      },
+      {
+        "created_at": "2017-05-29 19:38:30",
+        "id": 5,
+        "identifier": "proxy",
+        "name": "Proxy",
+        "updated_at": "2017-05-29 19:39:30"
+      }
+    ],
+    "specifications": [
+      {
+        "id": 8,
+        "identifier": "version",
+        "title": "Version",
+        "values": [
+          {
+            "id": 257,
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "187.13.199.217",
+    "status": "online",
+    "technologies": [
+      {
+        "created_at": "2017-03-21 12:00:24",
+        "id": 1,
+        "identifier": "ikev2",
+        "metadata": [],
+        "name": "IKEv2/IPSec",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 1
+        },
+        "updated_at": "2017-09-05 14:20:16"
+      },
+      {
+        "created_at": "2017-05-04 08:03:24",
+        "id": 3,
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "name": "OpenVPN UDP",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 3
+        },
+        "updated_at": "2017-05-09 19:27:37"
+      },
+      {
+        "created_at": "2017-05-09 19:28:14",
+        "id": 5,
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "name": "OpenVPN TCP",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 5
+        },
+        "updated_at": "2017-05-09 19:28:14"
+      },
+      {
+        "created_at": "2017-10-02 12:45:14",
+        "id": 21,
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr1286.proxy.nordvpn.com"
+          }
+        ],
+        "name": "HTTP Proxy (SSL)",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 21
+        },
+        "updated_at": "2017-10-02 12:45:14"
+      },
+      {
+        "created_at": "2017-10-02 12:50:49",
+        "id": 23,
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr1286.proxy.nordvpn.com"
+          }
+        ],
+        "name": "HTTP CyberSec Proxy (SSL)",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 23
+        },
+        "updated_at": "2017-10-02 12:50:49"
+      },
+      {
+        "created_at": "2019-02-14 14:08:43",
+        "id": 35,
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "Pw/Q5zMcPaHahap+EhuY4K51RNdYyRa+0y+QU/soTy8="
+          }
+        ],
+        "name": "Wireguard",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 35
+        },
+        "updated_at": "2019-02-14 14:08:43"
+      },
+      {
+        "created_at": "2024-10-07 10:17:17",
+        "id": 51,
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "name": "NordWhisper",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 51
+        },
+        "updated_at": "2024-10-07 10:17:17"
+      },
+      {
+        "created_at": "2026-03-20 14:24:49",
+        "id": 56,
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "name": "NordWhisper UDP",
+        "pivot": {
+          "server_id": 1011009,
+          "status": "online",
+          "technology_id": 56
+        },
+        "updated_at": "2026-03-20 14:24:49"
+      }
+    ],
+    "updated_at": "2026-12-21 10:21:20"
+  },
+  {
+    "created_at": "2026-08-10 10:33:24",
+    "groups": [
+      {
+        "created_at": "2017-06-13 13:43:00",
+        "id": 11,
+        "identifier": "legacy_standard",
+        "title": "Standard VPN servers",
+        "type": {
+          "created_at": "2017-06-13 13:40:17",
+          "id": 3,
+          "identifier": "legacy_group_category",
+          "title": "Legacy category",
+          "updated_at": "2017-06-13 13:40:23"
+        },
+        "updated_at": "2017-06-13 13:43:00"
+      },
+      {
+        "created_at": "2017-06-13 13:43:38",
+        "id": 15,
+        "identifier": "legacy_p2p",
+        "title": "P2P",
+        "type": {
+          "created_at": "2017-06-13 13:40:17",
+          "id": 3,
+          "identifier": "legacy_group_category",
+          "title": "Legacy category",
+          "updated_at": "2017-06-13 13:40:23"
+        },
+        "updated_at": "2017-06-13 13:43:38"
+      },
+      {
+        "created_at": "2017-10-27 14:17:17",
+        "id": 19,
+        "identifier": "europe",
+        "title": "Europe",
+        "type": {
+          "created_at": "2017-10-27 14:16:30",
+          "id": 5,
+          "identifier": "regions",
+          "title": "Regions",
+          "updated_at": "2017-10-27 14:16:30"
+        },
+        "updated_at": "2017-10-27 14:17:17"
+      }
+    ],
+    "hostname": "fr1238.nordvpn.com",
+    "id": 1013427,
+    "ips": [
+      {
+        "created_at": "2026-08-10 10:33:24",
+        "id": 2801959,
+        "ip": {
+          "id": 48845943,
+          "ip": "187.13.197.131",
+          "version": 4
+        },
+        "ip_id": 48845943,
+        "server_id": 1013427,
+        "type": "entry",
+        "updated_at": "2026-08-10 10:33:24"
+      }
+    ],
+    "ipv6_station": "",
+    "load": 13,
+    "locations": [
+      {
+        "country": {
+          "city": {
+            "dns_name": "marseille",
+            "hub_score": 0,
+            "id": 2867102,
+            "identifier": "fr_marseille",
+            "latitude": 43.285413,
+            "longitude": 5.37606,
+            "name": "Marseille"
+          },
+          "code": "FR",
+          "id": 74,
+          "name": "France",
+          "subdivision": null
+        },
+        "created_at": "2021-04-13 13:03:39",
+        "id": 4061,
+        "latitude": 43.285413,
+        "longitude": 5.37606,
+        "updated_at": "2021-04-13 13:03:39"
+      }
+    ],
+    "name": "France #1238",
+    "services": [
+      {
+        "created_at": "2017-03-21 12:00:45",
+        "id": 1,
+        "identifier": "vpn",
+        "name": "VPN",
+        "updated_at": "2017-05-25 13:13:31"
+      },
+      {
+        "created_at": "2017-05-29 19:38:30",
+        "id": 5,
+        "identifier": "proxy",
+        "name": "Proxy",
+        "updated_at": "2017-05-29 19:39:30"
+      }
+    ],
+    "specifications": [
+      {
+        "id": 8,
+        "identifier": "version",
+        "title": "Version",
+        "values": [
+          {
+            "id": 257,
+            "value": "2.1.0"
+          }
+        ]
+      }
+    ],
+    "station": "187.13.197.131",
+    "status": "online",
+    "technologies": [
+      {
+        "created_at": "2017-03-21 12:00:24",
+        "id": 1,
+        "identifier": "ikev2",
+        "metadata": [],
+        "name": "IKEv2/IPSec",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 1
+        },
+        "updated_at": "2017-09-05 14:20:16"
+      },
+      {
+        "created_at": "2017-05-04 08:03:24",
+        "id": 3,
+        "identifier": "openvpn_udp",
+        "metadata": [],
+        "name": "OpenVPN UDP",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 3
+        },
+        "updated_at": "2017-05-09 19:27:37"
+      },
+      {
+        "created_at": "2017-05-09 19:28:14",
+        "id": 5,
+        "identifier": "openvpn_tcp",
+        "metadata": [],
+        "name": "OpenVPN TCP",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 5
+        },
+        "updated_at": "2017-05-09 19:28:14"
+      },
+      {
+        "created_at": "2017-10-02 12:45:14",
+        "id": 21,
+        "identifier": "proxy_ssl",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr1238.proxy.nordvpn.com"
+          }
+        ],
+        "name": "HTTP Proxy (SSL)",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 21
+        },
+        "updated_at": "2017-10-02 12:45:14"
+      },
+      {
+        "created_at": "2017-10-02 12:50:49",
+        "id": 23,
+        "identifier": "proxy_ssl_cybersec",
+        "metadata": [
+          {
+            "name": "proxy_hostname",
+            "value": "fr1238.proxy.nordvpn.com"
+          }
+        ],
+        "name": "HTTP CyberSec Proxy (SSL)",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 23
+        },
+        "updated_at": "2017-10-02 12:50:49"
+      },
+      {
+        "created_at": "2019-02-14 14:08:43",
+        "id": 35,
+        "identifier": "wireguard_udp",
+        "metadata": [
+          {
+            "name": "public_key",
+            "value": "lvzM7ZXuwgnrdLvaTYUIl3DKkS39dHTQAI82PEMJxQo="
+          }
+        ],
+        "name": "Wireguard",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 35
+        },
+        "updated_at": "2019-02-14 14:08:43"
+      },
+      {
+        "created_at": "2024-10-07 10:17:17",
+        "id": 51,
+        "identifier": "nordwhisper",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "name": "NordWhisper",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 51
+        },
+        "updated_at": "2024-10-07 10:17:17"
+      },
+      {
+        "created_at": "2026-03-20 14:24:49",
+        "id": 56,
+        "identifier": "nordwhisper_udp",
+        "metadata": [
+          {
+            "name": "port",
+            "value": "443"
+          }
+        ],
+        "name": "NordWhisper UDP",
+        "pivot": {
+          "server_id": 1013427,
+          "status": "online",
+          "technology_id": 56
+        },
+        "updated_at": "2026-03-20 14:24:49"
+      }
+    ],
+    "updated_at": "2026-12-21 10:21:21"
+  }
+]

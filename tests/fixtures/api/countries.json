@@ -1,0 +1,4216 @@
+[
+  {
+    "cities": [
+      {
+        "dns_name": "kabul",
+        "hub_score": 0,
+        "id": 98270,
+        "identifier": "af_kabul",
+        "latitude": 34.516667,
+        "longitude": 69.183333,
+        "name": "Kabul",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AF",
+    "id": 1,
+    "name": "Afghanistan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tirana",
+        "hub_score": 0,
+        "id": 308615,
+        "identifier": "al_tirana",
+        "latitude": 41.3275,
+        "longitude": 19.8188889,
+        "name": "Tirana",
+        "serverCount": 66,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AL",
+    "id": 2,
+    "name": "Albania",
+    "serverCount": 66,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "algiers",
+        "hub_score": 0,
+        "id": 2438216,
+        "identifier": "dz_algiers",
+        "latitude": 36.7630556,
+        "longitude": 3.0505556,
+        "name": "Algiers",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "DZ",
+    "id": 3,
+    "name": "Algeria",
+    "serverCount": 4,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "andorra-la-vella",
+        "hub_score": 0,
+        "id": 20,
+        "identifier": "ad_andorra-la-vella",
+        "latitude": 42.5,
+        "longitude": 1.5166667,
+        "name": "Andorra la Vella",
+        "serverCount": 6,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AD",
+    "id": 5,
+    "name": "Andorra",
+    "serverCount": 6,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "luanda",
+        "hub_score": 0,
+        "id": 351407,
+        "identifier": "ao_luanda",
+        "latitude": -8.836804,
+        "longitude": 13.233174,
+        "name": "Luanda",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AO",
+    "id": 6,
+    "name": "Angola",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "saint-john",
+        "hub_score": 0,
+        "id": 268268,
+        "identifier": "ag_saint-john",
+        "latitude": 17.1166667,
+        "longitude": -61.85,
+        "name": "Saint John",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AG",
+    "id": 9,
+    "name": "Antigua and Barbuda",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "buenos-aires",
+        "hub_score": 0,
+        "id": 384866,
+        "identifier": "ar_buenos-aires",
+        "latitude": -34.5875,
+        "longitude": -58.6725,
+        "name": "Buenos Aires",
+        "serverCount": 20,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AR",
+    "id": 10,
+    "name": "Argentina",
+    "serverCount": 20,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "yerevan",
+        "hub_score": 0,
+        "id": 322385,
+        "identifier": "am_yerevan",
+        "latitude": 40.1811111,
+        "longitude": 44.5136111,
+        "name": "Yerevan",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AM",
+    "id": 11,
+    "name": "Armenia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "adelaide",
+        "hub_score": 0,
+        "id": 452717,
+        "identifier": "au_adelaide",
+        "latitude": -34.928661,
+        "longitude": 138.598633,
+        "name": "Adelaide",
+        "serverCount": 18,
+        "subdivision_id": 3
+      },
+      {
+        "dns_name": "brisbane",
+        "hub_score": 0,
+        "id": 456494,
+        "identifier": "au_brisbane",
+        "latitude": -27.47101,
+        "longitude": 153.024292,
+        "name": "Brisbane",
+        "serverCount": 53,
+        "subdivision_id": 2
+      },
+      {
+        "dns_name": "melbourne",
+        "hub_score": 0,
+        "id": 470813,
+        "identifier": "au_melbourne",
+        "latitude": -37.813938,
+        "longitude": 144.963425,
+        "name": "Melbourne",
+        "serverCount": 55,
+        "subdivision_id": 5
+      },
+      {
+        "dns_name": "perth",
+        "hub_score": 0,
+        "id": 475799,
+        "identifier": "au_perth",
+        "latitude": -31.95224,
+        "longitude": 115.861397,
+        "name": "Perth",
+        "serverCount": 30,
+        "subdivision_id": 6
+      },
+      {
+        "dns_name": "sydney",
+        "hub_score": 0,
+        "id": 479570,
+        "identifier": "au_sydney",
+        "latitude": -33.861481,
+        "longitude": 151.205475,
+        "name": "Sydney",
+        "serverCount": 97,
+        "subdivision_id": 1
+      }
+    ],
+    "code": "AU",
+    "id": 13,
+    "name": "Australia",
+    "serverCount": 253,
+    "subdivisions": [
+      {
+        "code": "NSW",
+        "id": 1,
+        "name": "New South Wales",
+        "serverCount": 97
+      },
+      {
+        "code": "QLD",
+        "id": 2,
+        "name": "Queensland",
+        "serverCount": 53
+      },
+      {
+        "code": "SA",
+        "id": 3,
+        "name": "South Australia",
+        "serverCount": 18
+      },
+      {
+        "code": "VIC",
+        "id": 5,
+        "name": "Victoria",
+        "serverCount": 55
+      },
+      {
+        "code": "WA",
+        "id": 6,
+        "name": "Western Australia",
+        "serverCount": 30
+      }
+    ]
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "vienna",
+        "hub_score": 0,
+        "id": 448799,
+        "identifier": "at_vienna",
+        "latitude": 48.2,
+        "longitude": 16.366667,
+        "name": "Vienna",
+        "serverCount": 54,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AT",
+    "id": 14,
+    "name": "Austria",
+    "serverCount": 54,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "baku",
+        "hub_score": 0,
+        "id": 490037,
+        "identifier": "az_baku",
+        "latitude": 40.395278,
+        "longitude": 49.882222,
+        "name": "Baku",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AZ",
+    "id": 15,
+    "name": "Azerbaijan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "nassau",
+        "hub_score": 0,
+        "id": 988382,
+        "identifier": "bs_nassau",
+        "latitude": 25.078056,
+        "longitude": -77.338611,
+        "name": "Nassau",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BS",
+    "id": 16,
+    "name": "Bahamas",
+    "serverCount": 3,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "manama",
+        "hub_score": 0,
+        "id": 789398,
+        "identifier": "bh_manama",
+        "latitude": 26.2361111,
+        "longitude": 50.5830556,
+        "name": "Manama",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BH",
+    "id": 17,
+    "name": "Bahrain",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "dhaka",
+        "hub_score": 0,
+        "id": 594935,
+        "identifier": "bd_dhaka",
+        "latitude": 23.7230556,
+        "longitude": 90.4086111,
+        "name": "Dhaka",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BD",
+    "id": 18,
+    "name": "Bangladesh",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bridgetown",
+        "hub_score": 0,
+        "id": 567650,
+        "identifier": "bb_bridgetown",
+        "latitude": 13.1,
+        "longitude": -59.6166667,
+        "name": "Bridgetown",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BB",
+    "id": 19,
+    "name": "Barbados",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "brussels",
+        "hub_score": 0,
+        "id": 654293,
+        "identifier": "be_brussels",
+        "latitude": 50.833333,
+        "longitude": 4.333333,
+        "name": "Brussels",
+        "serverCount": 72,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BE",
+    "id": 21,
+    "name": "Belgium",
+    "serverCount": 72,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "belmopan",
+        "hub_score": 0,
+        "id": 1037459,
+        "identifier": "bz_belmopan",
+        "latitude": 17.25,
+        "longitude": -88.7666667,
+        "name": "Belmopan",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BZ",
+    "id": 22,
+    "name": "Belize",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "porto-novo",
+        "hub_score": 0,
+        "id": 805649,
+        "identifier": "bj_porto-novo",
+        "latitude": 6.4833333,
+        "longitude": 2.6166667,
+        "name": "Porto Novo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BJ",
+    "id": 23,
+    "name": "Benin",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "hamilton",
+        "hub_score": 0,
+        "id": 809078,
+        "identifier": "bm_hamilton",
+        "latitude": 32.2941667,
+        "longitude": -64.7838889,
+        "name": "Hamilton",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BM",
+    "id": 24,
+    "name": "Bermuda",
+    "serverCount": 3,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "thimphu",
+        "hub_score": 0,
+        "id": 989699,
+        "identifier": "bt_thimphu",
+        "latitude": 27.472222,
+        "longitude": 89.636111,
+        "name": "Thimphu",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BT",
+    "id": 25,
+    "name": "Bhutan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "la-paz",
+        "hub_score": 0,
+        "id": 838514,
+        "identifier": "bo_la-paz",
+        "latitude": -16.5,
+        "longitude": -68.15,
+        "name": "La Paz",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BO",
+    "id": 26,
+    "name": "Bolivia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "sarajevo",
+        "hub_score": 0,
+        "id": 556823,
+        "identifier": "ba_sarajevo",
+        "latitude": 43.85,
+        "longitude": 18.3833333,
+        "name": "Sarajevo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BA",
+    "id": 27,
+    "name": "Bosnia and Herzegovina",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "gaborone",
+        "hub_score": 0,
+        "id": 989990,
+        "identifier": "bw_gaborone",
+        "latitude": -24.6463889,
+        "longitude": 25.9119444,
+        "name": "Gaborone",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BW",
+    "id": 28,
+    "name": "Botswana",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "sao-paulo",
+        "hub_score": 0,
+        "id": 890249,
+        "identifier": "br_sao-paulo",
+        "latitude": -23.533333,
+        "longitude": -46.616667,
+        "name": "Sao Paulo",
+        "serverCount": 42,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BR",
+    "id": 30,
+    "name": "Brazil",
+    "serverCount": 42,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bandar-seri-begawan",
+        "hub_score": 0,
+        "id": 809132,
+        "identifier": "bn_bandar-seri-begawan",
+        "latitude": 4.8833333,
+        "longitude": 114.9333333,
+        "name": "Bandar Seri Begawan",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BN",
+    "id": 32,
+    "name": "Brunei Darussalam",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "sofia",
+        "hub_score": 0,
+        "id": 777368,
+        "identifier": "bg_sofia",
+        "latitude": 42.6833333,
+        "longitude": 23.3166667,
+        "name": "Sofia",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BG",
+    "id": 33,
+    "name": "Bulgaria",
+    "serverCount": 4,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "ouagadougou",
+        "hub_score": 0,
+        "id": 716276,
+        "identifier": "bf_ouagadougou",
+        "latitude": 12.3702778,
+        "longitude": -1.5247222,
+        "name": "Ouagadougou",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "BF",
+    "id": 34,
+    "name": "Burkina Faso",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "phnom-penh",
+        "hub_score": 0,
+        "id": 4658987,
+        "identifier": "kh_phnom-penh",
+        "latitude": 11.55,
+        "longitude": 104.9166667,
+        "name": "Phnom Penh",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KH",
+    "id": 36,
+    "name": "Cambodia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "calgary",
+        "hub_score": 0,
+        "id": 1041023,
+        "identifier": "ca_calgary",
+        "latitude": 51.083333,
+        "longitude": -114.083333,
+        "name": "Calgary",
+        "serverCount": 24,
+        "subdivision_id": 9
+      },
+      {
+        "dns_name": "montreal",
+        "hub_score": 0,
+        "id": 1048463,
+        "identifier": "ca_montreal",
+        "latitude": 45.5,
+        "longitude": -73.583333,
+        "name": "Montreal",
+        "serverCount": 138,
+        "subdivision_id": 17
+      },
+      {
+        "dns_name": "toronto",
+        "hub_score": 0,
+        "id": 1054250,
+        "identifier": "ca_toronto",
+        "latitude": 43.666667,
+        "longitude": -79.416667,
+        "name": "Toronto",
+        "serverCount": 195,
+        "subdivision_id": 15
+      },
+      {
+        "dns_name": "vancouver",
+        "hub_score": 0,
+        "id": 1054610,
+        "identifier": "ca_vancouver",
+        "latitude": 49.25,
+        "longitude": -123.133333,
+        "name": "Vancouver",
+        "serverCount": 77,
+        "subdivision_id": 10
+      }
+    ],
+    "code": "CA",
+    "id": 38,
+    "name": "Canada",
+    "serverCount": 434,
+    "subdivisions": [
+      {
+        "code": "AB",
+        "id": 9,
+        "name": "Alberta",
+        "serverCount": 24
+      },
+      {
+        "code": "BC",
+        "id": 10,
+        "name": "British Columbia",
+        "serverCount": 77
+      },
+      {
+        "code": "ON",
+        "id": 15,
+        "name": "Ontario",
+        "serverCount": 195
+      },
+      {
+        "code": "QC",
+        "id": 17,
+        "name": "Quebec",
+        "serverCount": 138
+      }
+    ]
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "praia",
+        "hub_score": 0,
+        "id": 2093513,
+        "identifier": "cv_praia",
+        "latitude": 14.9166667,
+        "longitude": -23.5166667,
+        "name": "Praia",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CV",
+    "id": 39,
+    "name": "Cape Verde",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "george-town",
+        "hub_score": 0,
+        "id": 4922303,
+        "identifier": "ky_george-town",
+        "latitude": 19.3,
+        "longitude": -81.3833333,
+        "name": "George Town",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KY",
+    "id": 40,
+    "name": "Cayman Islands",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "ndjamena",
+        "hub_score": 0,
+        "id": 8075072,
+        "identifier": "td_ndjamena",
+        "latitude": 12.1130556,
+        "longitude": 15.0491667,
+        "name": "NDjamena",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TD",
+    "id": 42,
+    "name": "Chad",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "santiago",
+        "hub_score": 0,
+        "id": 1227092,
+        "identifier": "cl_santiago",
+        "latitude": -33.45,
+        "longitude": -70.666667,
+        "name": "Santiago",
+        "serverCount": 5,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CL",
+    "id": 43,
+    "name": "Chile",
+    "serverCount": 5,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bogota",
+        "hub_score": 0,
+        "id": 1980695,
+        "identifier": "co_bogota",
+        "latitude": 4.649178,
+        "longitude": -74.062827,
+        "name": "Bogota",
+        "serverCount": 20,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CO",
+    "id": 47,
+    "name": "Colombia",
+    "serverCount": 20,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "moroni",
+        "hub_score": 0,
+        "id": 4698371,
+        "identifier": "km_moroni",
+        "latitude": -11.7041667,
+        "longitude": 43.2402778,
+        "name": "Moroni",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KM",
+    "id": 48,
+    "name": "Comoros",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "san-jose",
+        "hub_score": 0,
+        "id": 2062994,
+        "identifier": "cr_san-jose",
+        "latitude": 9.893385,
+        "longitude": -84.105407,
+        "name": "San Jose",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CR",
+    "id": 52,
+    "name": "Costa Rica",
+    "serverCount": 3,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "zagreb",
+        "hub_score": 0,
+        "id": 3308120,
+        "identifier": "hr_zagreb",
+        "latitude": 45.8,
+        "longitude": 16.0,
+        "name": "Zagreb",
+        "serverCount": 5,
+        "subdivision_id": null
+      }
+    ],
+    "code": "HR",
+    "id": 54,
+    "name": "Croatia",
+    "serverCount": 5,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "nicosia",
+        "hub_score": 0,
+        "id": 2099627,
+        "identifier": "cy_nicosia",
+        "latitude": 35.1666667,
+        "longitude": 33.3666667,
+        "name": "Nicosia",
+        "serverCount": 6,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CY",
+    "id": 56,
+    "name": "Cyprus",
+    "serverCount": 6,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "prague",
+        "hub_score": 0,
+        "id": 2144945,
+        "identifier": "cz_prague",
+        "latitude": 50.083333,
+        "longitude": 14.466667,
+        "name": "Prague",
+        "serverCount": 41,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CZ",
+    "id": 57,
+    "name": "Czech Republic",
+    "serverCount": 41,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "copenhagen",
+        "hub_score": 0,
+        "id": 2382515,
+        "identifier": "dk_copenhagen",
+        "latitude": 55.666667,
+        "longitude": 12.583333,
+        "name": "Copenhagen",
+        "serverCount": 59,
+        "subdivision_id": null
+      }
+    ],
+    "code": "DK",
+    "id": 58,
+    "name": "Denmark",
+    "serverCount": 59,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "santo-domingo",
+        "hub_score": 0,
+        "id": 2434841,
+        "identifier": "do_santo-domingo",
+        "latitude": 18.4666667,
+        "longitude": -69.9,
+        "name": "Santo Domingo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "DO",
+    "id": 61,
+    "name": "Dominican Republic",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "quito",
+        "hub_score": 0,
+        "id": 2485688,
+        "identifier": "ec_quito",
+        "latitude": -0.2166667,
+        "longitude": -78.5,
+        "name": "Quito",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "EC",
+    "id": 63,
+    "name": "Ecuador",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "cairo",
+        "hub_score": 0,
+        "id": 2528003,
+        "identifier": "eg_cairo",
+        "latitude": 30.05,
+        "longitude": 31.25,
+        "name": "Cairo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "EG",
+    "id": 64,
+    "name": "Egypt",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "san-salvador",
+        "hub_score": 0,
+        "id": 7990847,
+        "identifier": "sv_san-salvador",
+        "latitude": 13.7086111,
+        "longitude": -89.2030556,
+        "name": "San Salvador",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SV",
+    "id": 65,
+    "name": "El Salvador",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tallinn",
+        "hub_score": 0,
+        "id": 2514182,
+        "identifier": "ee_tallinn",
+        "latitude": 59.4338889,
+        "longitude": 24.7280556,
+        "name": "Tallinn",
+        "serverCount": 10,
+        "subdivision_id": null
+      }
+    ],
+    "code": "EE",
+    "id": 68,
+    "name": "Estonia",
+    "serverCount": 10,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "addis-ababa",
+        "hub_score": 0,
+        "id": 2660744,
+        "identifier": "et_addis-ababa",
+        "latitude": 9.024325,
+        "longitude": 38.749226,
+        "name": "Addis Ababa",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "ET",
+    "id": 69,
+    "name": "Ethiopia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "suva",
+        "hub_score": 0,
+        "id": 2743211,
+        "identifier": "fj_suva",
+        "latitude": -18.1333333,
+        "longitude": 178.4166667,
+        "name": "Suva",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "FJ",
+    "id": 72,
+    "name": "Fiji",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "helsinki",
+        "hub_score": 0,
+        "id": 2704343,
+        "identifier": "fi_helsinki",
+        "latitude": 60.175556,
+        "longitude": 24.934167,
+        "name": "Helsinki",
+        "serverCount": 23,
+        "subdivision_id": null
+      }
+    ],
+    "code": "FI",
+    "id": 73,
+    "name": "Finland",
+    "serverCount": 23,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bordeaux",
+        "hub_score": 0,
+        "id": 2767493,
+        "identifier": "fr_bordeaux",
+        "latitude": 44.840439,
+        "longitude": -0.5805,
+        "name": "Bordeaux",
+        "serverCount": 12,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "marseille",
+        "hub_score": 0,
+        "id": 2867102,
+        "identifier": "fr_marseille",
+        "latitude": 43.285413,
+        "longitude": 5.37606,
+        "name": "Marseille",
+        "serverCount": 63,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "paris",
+        "hub_score": 0,
+        "id": 2886284,
+        "identifier": "fr_paris",
+        "latitude": 48.866667,
+        "longitude": 2.333333,
+        "name": "Paris",
+        "serverCount": 178,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "strasbourg",
+        "hub_score": 0,
+        "id": 2929151,
+        "identifier": "fr_strasbourg",
+        "latitude": 48.600381,
+        "longitude": 7.787355,
+        "name": "Strasbourg",
+        "serverCount": 8,
+        "subdivision_id": null
+      }
+    ],
+    "code": "FR",
+    "id": 74,
+    "name": "France",
+    "serverCount": 261,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "banjul",
+        "hub_score": 0,
+        "id": 3086063,
+        "identifier": "gm_banjul",
+        "latitude": 13.4530556,
+        "longitude": -16.5775,
+        "name": "Banjul",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GM",
+    "id": 79,
+    "name": "Gambia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tbilisi",
+        "hub_score": 0,
+        "id": 3032063,
+        "identifier": "ge_tbilisi",
+        "latitude": 41.725,
+        "longitude": 44.7908333,
+        "name": "Tbilisi",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GE",
+    "id": 80,
+    "name": "Georgia",
+    "serverCount": 3,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "berlin",
+        "hub_score": 0,
+        "id": 2181458,
+        "identifier": "de_berlin",
+        "latitude": 52.516667,
+        "longitude": 13.4,
+        "name": "Berlin",
+        "serverCount": 32,
+        "subdivision_id": 24
+      },
+      {
+        "dns_name": "frankfurt",
+        "hub_score": 0,
+        "id": 2215709,
+        "identifier": "de_frankfurt",
+        "latitude": 50.116667,
+        "longitude": 8.683333,
+        "name": "Frankfurt",
+        "serverCount": 218,
+        "subdivision_id": 28
+      },
+      {
+        "dns_name": "hamburg",
+        "hub_score": 0,
+        "id": 2234906,
+        "identifier": "de_hamburg",
+        "latitude": 53.55,
+        "longitude": 10.0,
+        "name": "Hamburg",
+        "serverCount": 31,
+        "subdivision_id": 27
+      }
+    ],
+    "code": "DE",
+    "id": 81,
+    "name": "Germany",
+    "serverCount": 281,
+    "subdivisions": [
+      {
+        "code": "BE",
+        "id": 24,
+        "name": "Berlin",
+        "serverCount": 32
+      },
+      {
+        "code": "HH",
+        "id": 27,
+        "name": "Hamburg",
+        "serverCount": 31
+      },
+      {
+        "code": "HE",
+        "id": 28,
+        "name": "Hesse",
+        "serverCount": 218
+      }
+    ]
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "accra",
+        "hub_score": 0,
+        "id": 3040355,
+        "identifier": "gh_accra",
+        "latitude": 5.55,
+        "longitude": -0.2166667,
+        "name": "Accra",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GH",
+    "id": 82,
+    "name": "Ghana",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "athens",
+        "hub_score": 0,
+        "id": 3131903,
+        "identifier": "gr_athens",
+        "latitude": 37.9833333,
+        "longitude": 23.7333333,
+        "name": "Athens",
+        "serverCount": 20,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GR",
+    "id": 84,
+    "name": "Greece",
+    "serverCount": 20,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "nuuk",
+        "hub_score": 0,
+        "id": 3085001,
+        "identifier": "gl_nuuk",
+        "latitude": 64.1833333,
+        "longitude": -51.75,
+        "name": "Nuuk",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GL",
+    "id": 85,
+    "name": "Greenland",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "hagatna",
+        "hub_score": 0,
+        "id": 8808314,
+        "identifier": "gu_hagatna",
+        "latitude": 13.4741667,
+        "longitude": 144.7477778,
+        "name": "Hagatna",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GU",
+    "id": 88,
+    "name": "Guam",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "guatemala-city",
+        "hub_score": 0,
+        "id": 3202463,
+        "identifier": "gt_guatemala-city",
+        "latitude": 14.621111,
+        "longitude": -90.526944,
+        "name": "Guatemala City",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GT",
+    "id": 89,
+    "name": "Guatemala",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "georgetown",
+        "hub_score": 0,
+        "id": 3230948,
+        "identifier": "gy_georgetown",
+        "latitude": 6.8,
+        "longitude": -58.1666667,
+        "name": "Georgetown",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "GY",
+    "id": 92,
+    "name": "Guyana",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tegucigalpa",
+        "hub_score": 0,
+        "id": 3270551,
+        "identifier": "hn_tegucigalpa",
+        "latitude": 14.1,
+        "longitude": -87.2166667,
+        "name": "Tegucigalpa",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "HN",
+    "id": 96,
+    "name": "Honduras",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "hong-kong",
+        "hub_score": 0,
+        "id": 3232931,
+        "identifier": "hk_hong-kong",
+        "latitude": 22.2833333,
+        "longitude": 114.15,
+        "name": "Hong Kong",
+        "serverCount": 33,
+        "subdivision_id": null
+      }
+    ],
+    "code": "HK",
+    "id": 97,
+    "name": "Hong Kong",
+    "serverCount": 33,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "budapest",
+        "hub_score": 0,
+        "id": 3348344,
+        "identifier": "hu_budapest",
+        "latitude": 47.5,
+        "longitude": 19.083333,
+        "name": "Budapest",
+        "serverCount": 26,
+        "subdivision_id": null
+      }
+    ],
+    "code": "HU",
+    "id": 98,
+    "name": "Hungary",
+    "serverCount": 26,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "reykjavik",
+        "hub_score": 0,
+        "id": 4509791,
+        "identifier": "is_reykjavik",
+        "latitude": 64.15,
+        "longitude": -21.95,
+        "name": "Reykjavik",
+        "serverCount": 14,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IS",
+    "id": 99,
+    "name": "Iceland",
+    "serverCount": 14,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "mumbai",
+        "hub_score": 0,
+        "id": 4041548,
+        "identifier": "in_mumbai",
+        "latitude": 18.975,
+        "longitude": 72.825833,
+        "name": "Mumbai",
+        "serverCount": 25,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IN",
+    "id": 100,
+    "name": "India",
+    "serverCount": 25,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "jakarta",
+        "hub_score": 0,
+        "id": 3560288,
+        "identifier": "id_jakarta",
+        "latitude": -6.174444,
+        "longitude": 106.829444,
+        "name": "Jakarta",
+        "serverCount": 15,
+        "subdivision_id": null
+      }
+    ],
+    "code": "ID",
+    "id": 101,
+    "name": "Indonesia",
+    "serverCount": 15,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "baghdad",
+        "hub_score": 0,
+        "id": 4093955,
+        "identifier": "iq_baghdad",
+        "latitude": 33.3386111,
+        "longitude": 44.3938889,
+        "name": "Baghdad",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IQ",
+    "id": 103,
+    "name": "Iraq",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "dublin",
+        "hub_score": 0,
+        "id": 3939200,
+        "identifier": "ie_dublin",
+        "latitude": 53.3330556,
+        "longitude": -6.2488889,
+        "name": "Dublin",
+        "serverCount": 51,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IE",
+    "id": 104,
+    "name": "Ireland",
+    "serverCount": 51,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tel-aviv",
+        "hub_score": 0,
+        "id": 3964220,
+        "identifier": "il_tel-aviv",
+        "latitude": 32.066667,
+        "longitude": 34.766667,
+        "name": "Tel Aviv",
+        "serverCount": 14,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IL",
+    "id": 105,
+    "name": "Israel",
+    "serverCount": 14,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "milan",
+        "hub_score": 0,
+        "id": 4542737,
+        "identifier": "it_milan",
+        "latitude": 45.466667,
+        "longitude": 9.2,
+        "name": "Milan",
+        "serverCount": 111,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "palermo",
+        "hub_score": 0,
+        "id": 4548074,
+        "identifier": "it_palermo",
+        "latitude": 38.116667,
+        "longitude": 13.366667,
+        "name": "Palermo",
+        "serverCount": 7,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "rome",
+        "hub_score": 0,
+        "id": 4555808,
+        "identifier": "it_rome",
+        "latitude": 41.8902,
+        "longitude": 12.4922,
+        "name": "Rome",
+        "serverCount": 50,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IT",
+    "id": 106,
+    "name": "Italy",
+    "serverCount": 168,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "kingston",
+        "hub_score": 0,
+        "id": 4576328,
+        "identifier": "jm_kingston",
+        "latitude": 18.0,
+        "longitude": -76.8,
+        "name": "Kingston",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "JM",
+    "id": 107,
+    "name": "Jamaica",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "osaka",
+        "hub_score": 0,
+        "id": 4621847,
+        "identifier": "jp_osaka",
+        "latitude": 34.6937,
+        "longitude": 135.5023,
+        "name": "Osaka",
+        "serverCount": 36,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "tokyo",
+        "hub_score": 0,
+        "id": 4633349,
+        "identifier": "jp_tokyo",
+        "latitude": 35.685,
+        "longitude": 139.751389,
+        "name": "Tokyo",
+        "serverCount": 172,
+        "subdivision_id": null
+      }
+    ],
+    "code": "JP",
+    "id": 108,
+    "name": "Japan",
+    "serverCount": 208,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "amman",
+        "hub_score": 0,
+        "id": 4581203,
+        "identifier": "jo_amman",
+        "latitude": 31.95,
+        "longitude": 35.933333,
+        "name": "Amman",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "JO",
+    "id": 109,
+    "name": "Jordan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "astana",
+        "hub_score": 0,
+        "id": 4925732,
+        "identifier": "kz_astana",
+        "latitude": 51.181111,
+        "longitude": 71.427778,
+        "name": "Astana",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KZ",
+    "id": 110,
+    "name": "Kazakhstan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "nairobi",
+        "hub_score": 0,
+        "id": 4646603,
+        "identifier": "ke_nairobi",
+        "latitude": -1.2833333,
+        "longitude": 36.8166667,
+        "name": "Nairobi",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KE",
+    "id": 111,
+    "name": "Kenya",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "seoul",
+        "hub_score": 0,
+        "id": 4879586,
+        "identifier": "kr_seoul",
+        "latitude": 37.5985,
+        "longitude": 126.9783,
+        "name": "Seoul",
+        "serverCount": 60,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KR",
+    "id": 114,
+    "name": "South Korea",
+    "serverCount": 60,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "kuwait-city",
+        "hub_score": 0,
+        "id": 9521894,
+        "identifier": "kw_kuwait-city",
+        "latitude": 29.3759,
+        "longitude": 47.9774,
+        "name": "Kuwait City",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KW",
+    "id": 116,
+    "name": "Kuwait",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bishkek",
+        "hub_score": 0,
+        "id": 4649336,
+        "identifier": "kg_bishkek",
+        "latitude": 42.8730556,
+        "longitude": 74.6002778,
+        "name": "Bishkek",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "KG",
+    "id": 117,
+    "name": "Kyrgyzstan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "vientiane",
+        "hub_score": 0,
+        "id": 5015876,
+        "identifier": "la_vientiane",
+        "latitude": 17.966667,
+        "longitude": 102.6,
+        "name": "Vientiane",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LA",
+    "id": 118,
+    "name": "Lao People's Democratic Republic",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "riga",
+        "hub_score": 0,
+        "id": 5192828,
+        "identifier": "lv_riga",
+        "latitude": 56.95,
+        "longitude": 24.1,
+        "name": "Riga",
+        "serverCount": 10,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LV",
+    "id": 119,
+    "name": "Latvia",
+    "serverCount": 10,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "beirut",
+        "hub_score": 0,
+        "id": 5022080,
+        "identifier": "lb_beirut",
+        "latitude": 33.8719444,
+        "longitude": 35.5097222,
+        "name": "Beirut",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LB",
+    "id": 120,
+    "name": "Lebanon",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "monrovia",
+        "hub_score": 0,
+        "id": 5108189,
+        "identifier": "lr_monrovia",
+        "latitude": 6.3105556,
+        "longitude": -10.8047222,
+        "name": "Monrovia",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LR",
+    "id": 122,
+    "name": "Liberia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tripoli",
+        "hub_score": 0,
+        "id": 5206697,
+        "identifier": "ly_tripoli",
+        "latitude": 32.8925,
+        "longitude": 13.18,
+        "name": "Tripoli",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LY",
+    "id": 123,
+    "name": "Libyan Arab Jamahiriya",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "vaduz",
+        "hub_score": 0,
+        "id": 5037212,
+        "identifier": "li_vaduz",
+        "latitude": 47.1333333,
+        "longitude": 9.5166667,
+        "name": "Vaduz",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LI",
+    "id": 124,
+    "name": "Liechtenstein",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "vilnius",
+        "hub_score": 0,
+        "id": 5166932,
+        "identifier": "lt_vilnius",
+        "latitude": 54.6833333,
+        "longitude": 25.3166667,
+        "name": "Vilnius",
+        "serverCount": 17,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LT",
+    "id": 125,
+    "name": "Lithuania",
+    "serverCount": 17,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "luxembourg",
+        "hub_score": 0,
+        "id": 9521876,
+        "identifier": "lu_luxembourg",
+        "latitude": 49.6117,
+        "longitude": 6.13,
+        "name": "Luxembourg",
+        "serverCount": 16,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LU",
+    "id": 126,
+    "name": "Luxembourg",
+    "serverCount": 16,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "skopje",
+        "hub_score": 0,
+        "id": 5386019,
+        "identifier": "mk_skopje",
+        "latitude": 42.0,
+        "longitude": 21.4333333,
+        "name": "Skopje",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MK",
+    "id": 128,
+    "name": "North Macedonia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "antananarivo",
+        "hub_score": 0,
+        "id": 5346515,
+        "identifier": "mg_antananarivo",
+        "latitude": -18.9166667,
+        "longitude": 47.5166667,
+        "name": "Antananarivo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MG",
+    "id": 129,
+    "name": "Madagascar",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "lilongwe",
+        "hub_score": 0,
+        "id": 5563772,
+        "identifier": "mw_lilongwe",
+        "latitude": -13.9833333,
+        "longitude": 33.7833333,
+        "name": "Lilongwe",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MW",
+    "id": 130,
+    "name": "Malawi",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "kuala-lumpur",
+        "hub_score": 0,
+        "id": 5820143,
+        "identifier": "my_kuala-lumpur",
+        "latitude": 3.166667,
+        "longitude": 101.7,
+        "name": "Kuala Lumpur",
+        "serverCount": 10,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MY",
+    "id": 131,
+    "name": "Malaysia",
+    "serverCount": 10,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "male",
+        "hub_score": 0,
+        "id": 5556524,
+        "identifier": "mv_male",
+        "latitude": 4.1666667,
+        "longitude": 73.5,
+        "name": "Male",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MV",
+    "id": 132,
+    "name": "Maldives",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "valletta",
+        "hub_score": 0,
+        "id": 5554481,
+        "identifier": "mt_valletta",
+        "latitude": 35.899722,
+        "longitude": 14.514722,
+        "name": "Valletta",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MT",
+    "id": 134,
+    "name": "Malta",
+    "serverCount": 3,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "nouakchott",
+        "hub_score": 0,
+        "id": 5551598,
+        "identifier": "mr_nouakchott",
+        "latitude": 18.0863889,
+        "longitude": -15.9752778,
+        "name": "Nouakchott",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MR",
+    "id": 137,
+    "name": "Mauritania",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "port-louis",
+        "hub_score": 0,
+        "id": 5556011,
+        "identifier": "mu_port-louis",
+        "latitude": -20.1619444,
+        "longitude": 57.4988889,
+        "name": "Port Louis",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MU",
+    "id": 138,
+    "name": "Mauritius",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "mexico",
+        "hub_score": 0,
+        "id": 5677037,
+        "identifier": "mx_mexico",
+        "latitude": 19.434167,
+        "longitude": -99.138611,
+        "name": "Mexico",
+        "serverCount": 60,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MX",
+    "id": 140,
+    "name": "Mexico",
+    "serverCount": 60,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "chisinau",
+        "hub_score": 0,
+        "id": 5295179,
+        "identifier": "md_chisinau",
+        "latitude": 47.005556,
+        "longitude": 28.8575,
+        "name": "Chisinau",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MD",
+    "id": 142,
+    "name": "Moldova",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "monte-carlo",
+        "hub_score": 0,
+        "id": 5292332,
+        "identifier": "mc_monte-carlo",
+        "latitude": 43.739722,
+        "longitude": 7.427222,
+        "name": "Monte Carlo",
+        "serverCount": 6,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MC",
+    "id": 143,
+    "name": "Monaco",
+    "serverCount": 6,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "ulaanbaatar",
+        "hub_score": 0,
+        "id": 5543669,
+        "identifier": "mn_ulaanbaatar",
+        "latitude": 47.9166667,
+        "longitude": 106.9166667,
+        "name": "Ulaanbaatar",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MN",
+    "id": 144,
+    "name": "Mongolia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "podgorica",
+        "hub_score": 0,
+        "id": 5318561,
+        "identifier": "me_podgorica",
+        "latitude": 42.441111,
+        "longitude": 19.263611,
+        "name": "Podgorica",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "ME",
+    "id": 146,
+    "name": "Montenegro",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "rabat",
+        "hub_score": 0,
+        "id": 5271254,
+        "identifier": "ma_rabat",
+        "latitude": 34.013784,
+        "longitude": -6.844268,
+        "name": "Rabat",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MA",
+    "id": 147,
+    "name": "Morocco",
+    "serverCount": 4,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "maputo",
+        "hub_score": 0,
+        "id": 5870336,
+        "identifier": "mz_maputo",
+        "latitude": -25.9652778,
+        "longitude": 32.5891667,
+        "name": "Maputo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MZ",
+    "id": 148,
+    "name": "Mozambique",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "naypyidaw",
+        "hub_score": 0,
+        "id": 9521893,
+        "identifier": "mm_naypyidaw",
+        "latitude": 19.7475,
+        "longitude": 96.115,
+        "name": "Naypyidaw",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "MM",
+    "id": 149,
+    "name": "Myanmar",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "kathmandu",
+        "hub_score": 0,
+        "id": 6142175,
+        "identifier": "np_kathmandu",
+        "latitude": 27.7166667,
+        "longitude": 85.3166667,
+        "name": "Kathmandu",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "NP",
+    "id": 152,
+    "name": "Nepal",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "amsterdam",
+        "hub_score": 0,
+        "id": 6076868,
+        "identifier": "nl_amsterdam",
+        "latitude": 52.35,
+        "longitude": 4.916667,
+        "name": "Amsterdam",
+        "serverCount": 105,
+        "subdivision_id": null
+      }
+    ],
+    "code": "NL",
+    "id": 153,
+    "name": "Netherlands",
+    "serverCount": 105,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "auckland",
+        "hub_score": 0,
+        "id": 6144239,
+        "identifier": "nz_auckland",
+        "latitude": -36.866667,
+        "longitude": 174.766667,
+        "name": "Auckland",
+        "serverCount": 31,
+        "subdivision_id": null
+      }
+    ],
+    "code": "NZ",
+    "id": 156,
+    "name": "New Zealand",
+    "serverCount": 31,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "lagos",
+        "hub_score": 0,
+        "id": 6010328,
+        "identifier": "ng_lagos",
+        "latitude": 6.453056,
+        "longitude": 3.395833,
+        "name": "Lagos",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "NG",
+    "id": 159,
+    "name": "Nigeria",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "oslo",
+        "hub_score": 0,
+        "id": 6127364,
+        "identifier": "no_oslo",
+        "latitude": 59.916667,
+        "longitude": 10.75,
+        "name": "Oslo",
+        "serverCount": 91,
+        "subdivision_id": null
+      }
+    ],
+    "code": "NO",
+    "id": 163,
+    "name": "Norway",
+    "serverCount": 91,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "karachi",
+        "hub_score": 0,
+        "id": 6600485,
+        "identifier": "pk_karachi",
+        "latitude": 24.9056,
+        "longitude": 67.0822,
+        "name": "Karachi",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PK",
+    "id": 165,
+    "name": "Pakistan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "panama-city",
+        "hub_score": 0,
+        "id": 6176273,
+        "identifier": "pa_panama-city",
+        "latitude": 8.9666667,
+        "longitude": -79.5333333,
+        "name": "Panama City",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PA",
+    "id": 168,
+    "name": "Panama",
+    "serverCount": 3,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "port-moresby",
+        "hub_score": 0,
+        "id": 6292406,
+        "identifier": "pg_port-moresby",
+        "latitude": -9.4647222,
+        "longitude": 147.1925,
+        "name": "Port Moresby",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PG",
+    "id": 169,
+    "name": "Papua New Guinea",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "asuncion",
+        "hub_score": 0,
+        "id": 9521890,
+        "identifier": "py_asuncion",
+        "latitude": -25.3,
+        "longitude": -57.633333,
+        "name": "Asuncion",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PY",
+    "id": 170,
+    "name": "Paraguay",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "lima",
+        "hub_score": 0,
+        "id": 6222584,
+        "identifier": "pe_lima",
+        "latitude": -12.05,
+        "longitude": -77.05,
+        "name": "Lima",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PE",
+    "id": 171,
+    "name": "Peru",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "manila",
+        "hub_score": 0,
+        "id": 6391379,
+        "identifier": "ph_manila",
+        "latitude": 14.6042,
+        "longitude": 120.9822,
+        "name": "Manila",
+        "serverCount": 10,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PH",
+    "id": 172,
+    "name": "Philippines",
+    "serverCount": 10,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "warsaw",
+        "hub_score": 0,
+        "id": 6863429,
+        "identifier": "pl_warsaw",
+        "latitude": 52.25,
+        "longitude": 21.0,
+        "name": "Warsaw",
+        "serverCount": 69,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PL",
+    "id": 174,
+    "name": "Poland",
+    "serverCount": 69,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "lisbon",
+        "hub_score": 0,
+        "id": 6906665,
+        "identifier": "pt_lisbon",
+        "latitude": 38.716667,
+        "longitude": -9.133333,
+        "name": "Lisbon",
+        "serverCount": 28,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PT",
+    "id": 175,
+    "name": "Portugal",
+    "serverCount": 28,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "san-juan",
+        "hub_score": 0,
+        "id": 9521884,
+        "identifier": "pr_san-juan",
+        "latitude": 18.406389,
+        "longitude": -66.063889,
+        "name": "San Juan",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "PR",
+    "id": 176,
+    "name": "Puerto Rico",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "doha",
+        "hub_score": 0,
+        "id": 6940529,
+        "identifier": "qa_doha",
+        "latitude": 25.286667,
+        "longitude": 51.533333,
+        "name": "Doha",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "QA",
+    "id": 177,
+    "name": "Qatar",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bucharest",
+        "hub_score": 0,
+        "id": 6953096,
+        "identifier": "ro_bucharest",
+        "latitude": 44.433333,
+        "longitude": 26.1,
+        "name": "Bucharest",
+        "serverCount": 29,
+        "subdivision_id": null
+      }
+    ],
+    "code": "RO",
+    "id": 179,
+    "name": "Romania",
+    "serverCount": 29,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "castries",
+        "hub_score": 0,
+        "id": 5036603,
+        "identifier": "lc_castries",
+        "latitude": 14.0,
+        "longitude": -61.0,
+        "name": "Castries",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LC",
+    "id": 184,
+    "name": "Saint Lucia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "dakar",
+        "hub_score": 0,
+        "id": 7924958,
+        "identifier": "sn_dakar",
+        "latitude": 14.6708333,
+        "longitude": -17.4380556,
+        "name": "Dakar",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SN",
+    "id": 191,
+    "name": "Senegal",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "belgrad",
+        "hub_score": 0,
+        "id": 7030907,
+        "identifier": "rs_belgrade",
+        "latitude": 44.818611,
+        "longitude": 20.468056,
+        "name": "Belgrade",
+        "serverCount": 15,
+        "subdivision_id": null
+      }
+    ],
+    "code": "RS",
+    "id": 192,
+    "name": "Serbia",
+    "serverCount": 15,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "victoria",
+        "hub_score": 0,
+        "id": 7750634,
+        "identifier": "sc_victoria",
+        "latitude": -4.6166667,
+        "longitude": 55.45,
+        "name": "Victoria",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SC",
+    "id": 193,
+    "name": "Seychelles",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "freetown",
+        "hub_score": 0,
+        "id": 7906196,
+        "identifier": "sl_freetown",
+        "latitude": 8.49,
+        "longitude": -13.2341667,
+        "name": "Freetown",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SL",
+    "id": 194,
+    "name": "Sierra Leone",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "singapore",
+        "hub_score": 0,
+        "id": 7867982,
+        "identifier": "sg_singapore",
+        "latitude": 1.2930556,
+        "longitude": 103.8558333,
+        "name": "Singapore",
+        "serverCount": 72,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SG",
+    "id": 195,
+    "name": "Singapore",
+    "serverCount": 72,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bratislava",
+        "hub_score": 0,
+        "id": 7884305,
+        "identifier": "sk_bratislava",
+        "latitude": 48.15,
+        "longitude": 17.1166667,
+        "name": "Bratislava",
+        "serverCount": 15,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SK",
+    "id": 196,
+    "name": "Slovakia",
+    "serverCount": 15,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "ljubljana",
+        "hub_score": 0,
+        "id": 7874306,
+        "identifier": "si_ljubljana",
+        "latitude": 46.0552778,
+        "longitude": 14.5144444,
+        "name": "Ljubljana",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SI",
+    "id": 197,
+    "name": "Slovenia",
+    "serverCount": 4,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "mogadishu",
+        "hub_score": 0,
+        "id": 7971170,
+        "identifier": "so_mogadishu",
+        "latitude": 2.0666667,
+        "longitude": 45.3666667,
+        "name": "Mogadishu",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SO",
+    "id": 199,
+    "name": "Somalia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "johannesburg",
+        "hub_score": 0,
+        "id": 9383693,
+        "identifier": "za_johannesburg",
+        "latitude": -26.205171,
+        "longitude": 28.049815,
+        "name": "Johannesburg",
+        "serverCount": 16,
+        "subdivision_id": null
+      }
+    ],
+    "code": "ZA",
+    "id": 200,
+    "name": "South Africa",
+    "serverCount": 16,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "barcelona",
+        "hub_score": 0,
+        "id": 2572757,
+        "identifier": "es_barcelona",
+        "latitude": 41.398371,
+        "longitude": 2.1741,
+        "name": "Barcelona",
+        "serverCount": 45,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "madrid",
+        "hub_score": 0,
+        "id": 2619989,
+        "identifier": "es_madrid",
+        "latitude": 40.408566,
+        "longitude": -3.69222,
+        "name": "Madrid",
+        "serverCount": 77,
+        "subdivision_id": null
+      }
+    ],
+    "code": "ES",
+    "id": 202,
+    "name": "Spain",
+    "serverCount": 122,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "colombo",
+        "hub_score": 0,
+        "id": 5043197,
+        "identifier": "lk_colombo",
+        "latitude": 6.9319444,
+        "longitude": 79.8477778,
+        "name": "Colombo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "LK",
+    "id": 203,
+    "name": "Sri Lanka",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "paramaribo",
+        "hub_score": 0,
+        "id": 7976870,
+        "identifier": "sr_paramaribo",
+        "latitude": 5.8333333,
+        "longitude": -55.1666667,
+        "name": "Paramaribo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SR",
+    "id": 205,
+    "name": "Suriname",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "stockholm",
+        "hub_score": 0,
+        "id": 7852919,
+        "identifier": "se_stockholm",
+        "latitude": 59.333333,
+        "longitude": 18.05,
+        "name": "Stockholm",
+        "serverCount": 177,
+        "subdivision_id": null
+      }
+    ],
+    "code": "SE",
+    "id": 208,
+    "name": "Sweden",
+    "serverCount": 177,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "zurich",
+        "hub_score": 0,
+        "id": 1171814,
+        "identifier": "ch_zurich",
+        "latitude": 47.366667,
+        "longitude": 8.55,
+        "name": "Zurich",
+        "serverCount": 136,
+        "subdivision_id": null
+      }
+    ],
+    "code": "CH",
+    "id": 209,
+    "name": "Switzerland",
+    "serverCount": 136,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "taipei",
+        "hub_score": 0,
+        "id": 8544365,
+        "identifier": "tw_taipei",
+        "latitude": 25.0391667,
+        "longitude": 121.525,
+        "name": "Taipei",
+        "serverCount": 40,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TW",
+    "id": 211,
+    "name": "Taiwan",
+    "serverCount": 40,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "dushanbe",
+        "hub_score": 0,
+        "id": 8269814,
+        "identifier": "tj_dushanbe",
+        "latitude": 38.56,
+        "longitude": 68.7738889,
+        "name": "Dushanbe",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TJ",
+    "id": 212,
+    "name": "Tajikistan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "dodoma",
+        "hub_score": 0,
+        "id": 8554790,
+        "identifier": "tz_dodoma",
+        "latitude": -6.1833333,
+        "longitude": 35.75,
+        "name": "Dodoma",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TZ",
+    "id": 213,
+    "name": "Tanzania",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "bangkok",
+        "hub_score": 0,
+        "id": 8121638,
+        "identifier": "th_bangkok",
+        "latitude": 13.753979,
+        "longitude": 100.501444,
+        "name": "Bangkok",
+        "serverCount": 10,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TH",
+    "id": 214,
+    "name": "Thailand",
+    "serverCount": 10,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "port-of-spain",
+        "hub_score": 0,
+        "id": 9521887,
+        "identifier": "tt_port-of-spain",
+        "latitude": 10.666667,
+        "longitude": -61.516667,
+        "name": "Port of Spain",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TT",
+    "id": 218,
+    "name": "Trinidad and Tobago",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tunis",
+        "hub_score": 0,
+        "id": 8295401,
+        "identifier": "tn_tunis",
+        "latitude": 36.806112,
+        "longitude": 10.171078,
+        "name": "Tunis",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TN",
+    "id": 219,
+    "name": "Tunisia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "istanbul",
+        "hub_score": 0,
+        "id": 8401790,
+        "identifier": "tr_istanbul",
+        "latitude": 41.018611,
+        "longitude": 28.964722,
+        "name": "Istanbul",
+        "serverCount": 24,
+        "subdivision_id": null
+      }
+    ],
+    "code": "TR",
+    "id": 220,
+    "name": "Turkey",
+    "serverCount": 24,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "kyiv",
+        "hub_score": 0,
+        "id": 8626766,
+        "identifier": "ua_kyiv",
+        "latitude": 50.433333,
+        "longitude": 30.516667,
+        "name": "Kyiv",
+        "serverCount": 12,
+        "subdivision_id": null
+      }
+    ],
+    "code": "UA",
+    "id": 225,
+    "name": "Ukraine",
+    "serverCount": 12,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "dubai",
+        "hub_score": 0,
+        "id": 728,
+        "identifier": "ae_dubai",
+        "latitude": 25.258172,
+        "longitude": 55.304717,
+        "name": "Dubai",
+        "serverCount": 4,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "fujairah",
+        "hub_score": 0,
+        "id": 800,
+        "identifier": "ae_fujairah",
+        "latitude": 25.116412,
+        "longitude": 56.341408,
+        "name": "Fujairah",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "AE",
+    "id": 226,
+    "name": "United Arab Emirates",
+    "serverCount": 8,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "edinburgh",
+        "hub_score": 0,
+        "id": 2975852,
+        "identifier": "gb_edinburgh",
+        "latitude": 55.95,
+        "longitude": -3.2,
+        "name": "Edinburgh",
+        "serverCount": 49,
+        "subdivision_id": 39
+      },
+      {
+        "dns_name": "glasgow",
+        "hub_score": 0,
+        "id": 2978888,
+        "identifier": "gb_glasgow",
+        "latitude": 55.833333,
+        "longitude": -4.25,
+        "name": "Glasgow",
+        "serverCount": 29,
+        "subdivision_id": 39
+      },
+      {
+        "dns_name": "london",
+        "hub_score": 0,
+        "id": 2989907,
+        "identifier": "gb_london",
+        "latitude": 51.514125,
+        "longitude": -0.093689,
+        "name": "London",
+        "serverCount": 648,
+        "subdivision_id": 38
+      },
+      {
+        "dns_name": "manchester",
+        "hub_score": 0,
+        "id": 2991110,
+        "identifier": "gb_manchester",
+        "latitude": 53.5,
+        "longitude": -2.216667,
+        "name": "Manchester",
+        "serverCount": 119,
+        "subdivision_id": 38
+      }
+    ],
+    "code": "GB",
+    "id": 227,
+    "name": "United Kingdom",
+    "serverCount": 845,
+    "subdivisions": [
+      {
+        "code": "ENG",
+        "id": 38,
+        "name": "England",
+        "serverCount": 767
+      },
+      {
+        "code": "SCT",
+        "id": 39,
+        "name": "Scotland",
+        "serverCount": 78
+      }
+    ]
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "montgomery",
+        "hub_score": 0,
+        "id": 8730710,
+        "identifier": "us_montgomery",
+        "latitude": 32.3666667,
+        "longitude": -86.3,
+        "name": "Montgomery",
+        "serverCount": 4,
+        "subdivision_id": 42
+      },
+      {
+        "dns_name": "anchorage",
+        "hub_score": 0,
+        "id": 8736005,
+        "identifier": "us_anchorage",
+        "latitude": 61.2180556,
+        "longitude": -149.9002778,
+        "name": "Anchorage",
+        "serverCount": 3,
+        "subdivision_id": 43
+      },
+      {
+        "dns_name": "phoenix",
+        "hub_score": 0,
+        "id": 8741960,
+        "identifier": "us_phoenix",
+        "latitude": 33.4483333,
+        "longitude": -112.0733333,
+        "name": "Phoenix",
+        "serverCount": 41,
+        "subdivision_id": 44
+      },
+      {
+        "dns_name": "little-rock",
+        "hub_score": 0,
+        "id": 8749055,
+        "identifier": "us_little-rock",
+        "latitude": 34.7463889,
+        "longitude": -92.2894444,
+        "name": "Little Rock",
+        "serverCount": 3,
+        "subdivision_id": 45
+      },
+      {
+        "dns_name": "los-angeles",
+        "hub_score": 0,
+        "id": 8761958,
+        "identifier": "us_los-angeles",
+        "latitude": 34.0522222,
+        "longitude": -118.2427778,
+        "name": "Los Angeles",
+        "serverCount": 234,
+        "subdivision_id": 46
+      },
+      {
+        "dns_name": "san-francisco",
+        "hub_score": 0,
+        "id": 8766359,
+        "identifier": "us_san-francisco",
+        "latitude": 37.7698135,
+        "longitude": -122.4660005,
+        "name": "San Francisco",
+        "serverCount": 104,
+        "subdivision_id": 46
+      },
+      {
+        "dns_name": "denver",
+        "hub_score": 0,
+        "id": 8770934,
+        "identifier": "us_denver",
+        "latitude": 39.7391667,
+        "longitude": -104.9841667,
+        "name": "Denver",
+        "serverCount": 99,
+        "subdivision_id": 47
+      },
+      {
+        "dns_name": "new-haven",
+        "hub_score": 0,
+        "id": 8775974,
+        "identifier": "us_new-haven",
+        "latitude": 41.3080556,
+        "longitude": -72.9286111,
+        "name": "New Haven",
+        "serverCount": 6,
+        "subdivision_id": 48
+      },
+      {
+        "dns_name": "wilmington",
+        "hub_score": 0,
+        "id": 8781776,
+        "identifier": "us_wilmington",
+        "latitude": 39.7458333,
+        "longitude": -75.5469444,
+        "name": "Wilmington",
+        "serverCount": 5,
+        "subdivision_id": 49
+      },
+      {
+        "dns_name": "miami",
+        "hub_score": 0,
+        "id": 8787782,
+        "identifier": "us_miami",
+        "latitude": 25.7738889,
+        "longitude": -80.1938889,
+        "name": "Miami",
+        "serverCount": 165,
+        "subdivision_id": 50
+      },
+      {
+        "dns_name": "atlanta",
+        "hub_score": 0,
+        "id": 8792429,
+        "identifier": "us_atlanta",
+        "latitude": 33.7488889,
+        "longitude": -84.3880556,
+        "name": "Atlanta",
+        "serverCount": 105,
+        "subdivision_id": 51
+      },
+      {
+        "dns_name": "honolulu",
+        "hub_score": 0,
+        "id": 8808860,
+        "identifier": "us_honolulu",
+        "latitude": 21.3069444,
+        "longitude": -157.8583333,
+        "name": "Honolulu",
+        "serverCount": 4,
+        "subdivision_id": 52
+      },
+      {
+        "dns_name": "boise",
+        "hub_score": 0,
+        "id": 8810342,
+        "identifier": "us_boise",
+        "latitude": 43.6136111,
+        "longitude": -116.2025,
+        "name": "Boise",
+        "serverCount": 3,
+        "subdivision_id": 53
+      },
+      {
+        "dns_name": "chicago",
+        "hub_score": 0,
+        "id": 8815352,
+        "identifier": "us_chicago",
+        "latitude": 41.85,
+        "longitude": -87.65,
+        "name": "Chicago",
+        "serverCount": 200,
+        "subdivision_id": 54
+      },
+      {
+        "dns_name": "indianapolis",
+        "hub_score": 0,
+        "id": 8828528,
+        "identifier": "us_indianapolis",
+        "latitude": 39.7683333,
+        "longitude": -86.1580556,
+        "name": "Indianapolis",
+        "serverCount": 5,
+        "subdivision_id": 55
+      },
+      {
+        "dns_name": "des-moines",
+        "hub_score": 0,
+        "id": 8835473,
+        "identifier": "us_des-moines",
+        "latitude": 41.6005556,
+        "longitude": -93.6088889,
+        "name": "Des Moines",
+        "serverCount": 3,
+        "subdivision_id": 56
+      },
+      {
+        "dns_name": "wichita",
+        "hub_score": 0,
+        "id": 8845130,
+        "identifier": "us_wichita",
+        "latitude": 37.6922222,
+        "longitude": -97.3372222,
+        "name": "Wichita",
+        "serverCount": 3,
+        "subdivision_id": 57
+      },
+      {
+        "dns_name": "louisville",
+        "hub_score": 0,
+        "id": 8852234,
+        "identifier": "us_louisville",
+        "latitude": 38.2541667,
+        "longitude": -85.7594444,
+        "name": "Louisville",
+        "serverCount": 4,
+        "subdivision_id": 58
+      },
+      {
+        "dns_name": "new-orleans",
+        "hub_score": 0,
+        "id": 8863781,
+        "identifier": "us_new-orleans",
+        "latitude": 29.9544444,
+        "longitude": -90.075,
+        "name": "New Orleans",
+        "serverCount": 4,
+        "subdivision_id": 59
+      },
+      {
+        "dns_name": "lewiston",
+        "hub_score": 0,
+        "id": 8869646,
+        "identifier": "us_lewiston",
+        "latitude": 44.1002778,
+        "longitude": -70.2152778,
+        "name": "Lewiston",
+        "serverCount": 4,
+        "subdivision_id": 60
+      },
+      {
+        "dns_name": "baltimore",
+        "hub_score": 0,
+        "id": 8873894,
+        "identifier": "us_baltimore",
+        "latitude": 39.2902778,
+        "longitude": -76.6125,
+        "name": "Baltimore",
+        "serverCount": 15,
+        "subdivision_id": 61
+      },
+      {
+        "dns_name": "boston",
+        "hub_score": 0,
+        "id": 8895305,
+        "identifier": "us_boston",
+        "latitude": 42.3583333,
+        "longitude": -71.0602778,
+        "name": "Boston",
+        "serverCount": 60,
+        "subdivision_id": 62
+      },
+      {
+        "dns_name": "detroit",
+        "hub_score": 0,
+        "id": 8903312,
+        "identifier": "us_detroit",
+        "latitude": 42.3313889,
+        "longitude": -83.0458333,
+        "name": "Detroit",
+        "serverCount": 10,
+        "subdivision_id": 63
+      },
+      {
+        "dns_name": "minneapolis",
+        "hub_score": 0,
+        "id": 8915105,
+        "identifier": "us_minneapolis",
+        "latitude": 44.98,
+        "longitude": -93.2636111,
+        "name": "Minneapolis",
+        "serverCount": 7,
+        "subdivision_id": 64
+      },
+      {
+        "dns_name": "jackson",
+        "hub_score": 0,
+        "id": 8920961,
+        "identifier": "us_jackson",
+        "latitude": 32.2986111,
+        "longitude": -90.1847222,
+        "name": "Jackson",
+        "serverCount": 2,
+        "subdivision_id": 65
+      },
+      {
+        "dns_name": "kansas-city",
+        "hub_score": 0,
+        "id": 8930717,
+        "identifier": "us_kansas-city",
+        "latitude": 39.0997222,
+        "longitude": -94.5783333,
+        "name": "Kansas City",
+        "serverCount": 35,
+        "subdivision_id": 66
+      },
+      {
+        "dns_name": "saint-louis",
+        "hub_score": 0,
+        "id": 8934551,
+        "identifier": "us_saint-louis",
+        "latitude": 38.6272222,
+        "longitude": -90.1977778,
+        "name": "Saint Louis",
+        "serverCount": 25,
+        "subdivision_id": 66
+      },
+      {
+        "dns_name": "billings",
+        "hub_score": 0,
+        "id": 8937212,
+        "identifier": "us_billings",
+        "latitude": 45.7833333,
+        "longitude": -108.5,
+        "name": "Billings",
+        "serverCount": 3,
+        "subdivision_id": 67
+      },
+      {
+        "dns_name": "omaha",
+        "hub_score": 0,
+        "id": 8943887,
+        "identifier": "us_omaha",
+        "latitude": 41.2586111,
+        "longitude": -95.9375,
+        "name": "Omaha",
+        "serverCount": 15,
+        "subdivision_id": 68
+      },
+      {
+        "dns_name": "las-vegas",
+        "hub_score": 0,
+        "id": 8945963,
+        "identifier": "us_las-vegas",
+        "latitude": 36.175,
+        "longitude": -115.1363889,
+        "name": "Las Vegas",
+        "serverCount": 14,
+        "subdivision_id": 69
+      },
+      {
+        "dns_name": "nashua",
+        "hub_score": 0,
+        "id": 8948549,
+        "identifier": "us_nashua",
+        "latitude": 42.7652778,
+        "longitude": -71.4680556,
+        "name": "Nashua",
+        "serverCount": 4,
+        "subdivision_id": 70
+      },
+      {
+        "dns_name": "trenton",
+        "hub_score": 0,
+        "id": 8956166,
+        "identifier": "us_trenton",
+        "latitude": 40.2169444,
+        "longitude": -74.7433333,
+        "name": "Trenton",
+        "serverCount": 10,
+        "subdivision_id": 71
+      },
+      {
+        "dns_name": "albuquerque",
+        "hub_score": 0,
+        "id": 8957066,
+        "identifier": "us_albuquerque",
+        "latitude": 35.0844444,
+        "longitude": -106.6505556,
+        "name": "Albuquerque",
+        "serverCount": 10,
+        "subdivision_id": 72
+      },
+      {
+        "dns_name": "buffalo",
+        "hub_score": 0,
+        "id": 8963153,
+        "identifier": "us_buffalo",
+        "latitude": 42.8863889,
+        "longitude": -78.8786111,
+        "name": "Buffalo",
+        "serverCount": 72,
+        "subdivision_id": 73
+      },
+      {
+        "dns_name": "new-york",
+        "hub_score": 0,
+        "id": 8971718,
+        "identifier": "us_new-york",
+        "latitude": 40.7141667,
+        "longitude": -74.0063889,
+        "name": "New York",
+        "serverCount": 467,
+        "subdivision_id": 73
+      },
+      {
+        "dns_name": "charlotte",
+        "hub_score": 0,
+        "id": 8980922,
+        "identifier": "us_charlotte",
+        "latitude": 35.2269444,
+        "longitude": -80.8433333,
+        "name": "Charlotte",
+        "serverCount": 62,
+        "subdivision_id": 74
+      },
+      {
+        "dns_name": "fargo",
+        "hub_score": 0,
+        "id": 8993042,
+        "identifier": "us_fargo",
+        "latitude": 46.8772222,
+        "longitude": -96.7894444,
+        "name": "Fargo",
+        "serverCount": 2,
+        "subdivision_id": 75
+      },
+      {
+        "dns_name": "columbus",
+        "hub_score": 0,
+        "id": 8997560,
+        "identifier": "us_columbus",
+        "latitude": 39.9611111,
+        "longitude": -82.9988889,
+        "name": "Columbus",
+        "serverCount": 8,
+        "subdivision_id": 76
+      },
+      {
+        "dns_name": "oklahoma-city",
+        "hub_score": 0,
+        "id": 9013061,
+        "identifier": "us_oklahoma-city",
+        "latitude": 35.4675,
+        "longitude": -97.5161111,
+        "name": "Oklahoma City",
+        "serverCount": 4,
+        "subdivision_id": 77
+      },
+      {
+        "dns_name": "portland",
+        "hub_score": 0,
+        "id": 9017738,
+        "identifier": "us_portland",
+        "latitude": 45.5236111,
+        "longitude": -122.675,
+        "name": "Portland",
+        "serverCount": 8,
+        "subdivision_id": 78
+      },
+      {
+        "dns_name": "pittsburgh",
+        "hub_score": 0,
+        "id": 9036872,
+        "identifier": "us_pittsburgh",
+        "latitude": 40.4405556,
+        "longitude": -79.9961111,
+        "name": "Pittsburgh",
+        "serverCount": 18,
+        "subdivision_id": 79
+      },
+      {
+        "dns_name": "providence",
+        "hub_score": 0,
+        "id": 9048614,
+        "identifier": "us_providence",
+        "latitude": 41.8238889,
+        "longitude": -71.4133333,
+        "name": "Providence",
+        "serverCount": 7,
+        "subdivision_id": 80
+      },
+      {
+        "dns_name": "charleston",
+        "hub_score": 0,
+        "id": 9050567,
+        "identifier": "us_charleston",
+        "latitude": 32.7763889,
+        "longitude": -79.9311111,
+        "name": "Charleston",
+        "serverCount": 5,
+        "subdivision_id": 81
+      },
+      {
+        "dns_name": "sioux-falls",
+        "hub_score": 0,
+        "id": 9061658,
+        "identifier": "us_sioux-falls",
+        "latitude": 43.55,
+        "longitude": -96.7,
+        "name": "Sioux Falls",
+        "serverCount": 2,
+        "subdivision_id": 82
+      },
+      {
+        "dns_name": "nashville",
+        "hub_score": 0,
+        "id": 9071273,
+        "identifier": "us_nashville",
+        "latitude": 36.1658333,
+        "longitude": -86.7844444,
+        "name": "Nashville",
+        "serverCount": 16,
+        "subdivision_id": 83
+      },
+      {
+        "dns_name": "dallas",
+        "hub_score": 0,
+        "id": 9080300,
+        "identifier": "us_dallas",
+        "latitude": 32.7833333,
+        "longitude": -96.8,
+        "name": "Dallas",
+        "serverCount": 157,
+        "subdivision_id": 84
+      },
+      {
+        "dns_name": "houston",
+        "hub_score": 0,
+        "id": 9083687,
+        "identifier": "us_houston",
+        "latitude": 29.7630556,
+        "longitude": -95.3630556,
+        "name": "Houston",
+        "serverCount": 34,
+        "subdivision_id": 84
+      },
+      {
+        "dns_name": "mcallen",
+        "hub_score": 0,
+        "id": 9086162,
+        "identifier": "us_mcallen",
+        "latitude": 26.2030556,
+        "longitude": -98.2297222,
+        "name": "McAllen",
+        "serverCount": 14,
+        "subdivision_id": 84
+      },
+      {
+        "dns_name": "salt-lake-city",
+        "hub_score": 0,
+        "id": 9097865,
+        "identifier": "us_salt-lake-city",
+        "latitude": 40.7608333,
+        "longitude": -111.8902778,
+        "name": "Salt Lake City",
+        "serverCount": 19,
+        "subdivision_id": 85
+      },
+      {
+        "dns_name": "burlington",
+        "hub_score": 0,
+        "id": 9099731,
+        "identifier": "us_burlington",
+        "latitude": 44.4758333,
+        "longitude": -73.2125,
+        "name": "Burlington",
+        "serverCount": 3,
+        "subdivision_id": 86
+      },
+      {
+        "dns_name": "ashburn",
+        "hub_score": 0,
+        "id": 9103211,
+        "identifier": "us_ashburn",
+        "latitude": 39.0436111,
+        "longitude": -77.4877778,
+        "name": "Ashburn",
+        "serverCount": 65,
+        "subdivision_id": 87
+      },
+      {
+        "dns_name": "seattle",
+        "hub_score": 0,
+        "id": 9128402,
+        "identifier": "us_seattle",
+        "latitude": 47.6063889,
+        "longitude": -122.3308333,
+        "name": "Seattle",
+        "serverCount": 165,
+        "subdivision_id": 88
+      },
+      {
+        "dns_name": "huntington",
+        "hub_score": 0,
+        "id": 9134528,
+        "identifier": "us_huntington",
+        "latitude": 38.4191667,
+        "longitude": -82.4452778,
+        "name": "Huntington",
+        "serverCount": 3,
+        "subdivision_id": 89
+      },
+      {
+        "dns_name": "milwaukee",
+        "hub_score": 0,
+        "id": 9144572,
+        "identifier": "us_milwaukee",
+        "latitude": 43.0388889,
+        "longitude": -87.9063889,
+        "name": "Milwaukee",
+        "serverCount": 6,
+        "subdivision_id": 90
+      },
+      {
+        "dns_name": "cheyenne",
+        "hub_score": 0,
+        "id": 9147794,
+        "identifier": "us_cheyenne",
+        "latitude": 41.14,
+        "longitude": -104.8197222,
+        "name": "Cheyenne",
+        "serverCount": 2,
+        "subdivision_id": 91
+      }
+    ],
+    "code": "US",
+    "id": 228,
+    "name": "United States",
+    "serverCount": 2348,
+    "subdivisions": [
+      {
+        "code": "AL",
+        "id": 42,
+        "name": "Alabama",
+        "serverCount": 4
+      },
+      {
+        "code": "AK",
+        "id": 43,
+        "name": "Alaska",
+        "serverCount": 3
+      },
+      {
+        "code": "AZ",
+        "id": 44,
+        "name": "Arizona",
+        "serverCount": 41
+      },
+      {
+        "code": "AR",
+        "id": 45,
+        "name": "Arkansas",
+        "serverCount": 3
+      },
+      {
+        "code": "CA",
+        "id": 46,
+        "name": "California",
+        "serverCount": 338
+      },
+      {
+        "code": "CO",
+        "id": 47,
+        "name": "Colorado",
+        "serverCount": 99
+      },
+      {
+        "code": "CT",
+        "id": 48,
+        "name": "Connecticut",
+        "serverCount": 6
+      },
+      {
+        "code": "DE",
+        "id": 49,
+        "name": "Delaware",
+        "serverCount": 5
+      },
+      {
+        "code": "FL",
+        "id": 50,
+        "name": "Florida",
+        "serverCount": 165
+      },
+      {
+        "code": "GA",
+        "id": 51,
+        "name": "Georgia",
+        "serverCount": 105
+      },
+      {
+        "code": "HI",
+        "id": 52,
+        "name": "Hawaii",
+        "serverCount": 4
+      },
+      {
+        "code": "ID",
+        "id": 53,
+        "name": "Idaho",
+        "serverCount": 3
+      },
+      {
+        "code": "IL",
+        "id": 54,
+        "name": "Illinois",
+        "serverCount": 200
+      },
+      {
+        "code": "IN",
+        "id": 55,
+        "name": "Indiana",
+        "serverCount": 5
+      },
+      {
+        "code": "IA",
+        "id": 56,
+        "name": "Iowa",
+        "serverCount": 3
+      },
+      {
+        "code": "KS",
+        "id": 57,
+        "name": "Kansas",
+        "serverCount": 3
+      },
+      {
+        "code": "KY",
+        "id": 58,
+        "name": "Kentucky",
+        "serverCount": 4
+      },
+      {
+        "code": "LA",
+        "id": 59,
+        "name": "Louisiana",
+        "serverCount": 4
+      },
+      {
+        "code": "ME",
+        "id": 60,
+        "name": "Maine",
+        "serverCount": 4
+      },
+      {
+        "code": "MD",
+        "id": 61,
+        "name": "Maryland",
+        "serverCount": 15
+      },
+      {
+        "code": "MA",
+        "id": 62,
+        "name": "Massachusetts",
+        "serverCount": 60
+      },
+      {
+        "code": "MI",
+        "id": 63,
+        "name": "Michigan",
+        "serverCount": 10
+      },
+      {
+        "code": "MN",
+        "id": 64,
+        "name": "Minnesota",
+        "serverCount": 7
+      },
+      {
+        "code": "MS",
+        "id": 65,
+        "name": "Mississippi",
+        "serverCount": 2
+      },
+      {
+        "code": "MO",
+        "id": 66,
+        "name": "Missouri",
+        "serverCount": 60
+      },
+      {
+        "code": "MT",
+        "id": 67,
+        "name": "Montana",
+        "serverCount": 3
+      },
+      {
+        "code": "NE",
+        "id": 68,
+        "name": "Nebraska",
+        "serverCount": 15
+      },
+      {
+        "code": "NV",
+        "id": 69,
+        "name": "Nevada",
+        "serverCount": 14
+      },
+      {
+        "code": "NH",
+        "id": 70,
+        "name": "New Hampshire",
+        "serverCount": 4
+      },
+      {
+        "code": "NJ",
+        "id": 71,
+        "name": "New Jersey",
+        "serverCount": 10
+      },
+      {
+        "code": "NM",
+        "id": 72,
+        "name": "New Mexico",
+        "serverCount": 10
+      },
+      {
+        "code": "NY",
+        "id": 73,
+        "name": "New York",
+        "serverCount": 539
+      },
+      {
+        "code": "NC",
+        "id": 74,
+        "name": "North Carolina",
+        "serverCount": 62
+      },
+      {
+        "code": "ND",
+        "id": 75,
+        "name": "North Dakota",
+        "serverCount": 2
+      },
+      {
+        "code": "OH",
+        "id": 76,
+        "name": "Ohio",
+        "serverCount": 8
+      },
+      {
+        "code": "OK",
+        "id": 77,
+        "name": "Oklahoma",
+        "serverCount": 4
+      },
+      {
+        "code": "OR",
+        "id": 78,
+        "name": "Oregon",
+        "serverCount": 8
+      },
+      {
+        "code": "PA",
+        "id": 79,
+        "name": "Pennsylvania",
+        "serverCount": 18
+      },
+      {
+        "code": "RI",
+        "id": 80,
+        "name": "Rhode Island",
+        "serverCount": 7
+      },
+      {
+        "code": "SC",
+        "id": 81,
+        "name": "South Carolina",
+        "serverCount": 5
+      },
+      {
+        "code": "SD",
+        "id": 82,
+        "name": "South Dakota",
+        "serverCount": 2
+      },
+      {
+        "code": "TN",
+        "id": 83,
+        "name": "Tennessee",
+        "serverCount": 16
+      },
+      {
+        "code": "TX",
+        "id": 84,
+        "name": "Texas",
+        "serverCount": 205
+      },
+      {
+        "code": "UT",
+        "id": 85,
+        "name": "Utah",
+        "serverCount": 19
+      },
+      {
+        "code": "VT",
+        "id": 86,
+        "name": "Vermont",
+        "serverCount": 3
+      },
+      {
+        "code": "VA",
+        "id": 87,
+        "name": "Virginia",
+        "serverCount": 65
+      },
+      {
+        "code": "WA",
+        "id": 88,
+        "name": "Washington",
+        "serverCount": 165
+      },
+      {
+        "code": "WV",
+        "id": 89,
+        "name": "West Virginia",
+        "serverCount": 3
+      },
+      {
+        "code": "WI",
+        "id": 90,
+        "name": "Wisconsin",
+        "serverCount": 6
+      },
+      {
+        "code": "WY",
+        "id": 91,
+        "name": "Wyoming",
+        "serverCount": 2
+      }
+    ]
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "montevideo",
+        "hub_score": 0,
+        "id": 9150812,
+        "identifier": "uy_montevideo",
+        "latitude": -34.8580556,
+        "longitude": -56.1708333,
+        "name": "Montevideo",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "UY",
+    "id": 230,
+    "name": "Uruguay",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "tashkent",
+        "hub_score": 0,
+        "id": 9166826,
+        "identifier": "uz_tashkent",
+        "latitude": 41.3166667,
+        "longitude": 69.25,
+        "name": "Tashkent",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "UZ",
+    "id": 231,
+    "name": "Uzbekistan",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "caracas",
+        "hub_score": 0,
+        "id": 9176843,
+        "identifier": "ve_caracas",
+        "latitude": 10.5,
+        "longitude": -66.9166667,
+        "name": "Caracas",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "VE",
+    "id": 233,
+    "name": "Venezuela",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "hanoi",
+        "hub_score": 0,
+        "id": 9270302,
+        "identifier": "vn_hanoi",
+        "latitude": 21.033333,
+        "longitude": 105.85,
+        "name": "Hanoi",
+        "serverCount": 2,
+        "subdivision_id": null
+      },
+      {
+        "dns_name": "ho-chi-minh-city",
+        "hub_score": 0,
+        "id": 9271799,
+        "identifier": "vn_ho-chi-minh-city",
+        "latitude": 10.75,
+        "longitude": 106.666667,
+        "name": "Ho Chi Minh City",
+        "serverCount": 3,
+        "subdivision_id": null
+      }
+    ],
+    "code": "VN",
+    "id": 234,
+    "name": "Vietnam",
+    "serverCount": 5,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "sanaa",
+        "hub_score": 0,
+        "id": 9367184,
+        "identifier": "ye_sanaa",
+        "latitude": 15.3547222,
+        "longitude": 44.2066667,
+        "name": "Sanaa",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "YE",
+    "id": 239,
+    "name": "Yemen",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "lusaka",
+        "hub_score": 0,
+        "id": 9427058,
+        "identifier": "zm_lusaka",
+        "latitude": -15.4166667,
+        "longitude": 28.2833333,
+        "name": "Lusaka",
+        "serverCount": 2,
+        "subdivision_id": null
+      }
+    ],
+    "code": "ZM",
+    "id": 240,
+    "name": "Zambia",
+    "serverCount": 2,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "douglas",
+        "hub_score": 0,
+        "id": 3965405,
+        "identifier": "im_douglas",
+        "latitude": 54.15,
+        "longitude": -4.483333,
+        "name": "Douglas",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "IM",
+    "id": 243,
+    "name": "Isle of Man",
+    "serverCount": 4,
+    "subdivisions": []
+  },
+  {
+    "cities": [
+      {
+        "dns_name": "saint-helier",
+        "hub_score": 0,
+        "id": 4572281,
+        "identifier": "je_saint-helier",
+        "latitude": 49.183333,
+        "longitude": -2.1,
+        "name": "Saint Helier",
+        "serverCount": 4,
+        "subdivision_id": null
+      }
+    ],
+    "code": "JE",
+    "id": 244,
+    "name": "Jersey",
+    "serverCount": 4,
+    "subdivisions": []
+  }
+]

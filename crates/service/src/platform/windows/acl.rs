@@ -14,13 +14,17 @@ use windows::core::PCWSTR;
 
 use super::wide;
 
-/// Owner SYSTEM; full control for SYSTEM and Administrators only; inherited by
-/// files and subfolders; parent permissions are not inherited.
-pub const SYSTEM_ONLY_DIR_SDDL: &str = "O:SYG:SYD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)";
+/// Owner Administrators; full control for SYSTEM and Administrators only;
+/// inherited by files and subfolders; parent permissions are not inherited.
+///
+/// The owner is the Administrators group rather than SYSTEM: an elevated
+/// administrator (the installer) may only assign itself or a group it belongs
+/// to as owner, unless it enables `SeRestorePrivilege`.
+pub const SYSTEM_ONLY_DIR_SDDL: &str = "O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)";
 
 /// Logs and state: SYSTEM and Administrators can write, users can read
 /// (diagnostics without elevation; no secret is ever written there).
-pub const READABLE_DIR_SDDL: &str = "O:SYG:SYD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FR;;;BU)";
+pub const READABLE_DIR_SDDL: &str = "O:BAD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;FR;;;BU)";
 
 /// Named pipe of the manager:
 /// - SYSTEM and Administrators: full control;
@@ -100,19 +104,26 @@ pub fn ensure_dir_with_sddl(path: &Path, sddl: &str) -> std::io::Result<()> {
     std::fs::create_dir_all(path)?;
     let sd = SecurityDescriptor::from_sddl(sddl).map_err(std::io::Error::other)?;
     let w = wide(path);
-    // SAFETY: valid NUL-terminated path and descriptor for the duration of the call.
-    let ok = unsafe {
-        SetFileSecurityW(
-            PCWSTR(w.as_ptr()),
-            OWNER_SECURITY_INFORMATION
-                | DACL_SECURITY_INFORMATION
-                | PROTECTED_DACL_SECURITY_INFORMATION,
-            sd.as_ptr(),
-        )
+    let set = |info| {
+        // SAFETY: valid NUL-terminated path and descriptor for the duration of the call.
+        let ok = unsafe { SetFileSecurityW(PCWSTR(w.as_ptr()), info, sd.as_ptr()) };
+        if ok.as_bool() {
+            Ok(())
+        } else {
+            Err(std::io::Error::last_os_error())
+        }
     };
-    if ok.as_bool() {
-        Ok(())
-    } else {
-        Err(std::io::Error::last_os_error())
+    let dacl = DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION;
+    match set(OWNER_SECURITY_INFORMATION | dacl) {
+        // The caller may not assign that owner: the access list alone is what
+        // protects the directory, so apply it anyway.
+        Err(e) if e.raw_os_error() == Some(ERROR_INVALID_OWNER) => {
+            tracing::warn!(path = %path.display(), "cannot set the directory owner: applying the access list only");
+            set(dacl)
+        }
+        other => other,
     }
 }
+
+/// `ERROR_INVALID_OWNER`.
+const ERROR_INVALID_OWNER: i32 = 1307;

@@ -1,0 +1,76 @@
+# Leak checklist
+
+Run it on every release candidate, on a real Windows 11 machine. Steps marked
+**(admin)** need an elevated PowerShell. Never paste your access token or the
+generated configuration into an issue: the scripts never print them.
+
+## Setup
+
+```powershell
+# Build (normal user)
+cargo build --release -p krovpn-service -p krovpn-devcli
+.\scripts\build-wireguard-deps.ps1
+
+# Install the service (admin)
+.\scripts\dev-install.ps1
+```
+
+Then:
+
+1. Disconnect the official NordVPN app if it is installed. It may stay installed: KroVPN refuses to connect while it is connected.
+2. Note your real public IP, so you can check later that it no longer shows:
+
+   ```powershell
+   (Invoke-RestMethod https://api.nordvpn.com/v1/helpers/ips/insights).ip
+   ```
+
+3. Set your token for `devcli` once. It is typed hidden and stored in your user environment:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable('NORD_TOKEN', (Read-Host 'NordVPN token' -MaskInput), 'User')
+   ```
+
+   Open a new terminal afterwards so that it sees the variable.
+
+## 1. Connection
+
+- [ ] `target\release\devcli svc connect --country France` prints `Connected fr… [kill switch]`.
+- [ ] `target\release\devcli svc status` shows the same server.
+- [ ] In another terminal, `target\release\devcli svc watch` shows `rx`/`tx` growing and a recent handshake.
+
+## 2. Automated leak test (admin)
+
+```powershell
+.\scripts\leak-test.ps1 -BaselineIp <your real IP> -CrashTest
+```
+
+- [ ] **Adapter and route**: `krovpn0` is up and 1.1.1.1 is routed through it.
+- [ ] **Public IP**: NordVPN's insights say `protected = true`, and the IP differs from your real one.
+- [ ] **DNS**: no port 53 packet on the physical adapters while resolving names (pktmon capture).
+- [ ] **IPv6**: a TCP connection to a public IPv6 address fails.
+- [ ] **Kill switch**: once the tunnel process is killed, nothing leaves the machine.
+- [ ] **Recovery**: the manager restarts the tunnel within 45 s.
+
+The script writes details to `%TEMP%\krovpn-leak-test`.
+
+## 3. Manual checks
+
+- [ ] **DNS leak site**: open dnsleaktest.com and run the extended test. Every resolver shown belongs to NordVPN, not your ISP.
+- [ ] **Without kill switch**: run `devcli svc connect --country France --no-kill-switch`, then `leak-test.ps1` without `-CrashTest`. Public IP, DNS and IPv6 must still pass.
+- [ ] **Network change**: while connected, switch Wi-Fi networks or unplug and replug Ethernet. `svc watch` shows the handshake coming back, and `leak-test.ps1` passes again.
+- [ ] **Sleep**: put the PC to sleep for a few minutes, then wake it. The connection comes back to `Connected`, or stays `Reconnecting` with traffic blocked. It never shows `Connected` while traffic leaks.
+- [ ] **Reboot while connected (kill switch on)**: after the reboot, `svc status` shows `Connected` or `Reconnecting` before any browser can load a page outside the tunnel.
+- [ ] **Manager restart (admin)**: run `Restart-Service KroVPNManager` while connected. The tunnel survives, and `svc status` shows `Connected` again.
+- [ ] **Official app conflict**: connect the official app, then try `svc connect`. It is refused with `conflictOfficialApp`, and nothing of the official app is changed.
+- [ ] **Disconnect**: `svc disconnect` gives the real IP back. In an elevated terminal, `netsh wfp show filters` written to a file contains no `KroVPN guard` entry.
+
+## 4. Uninstall leaves no trace (admin)
+
+```powershell
+.\scripts\dev-install.ps1 -Uninstall
+```
+
+- [ ] `sc.exe query KroVPNManager` and `sc.exe query 'WireGuardTunnel$krovpn0'` both report that the service does not exist.
+- [ ] `Get-NetAdapter krovpn0` finds nothing.
+- [ ] `netsh wfp show filters` contains no `KroVPN` entry.
+- [ ] `%ProgramData%\KroVPN` and `%ProgramFiles%\KroVPN` are gone.

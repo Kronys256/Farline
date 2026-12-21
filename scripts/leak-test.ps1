@@ -11,8 +11,8 @@
       1. the KroVPN adapter (krovpn0) is up and routes 1.1.1.1;
       2. NordVPN's IP insights say the public IP is protected (and differs from
          -BaselineIp when given);
-      3. DNS: name resolutions produce no port 53 packet on the physical network
-         adapters (pktmon capture);
+      3. DNS: name resolutions produce no port 53 packet outside the tunnel
+         address (pktmon capture on every network adapter);
       4. IPv6: a TCP connection to a public IPv6 address fails;
       5. with -CrashTest: the tunnel process is killed, traffic outside the
          tunnel must stay blocked, then the manager must restore the tunnel.
@@ -113,9 +113,14 @@ try {
     pktmon filter remove | Out-Null
 }
 pktmon etl2txt $etl --brief --out $txt | Out-Null
-$leaks = @(Select-String -Path $txt -Pattern '\.53[:\s>]' -ErrorAction SilentlyContinue)
+# pktmon also sees the tunnel adapter itself, where DNS queries travel in clear
+# from the tunnel address before being encrypted: those are not leaks. A leak is
+# a port 53 packet from or to any other address.
+$tunnelIp = (Get-NetIPAddress -InterfaceIndex $nic.ifIndex -AddressFamily IPv4).IPAddress
+$dns = @(Select-String -Path $txt -Pattern '\.53[:\s>]' -ErrorAction SilentlyContinue)
+$leaks = @($dns | Where-Object { $_.Line -notmatch ([regex]::Escape("$tunnelIp") + '\.\d+[ :]') })
 if ($leaks.Count -eq 0) {
-    Add-Result 'DNS leak' 'PASS' 'no port 53 packet on physical adapters'
+    Add-Result 'DNS leak' 'PASS' "$($dns.Count) DNS packet(s), all inside the tunnel ($tunnelIp)"
 } else {
     Add-Result 'DNS leak' 'FAIL' "$($leaks.Count) port 53 packet(s) outside the tunnel, see $txt"
 }

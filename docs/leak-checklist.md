@@ -46,7 +46,7 @@ Then:
 
 - [ ] **Adapter and route**: `krovpn0` is up and 1.1.1.1 is routed through it.
 - [ ] **Public IP**: NordVPN's insights say `protected = true`, and the IP differs from your real one.
-- [ ] **DNS**: no port 53 packet on the physical adapters while resolving names (pktmon capture).
+- [ ] **DNS**: while resolving names, every port 53 packet comes from or goes to the tunnel address (pktmon capture). The tunnel adapter itself shows DNS in clear before encryption: that is expected.
 - [ ] **IPv6**: a TCP connection to a public IPv6 address fails.
 - [ ] **Kill switch**: once the tunnel process is killed, nothing leaves the machine.
 - [ ] **Recovery**: the manager restarts the tunnel within 45 s.

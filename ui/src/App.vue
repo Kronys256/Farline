@@ -8,7 +8,9 @@ import PlaceBar from '@/components/PlaceBar.vue';
 import SettingsSheet from '@/components/SettingsSheet.vue';
 import StatusPanel from '@/components/StatusPanel.vue';
 import TitleBar from '@/components/TitleBar.vue';
+import UpdateDialog from '@/components/UpdateDialog.vue';
 import { useBackend } from '@/backend/instance';
+import { DEFAULT_PALETTE, isPalette } from '@/lib/palettes';
 import { isLocale, resolveLocale, setLocale } from '@/i18n';
 import { useConnection } from '@/stores/connection';
 import { useSession } from '@/stores/session';
@@ -25,6 +27,7 @@ const ui = useUi();
 const params = new URLSearchParams(window.location.search);
 const forcedTheme = __MOCK__ ? params.get('theme') : null;
 const forcedLocale = __MOCK__ ? params.get('locale') : null;
+const forcedPalette = __MOCK__ ? params.get('palette') : null;
 
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 const systemDark = ref(media.matches);
@@ -38,6 +41,13 @@ const theme = computed(() => {
 
 watchEffect(() => {
   document.documentElement.dataset.theme = theme.value;
+});
+
+watchEffect(() => {
+  const palette = isPalette(forcedPalette) ? forcedPalette : settings.settings.palette;
+  // The default palette is the plain tokens: no attribute.
+  if (palette === DEFAULT_PALETTE) delete document.documentElement.dataset.palette;
+  else document.documentElement.dataset.palette = palette;
 });
 
 // The Mica backdrop and the window frame follow the chosen theme, not only Windows'.
@@ -80,6 +90,7 @@ onBeforeUnmount(() => {
     <p v-else class="loading" role="status">{{ t('app.loading') }}</p>
 
     <SettingsSheet v-if="session.phase === 'ready'" />
+    <UpdateDialog v-if="session.phase !== 'loading'" />
   </div>
 </template>
 

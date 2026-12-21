@@ -8,6 +8,7 @@
  */
 
 import type { Locale } from '@/i18n';
+import type { PaletteId } from '@/lib/palettes';
 
 export type TunnelState =
   | 'disconnected'
@@ -37,7 +38,8 @@ export type ErrorCode =
   | 'untrustedService'
   | 'tokenRejected'
   | 'tokenMissing'
-  | 'noServer';
+  | 'noServer'
+  | 'updateFailed';
 
 export interface AppError {
   code: ErrorCode;
@@ -160,7 +162,12 @@ export interface Settings {
   connectOnLaunch: LaunchConnection;
   notifications: boolean;
   hideVirtual: boolean;
+  /** Look for a new release on GitHub. */
+  checkUpdates: boolean;
+  /** The version whose changes the user has seen ("What's new"). */
+  lastSeenVersion: string | null;
   theme: ThemePreference;
+  palette: PaletteId;
   locale: LocalePreference;
   favorites: PlaceKey[];
   /** Most recent first, at most 8. */
@@ -182,7 +189,10 @@ export const defaultSettings = (): Settings => ({
   connectOnLaunch: 'off',
   notifications: true,
   hideVirtual: false,
+  checkUpdates: true,
+  lastSeenVersion: null,
   theme: 'system',
+  palette: 'releve',
   locale: 'system',
   favorites: [],
   recents: [],
@@ -221,6 +231,11 @@ export interface Backend {
   shortcuts(): Promise<Shortcuts>;
   setShortcut(kind: ShortcutKind, enabled: boolean): Promise<Shortcuts>;
 
+  /** A newer release, if any (and if the user lets the app look). */
+  checkUpdate(): Promise<UpdateInfo | null>;
+  /** Downloads and starts the installer of the update found last; the app then restarts. */
+  installUpdate(onProgress: (p: UpdateProgress) => void): Promise<void>;
+
   /** Opens the Nord Account page where access tokens are created. */
   openTokenPage(): Promise<void>;
 
@@ -232,6 +247,16 @@ export interface Backend {
     setTheme(theme: 'light' | 'dark' | null): Promise<void>;
   };
 }
+
+export interface UpdateInfo {
+  version: string;
+  currentVersion: string;
+  /** CHANGELOG.md of the release (every version). */
+  notes?: string | null;
+  date?: string | null;
+}
+
+export type UpdateProgress = { kind: 'downloading'; done: number; total?: number | null } | { kind: 'installing' };
 
 export type ShortcutKind = 'desktop' | 'startMenu';
 export type Shortcuts = Record<ShortcutKind, boolean>;

@@ -5,6 +5,7 @@ import { useBackend } from '@/backend/instance';
 import { useCatalog } from './catalog';
 import { useConnection } from './connection';
 import { useSettings } from './settings';
+import { useUpdates } from './updates';
 
 export type Phase = 'loading' | 'onboarding' | 'ready';
 
@@ -16,6 +17,7 @@ export const useSession = defineStore('session', () => {
   async function start() {
     const settings = useSettings();
     await settings.load();
+    useUpdates().start();
     if (!(await useBackend().hasToken())) {
       phase.value = 'onboarding';
       return;

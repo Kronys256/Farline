@@ -12,6 +12,17 @@ use serde::{Deserialize, Serialize};
 pub const CATALOG_TTL: Duration = Duration::from_secs(3600);
 const MAX_PLACES: usize = 64;
 
+/// The colour palettes (`ui/src/lib/palettes.ts`).
+pub const PALETTES: [&str; 7] = [
+    "releve",
+    "clay",
+    "cosmique",
+    "arcade",
+    "controle",
+    "sauge",
+    "arcenciel",
+];
+
 /// The interface languages (`ui/src/i18n/index.ts`), besides `system`.
 pub const LOCALES: [&str; 6] = ["en", "fr", "de", "es", "it", "pt"];
 
@@ -40,7 +51,12 @@ pub struct Settings {
     pub notifications: bool,
     /// Never pick or offer servers in a virtual location.
     pub hide_virtual: bool,
+    /// Look for a new release on GitHub.
+    pub check_updates: bool,
+    /// The version whose changes the user has seen ("What's new").
+    pub last_seen_version: Option<String>,
     pub theme: String,
+    pub palette: String,
     pub locale: String,
     pub favorites: Vec<String>,
     pub recents: Vec<String>,
@@ -58,7 +74,10 @@ impl Default for Settings {
             connect_on_launch: "off".into(),
             notifications: true,
             hide_virtual: false,
+            check_updates: true,
+            last_seen_version: None,
             theme: "system".into(),
+            palette: "releve".into(),
             locale: "system".into(),
             favorites: Vec::new(),
             recents: Vec::new(),
@@ -100,6 +119,18 @@ impl Settings {
         validate_dns(&self.dns).map_err(|e| SettingsError::Dns(e.to_string()))?;
         if !matches!(self.theme.as_str(), "system" | "light" | "dark") {
             return Err(SettingsError::Invalid("theme"));
+        }
+        if let Some(v) = &self.last_seen_version
+            && (v.is_empty()
+                || v.len() > 32
+                || !v
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'+')))
+        {
+            return Err(SettingsError::Invalid("lastSeenVersion"));
+        }
+        if !PALETTES.contains(&self.palette.as_str()) {
+            return Err(SettingsError::Invalid("palette"));
         }
         if self.locale != "system" && !LOCALES.contains(&self.locale.as_str()) {
             return Err(SettingsError::Invalid("locale"));

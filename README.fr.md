@@ -15,7 +15,8 @@ Un client Windows léger et libre qui se connecte aux serveurs NordVPN en WireGu
 - Accès au réseau local en option (imprimantes, NAS, diffusion) pendant la connexion, le DNS restant dans le tunnel.
 - Connexion au lancement (connexion rapide ou dernier lieu), notifications Windows, lieux virtuels masquables, raccourcis bureau et menu Démarrer modifiables à tout moment.
 - Favoris, lieux récents, filtre P2P, démarrage avec Windows (réduit ou non), icône dans la zone de notification, thème clair, sombre ou celui du système, en français, anglais, allemand, espagnol, italien et portugais du Brésil (la langue de Windows par défaut).
-- Aucune télémétrie. Les seuls appels réseau vont à l'API NordVPN (liste des serveurs, recommandations, ta clé WireGuard, ton IP publique).
+- Mises à jour automatiques : l'app propose chaque nouvelle version avec ses changements, vérifie sa signature, et montre les nouveautés une fois à jour. Désactivable.
+- Aucune télémétrie. Les appels réseau vont à l'API NordVPN (liste des serveurs, recommandations, ta clé WireGuard, ton IP publique) et, sauf si tu désactives la vérification des mises à jour, à GitHub (le `latest.json` des releases de ce dépôt, puis l'installeur).
 
 ## Prérequis
 
@@ -31,7 +32,7 @@ L'app officielle NordVPN n'est pas nécessaire. Elle peut rester installée : Fa
 2. Si tu veux, vérifie-le avec le fichier `SHA256SUMS` de la même version :
 
    ```powershell
-   (Get-FileHash .\Farline_0.1.0_x64-setup.exe -Algorithm SHA256).Hash
+   (Get-FileHash .\Farline_1.0.0_x64-setup.exe -Algorithm SHA256).Hash
    ```
 
 3. Lance-le. Les binaires ne sont pas encore signés : Windows SmartScreen peut avertir d'un éditeur inconnu. Choisis **Informations complémentaires**, puis **Exécuter quand même**. Windows demande ensuite les droits administrateur, pour le service.

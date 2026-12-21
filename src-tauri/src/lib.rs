@@ -9,6 +9,7 @@ mod shell;
 mod store;
 mod token;
 mod tray;
+mod update;
 mod vpn;
 
 use std::sync::Arc;
@@ -68,6 +69,8 @@ pub fn run() {
         )
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(update::Pending::default())
         .setup(move |app| {
             let handle = app.handle().clone();
             let store =
@@ -128,6 +131,8 @@ pub fn run() {
             commands::open_token_page,
             commands::shortcuts,
             commands::set_shortcut,
+            update::check_update,
+            update::install_update,
         ])
         .run(context)
         .expect("error while running the app");

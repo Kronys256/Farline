@@ -58,5 +58,12 @@
         "displayLanguageSelector": false
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNFRjlGNERFMEY4OTAyMTUKUldRVkFva1AzdlQ1UHN5Y0NDZHg5MVQrbk1CVkszNWZUcmhiQ2dzNTAxTkVPcXEwYzR0VTYxNDMK",
+      "endpoints": ["https://github.com/Kronys256/Farline/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
+    }
   }
 }

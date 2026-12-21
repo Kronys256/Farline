@@ -15,7 +15,8 @@ A lightweight, open-source Windows client that connects to NordVPN servers over 
 - Optional local network access (printers, NAS, casting) while connected, with DNS kept in the tunnel.
 - Connect when the app starts (quick connect or last place), Windows notifications, hide virtual locations, desktop and Start menu shortcuts that can be changed at any time.
 - Favourites, recent places, a P2P filter, start with Windows (in the notification area or not), tray icon, light, dark or system theme, in English, French, German, Spanish, Italian and Brazilian Portuguese (the Windows language by default).
-- No telemetry. The only network calls go to the NordVPN API (server list, recommendations, your WireGuard key, your public IP).
+- Automatic updates: the app offers each new release with its changes, verifies its signature, and shows what changed once updated. It can be turned off.
+- No telemetry. Network calls go to the NordVPN API (server list, recommendations, your WireGuard key, your public IP) and, unless you turn update checks off, to GitHub (`latest.json` of this repository's releases, then the installer).
 
 ## Requirements
 
@@ -31,7 +32,7 @@ The official NordVPN app is not needed. It can stay installed: Farline only refu
 2. Optionally check it against `SHA256SUMS` from the same release:
 
    ```powershell
-   (Get-FileHash .\Farline_0.1.0_x64-setup.exe -Algorithm SHA256).Hash
+   (Get-FileHash .\Farline_1.0.0_x64-setup.exe -Algorithm SHA256).Hash
    ```
 
 3. Run it. The binaries are not signed yet, so Windows SmartScreen may warn about an unknown publisher: choose **More info**, then **Run anyway**. Windows then asks for administrator rights, for the service.

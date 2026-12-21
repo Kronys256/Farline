@@ -13,40 +13,44 @@ import {
   SwitchRoot,
   SwitchThumb,
 } from 'reka-ui';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { LaunchConnection, LocalePreference, ShortcutKind, Shortcuts, ThemePreference } from '@/backend';
 import { useBackend } from '@/backend/instance';
 import { LANGUAGES } from '@/i18n';
 import { parseDnsList } from '@/lib/dns';
+import { PALETTES, type PaletteId } from '@/lib/palettes';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useUi } from '@/stores/ui';
+import { useUpdates } from '@/stores/updates';
 
 const { t } = useI18n();
 const ui = useUi();
 const store = useSettings();
 const session = useSession();
+const updates = useUpdates();
 const app = __BRAND__.name;
 const version = __VERSION__;
 
 const s = computed(() => store.settings);
 
-const dnsKind = computed({
-  get: () => s.value.dns.kind,
-  set: (kind: 'nord' | 'custom') => {
-    if (kind === 'nord') void store.update({ dns: { kind: 'nord' } });
-    else commitDns();
-  },
-});
+// The choice shows at once; a custom choice is only saved with a valid
+// address, and Nord's DNS stays in use until then.
+const dnsKind = ref<'nord' | 'custom'>(s.value.dns.kind);
 const dnsText = ref(s.value.dns.kind === 'custom' ? s.value.dns.servers.join(', ') : '');
 const dnsError = ref('');
-const customChosen = ref(s.value.dns.kind === 'custom');
+const dnsInput = ref<HTMLInputElement>();
+const dnsPending = computed(() => dnsKind.value === 'custom' && s.value.dns.kind === 'nord');
 
-watch(dnsKind, (k) => (customChosen.value = k === 'custom'));
+watch(dnsKind, (kind) => {
+  dnsError.value = '';
+  if (kind === 'nord') void store.update({ dns: { kind: 'nord' } });
+  else if (dnsText.value.trim()) commitDns();
+  else void nextTick(() => dnsInput.value?.focus());
+});
 
 function commitDns() {
-  customChosen.value = true;
   const parsed = parseDnsList(dnsText.value);
   if (!parsed.ok) {
     dnsError.value = parsed.invalid ? t('settings.dnsInvalid', { value: parsed.invalid }) : '';
@@ -185,7 +189,8 @@ watch(
                 </label>
               </RadioGroupRoot>
               <input
-                v-if="customChosen"
+                v-if="dnsKind === 'custom'"
+                ref="dnsInput"
                 v-model="dnsText"
                 class="field mono dns"
                 placeholder="9.9.9.9, 149.112.112.112"
@@ -195,6 +200,7 @@ watch(
                 @change="commitDns"
               />
               <p v-if="dnsError" class="error" role="alert">{{ dnsError }}</p>
+              <p v-else-if="dnsPending" class="hint">{{ t('settings.dnsPending') }}</p>
             </fieldset>
           </section>
 
@@ -268,6 +274,29 @@ watch(
               </SwitchRoot>
             </div>
 
+            <div class="setting">
+              <div class="text">
+                <label for="check-updates">{{ t('settings.checkUpdates') }}</label>
+                <p class="hint">{{ t('settings.checkUpdatesHint') }}</p>
+              </div>
+              <SwitchRoot
+                id="check-updates"
+                class="switch"
+                :model-value="s.checkUpdates"
+                @update:model-value="(v: boolean) => store.update({ checkUpdates: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+            <div class="setting sub">
+              <button class="btn btn-quiet check" type="button" :disabled="updates.checking" @click="updates.check(true)">
+                {{ updates.checking ? t('settings.checking') : t('settings.checkNow') }}
+              </button>
+              <span v-if="updates.lastCheck" class="hint" role="status">
+                {{ updates.lastCheck === 'upToDate' ? t('settings.upToDate') : t('settings.checkFailed') }}
+              </span>
+            </div>
+
             <template v-if="shortcuts">
               <div class="setting">
                 <label for="desktop-shortcut">{{ t('settings.desktopShortcut') }}</label>
@@ -306,6 +335,27 @@ watch(
                 <RadioGroupItem v-for="o in themes" :key="o.value" :value="o.value" class="segment">
                   {{ t(o.label) }}
                 </RadioGroupItem>
+              </RadioGroupRoot>
+            </div>
+
+            <div class="setting">
+              <span id="palette-label">{{ t('settings.palette') }}</span>
+              <RadioGroupRoot
+                class="swatches"
+                aria-labelledby="palette-label"
+                orientation="horizontal"
+                :model-value="s.palette"
+                @update:model-value="(v) => store.update({ palette: v as PaletteId })"
+              >
+                <RadioGroupItem
+                  v-for="p in PALETTES"
+                  :key="p.id"
+                  :value="p.id"
+                  class="swatch"
+                  :style="{ '--swatch': p.swatch }"
+                  :aria-label="t(`palette.${p.id}`)"
+                  :title="t(`palette.${p.id}`)"
+                />
               </RadioGroupRoot>
             </div>
 
@@ -561,6 +611,40 @@ watch(
   padding: 0 var(--space-2);
   font-size: var(--text-sm);
   cursor: pointer;
+}
+
+.sheet .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.sheet .swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px var(--rule-2);
+  cursor: pointer;
+}
+
+.sheet .swatch:hover {
+  box-shadow: 0 0 0 1px var(--ink-2);
+}
+
+.sheet .swatch[data-state='checked'] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.sheet .btn.check {
+  margin-top: 0;
+  min-height: 28px;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .sheet .confirm {

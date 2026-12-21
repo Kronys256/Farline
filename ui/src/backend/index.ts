@@ -19,7 +19,12 @@ export async function createBackend(): Promise<Backend> {
   if (__MOCK__) {
     const { createMockBackend } = await import('./mock');
     const scenario = scenarioFromUrl();
-    return createMockBackend(scenario ? { scenario } : {});
+    const params = new URLSearchParams(window.location.search);
+    return createMockBackend({
+      ...(scenario ? { scenario } : {}),
+      ...(params.get('update') ? { update: params.get('update') as string } : {}),
+      ...(params.get('seen') ? { lastSeen: params.get('seen') as string } : {}),
+    });
   }
   const { createTauriBackend } = await import('./tauri');
   return createTauriBackend();

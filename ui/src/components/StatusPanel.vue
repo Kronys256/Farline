@@ -177,14 +177,14 @@ const disabled = computed(
         <div class="row">
           <dt>{{ t('status.down') }}</dt>
           <dd class="num">
-            <span class="arrow" aria-hidden="true">↓</span>{{ formatRate(connection.rates.down, locale) }}
+            <span><span class="arrow" aria-hidden="true">↓</span>{{ formatRate(connection.rates.down, locale) }}</span>
             <span class="hint">{{ formatBytes(connection.stats?.rxBytes ?? 0, locale) }}</span>
           </dd>
         </div>
         <div class="row">
           <dt>{{ t('status.up') }}</dt>
           <dd class="num">
-            <span class="arrow" aria-hidden="true">↑</span>{{ formatRate(connection.rates.up, locale) }}
+            <span><span class="arrow" aria-hidden="true">↑</span>{{ formatRate(connection.rates.up, locale) }}</span>
             <span class="hint">{{ formatBytes(connection.stats?.txBytes ?? 0, locale) }}</span>
           </dd>
         </div>
@@ -357,14 +357,18 @@ dt {
   font-family: var(--font-mono);
 }
 
+/* Value, then its note: on one line when it fits, otherwise the note goes
+   under the value, aligned with it. */
 dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
   margin: 0;
   font-size: var(--text-md);
 }
 
 .hint {
-  display: inline-block;
-  margin-left: var(--space-2);
   font-size: var(--text-xs);
   color: var(--ink-2);
 }

@@ -658,7 +658,7 @@ onMounted(async () => {
     readColors();
     request();
   });
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
   resize();
   await document.fonts?.ready;
   request();

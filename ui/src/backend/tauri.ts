@@ -10,6 +10,7 @@ import {
   type Backend,
   type StatusReport,
   type TunnelStats,
+  type UpdateProgress,
 } from './types';
 
 type StreamEvent =
@@ -52,6 +53,12 @@ export function createTauriBackend(): Backend {
     },
     loadSettings: () => call('load_settings'),
     saveSettings: (settings) => call('save_settings', { settings }),
+    checkUpdate: () => call('check_update'),
+    async installUpdate(onProgress) {
+      const channel = new Channel<UpdateProgress>();
+      channel.onmessage = onProgress;
+      await call('install_update', { onProgress: channel });
+    },
     shortcuts: () => call('shortcuts'),
     setShortcut: (kind, enabled) => call('set_shortcut', { kind, enabled }),
     openTokenPage: () => call('open_token_page'),

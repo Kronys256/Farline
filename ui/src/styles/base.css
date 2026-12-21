@@ -189,3 +189,11 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+/* Rainbow palette: the state word, once protected, in the colours of the
+   spectrum (more specific than the component's own colour). */
+html[data-palette='arcenciel'] .word.is-connected {
+  background: var(--rainbow);
+  background-clip: text;
+  color: transparent;
+}

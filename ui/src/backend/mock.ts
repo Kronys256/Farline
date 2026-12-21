@@ -24,6 +24,10 @@ import type { Scenario } from './scenarios';
 
 export interface MockOptions {
   scenario?: Scenario;
+  /** A newer version to offer (`?update=1.1.0`). */
+  update?: string;
+  /** The version whose changes were last seen (`?seen=0.9.0`): shows "What's new". */
+  lastSeen?: string;
   /** Multiplies every delay; 0 makes the mock synchronous-ish (tests). */
   speed?: number;
   now?: () => number;
@@ -38,6 +42,7 @@ function fail(code: ErrorCode, message: string): AppError {
 export function createMockBackend(options: MockOptions = {}): Backend {
   const scenario = options.scenario ?? 'disconnected';
   const speed = options.speed ?? 1;
+  const mockUpdate = options.update;
   const now = options.now ?? (() => Date.now());
   const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms * speed));
 
@@ -49,6 +54,7 @@ export function createMockBackend(options: MockOptions = {}): Backend {
   const shortcuts: Shortcuts = { desktop: true, startMenu: true };
   // As if a previous session had seen the user unprotected in Lyon.
   if (scenario !== 'onboarding') settings.lastHome = { latitude: 45.8, longitude: 4.9 };
+  settings.lastSeenVersion = options.lastSeen ?? __VERSION__;
   let report: StatusReport = { state: 'disconnected', sinceUnixMs: now(), trafficBlocked: false };
   let current: Server | undefined;
   let rx = 0;
@@ -235,7 +241,33 @@ export function createMockBackend(options: MockOptions = {}): Backend {
       return structuredClone(settings);
     },
     async saveSettings(next) {
-      settings = structuredClone(next);
+      settings = JSON.parse(JSON.stringify(next)) as Settings; // the real backend sends JSON too
+    },
+    async checkUpdate() {
+      await wait(400);
+      if (!settings.checkUpdates || !mockUpdate) return null;
+      const notes = `## [${mockUpdate}] - 2027-02-01
+
+### Added
+
+- A sample change, only in the mock.
+- Another one, with \`code\`.
+
+### Fixed
+
+- A sample fix.
+
+${__CHANGELOG__}`;
+      return { version: mockUpdate, currentVersion: __VERSION__, notes, date: null };
+    },
+    async installUpdate(onProgress) {
+      const total = 10_400_000;
+      for (let done = 0; done <= total; done += 1_300_000) {
+        onProgress({ kind: 'downloading', done, total });
+        await wait(120);
+      }
+      onProgress({ kind: 'installing' });
+      await wait(800);
     },
     async shortcuts() {
       await wait(30);

@@ -59,10 +59,24 @@ const GRAPHICS: [string, string][] = [
   ['coast', 'water'],
 ];
 
-describe.each([
+const PALETTES = [...css.matchAll(/\[data-palette='(\w+)'\]\[data-theme='light'\]/g)].map((m) => m[1] as string);
+
+const THEMES: [string, Record<string, string>][] = [
   ['light', block(/:root,\s*\[data-theme='light'\]\s*\{/)],
-  ['dark', block(/\[data-theme='dark'\]\s*\{/)],
-])('%s theme', (_, vars) => {
+  ['dark', block(/^\[data-theme='dark'\]\s*\{/m)],
+  ...PALETTES.flatMap((p): [string, Record<string, string>][] =>
+    (['light', 'dark'] as const).map((t) => [
+      `${p} ${t}`,
+      block(new RegExp(`\\[data-palette='${p}'\\]\\[data-theme='${t}'\\]\\s*\\{`)),
+    ]),
+  ),
+];
+
+it('has the six palettes taken from Lasso', () => {
+  expect(PALETTES).toEqual(['clay', 'cosmique', 'arcade', 'controle', 'sauge', 'arcenciel']);
+});
+
+describe.each(THEMES)('%s theme', (_, vars) => {
   it.each(TEXT)('text %s on %s reaches 4.5:1', (fg, bg) => {
     expect(contrast(vars[fg] as string, vars[bg] as string)).toBeGreaterThanOrEqual(4.5);
   });

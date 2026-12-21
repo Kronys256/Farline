@@ -7,8 +7,8 @@ import { expect, test, type Page } from '@playwright/test';
 const SCREENS = ['onboarding', 'disconnected', 'connecting', 'connected', 'error', 'conflict', 'service'] as const;
 const THEMES = ['light', 'dark'] as const;
 
-async function open(page: Page, scenario: string, theme: string, locale = 'fr') {
-  await page.goto(`/?scenario=${scenario}&theme=${theme}&locale=${locale}`);
+async function open(page: Page, scenario: string, theme: string, locale = 'fr', extra = '') {
+  await page.goto(`/?scenario=${scenario}&theme=${theme}&locale=${locale}${extra}`);
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -95,4 +95,57 @@ test('no network request leaves the page', async ({ page, baseURL }) => {
   await open(page, 'connected', 'light');
   await settle(page);
   expect(outside).toEqual([]);
+});
+
+const PALETTES = ['clay', 'cosmique', 'arcade', 'controle', 'sauge', 'arcenciel'] as const;
+
+for (const palette of PALETTES) {
+  for (const theme of THEMES) {
+    test(`${theme} ${palette} palette`, async ({ page }) => {
+      await open(page, 'connected', theme, 'fr', `&palette=${palette}`);
+      await expect(page.getByRole('region', { name: 'État de la connexion' })).toBeVisible();
+      await settle(page);
+      await page.screenshot({ path: `e2e/screens/palette-${palette}-${theme}.png` });
+    });
+  }
+}
+
+for (const theme of THEMES) {
+  test(`${theme} update offer`, async ({ page }) => {
+    await open(page, 'connected', theme, 'fr', '&update=1.1.0');
+    const dialog = page.getByRole('dialog', { name: 'La version 1.1.0 est disponible' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('A sample fix.')).toBeVisible();
+    await settle(page);
+    await page.screenshot({ path: `e2e/screens/${theme}-update.png` });
+  });
+}
+
+test('update installs with its progress', async ({ page }) => {
+  await open(page, 'connected', 'light', 'fr', '&update=1.1.0');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Installer et redémarrer' }).click();
+  await expect(dialog.getByRole('progressbar')).toBeVisible();
+  await page.screenshot({ path: 'e2e/screens/light-update-progress.png' });
+});
+
+test('what is new after an update', async ({ page }) => {
+  await open(page, 'connected', 'light', 'fr', '&seen=0.9.0');
+  const dialog = page.getByRole('dialog', { name: /Farline 1\.0\.0/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('Version 1.0.0')).toBeVisible();
+  await settle(page);
+  await page.screenshot({ path: 'e2e/screens/light-news.png' });
+  await dialog.getByRole('button', { name: 'C’est noté' }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test('custom DNS is chosen at once, Nord DNS stays until an address is valid', async ({ page }) => {
+  await open(page, 'connected', 'light');
+  await page.getByRole('button', { name: 'Réglages' }).click();
+  const custom = page.getByRole('radio', { name: /Personnalisés/ });
+  await custom.click();
+  await expect(custom).toBeChecked();
+  await expect(page.getByText('En attendant une adresse valide')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Personnalisés' })).toBeFocused();
 });

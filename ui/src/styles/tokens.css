@@ -94,3 +94,290 @@
   --chrome: rgb(30 40 52 / 0.72);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
 }
+
+/*
+ * Palettes (setting "Colours"), taken from Lasso's: Clay, Cosmic, Arcade,
+ * Control room, Sage and Rainbow, each in light and dark. The chart colours
+ * (water, land, cities, course) are derived from each palette's own hues,
+ * then nudged until every pair above passes; "Relevé" above is the default.
+ */
+
+[data-palette='clay'][data-theme='light'] {
+  --paper: #f7eee6;
+  --surface: #f1e3d8;
+  --ink: #2b211c;
+  --ink-2: #6f6158;
+  --rule: #eaded4;
+  --rule-2: #dac8b9;
+  --water: #e4e1d6;
+  --land: #fcf4ed;
+  --coast: #5a4b43;
+  --border: #b5a497;
+  --graticule: #cfcabf;
+  --city: #366a41;
+  --balise: #a86443;
+  --on-balise: #ffffff;
+  --balise-text: #985c3f;
+  --carmine: #a12d45;
+  --on-carmine: #ffffff;
+  --focus: #2b211c;
+  --chrome: rgb(241 227 216 / 0.72);
+  --shadow: 0 1px 2px rgb(43 33 28 / 0.08), 0 8px 24px rgb(43 33 28 / 0.1);
+}
+
+[data-palette='clay'][data-theme='dark'] {
+  --paper: #1c1612;
+  --surface: #211a15;
+  --ink: #f4e9df;
+  --ink-2: #b09d90;
+  --rule: #382c24;
+  --rule-2: #4a3b31;
+  --water: #191914;
+  --land: #2f251f;
+  --coast: #d3c2b4;
+  --border: #69584e;
+  --graticule: #34312a;
+  --city: #8cc497;
+  --balise: #c9764f;
+  --on-balise: #1c1612;
+  --balise-text: #c9764f;
+  --carmine: #ff8f9a;
+  --on-carmine: #1c1612;
+  --focus: #f4e9df;
+  --chrome: rgb(33 26 21 / 0.72);
+}
+
+[data-palette='cosmique'][data-theme='light'] {
+  --paper: #fbf9ff;
+  --surface: #f3effc;
+  --ink: #1d1b2a;
+  --ink-2: #6a6280;
+  --rule: #eee9f8;
+  --rule-2: #ded7f0;
+  --water: #ede8ff;
+  --land: #fdfdff;
+  --coast: #4f4863;
+  --border: #b5aec9;
+  --graticule: #d5d0e8;
+  --city: #6d4aff;
+  --balise: #996b00;
+  --on-balise: #ffffff;
+  --balise-text: #996b00;
+  --carmine: #c82a34;
+  --on-carmine: #ffffff;
+  --focus: #1d1b2a;
+  --chrome: rgb(243 239 252 / 0.72);
+  --shadow: 0 1px 2px rgb(29 27 42 / 0.08), 0 8px 24px rgb(29 27 42 / 0.1);
+}
+
+[data-palette='cosmique'][data-theme='dark'] {
+  --paper: #11112a;
+  --surface: #141430;
+  --ink: #f8f7ff;
+  --ink-2: #a594dc;
+  --rule: #2c2552;
+  --rule-2: #3e3170;
+  --water: #161228;
+  --land: #212142;
+  --coast: #d6ccff;
+  --border: #5d4f90;
+  --graticule: #302948;
+  --city: #c084fc;
+  --balise: #fff34d;
+  --on-balise: #11112a;
+  --balise-text: #fff34d;
+  --carmine: #ff4d8d;
+  --on-carmine: #11112a;
+  --focus: #f8f7ff;
+  --chrome: rgb(20 20 48 / 0.72);
+}
+
+[data-palette='arcade'][data-theme='light'] {
+  --paper: #f5f6fb;
+  --surface: #eaecf6;
+  --ink: #0b0f3a;
+  --ink-2: #565b82;
+  --rule: #e3e5f2;
+  --rule-2: #c9cde6;
+  --water: #e0e3fb;
+  --land: #fbfbfd;
+  --coast: #343a6b;
+  --border: #a1a5c3;
+  --graticule: #c7cbe5;
+  --city: #2338ff;
+  --balise: #a07b00;
+  --on-balise: #0b0f3a;
+  --balise-text: #8c6b00;
+  --carmine: #c1271a;
+  --on-carmine: #ffffff;
+  --focus: #0b0f3a;
+  --chrome: rgb(234 236 246 / 0.72);
+  --shadow: 0 1px 2px rgb(11 15 58 / 0.08), 0 8px 24px rgb(11 15 58 / 0.1);
+}
+
+[data-palette='arcade'][data-theme='dark'] {
+  --paper: #07081a;
+  --surface: #090b20;
+  --ink: #f7f4e8;
+  --ink-2: #a3a3c2;
+  --rule: #1b2150;
+  --rule-2: #2c3478;
+  --water: #090a1f;
+  --land: #14183d;
+  --coast: #d6d4e6;
+  --border: #50558e;
+  --graticule: #25263c;
+  --city: #4d5bff;
+  --balise: #ffcc00;
+  --on-balise: #07081a;
+  --balise-text: #ffcc00;
+  --carmine: #ff5c5c;
+  --on-carmine: #07081a;
+  --focus: #f7f4e8;
+  --chrome: rgb(9 11 32 / 0.72);
+}
+
+[data-palette='controle'][data-theme='light'] {
+  --paper: #f2f5f9;
+  --surface: #e8edf4;
+  --ink: #0f172a;
+  --ink-2: #526077;
+  --rule: #e2e8f0;
+  --rule-2: #c7d1de;
+  --water: #dee6f8;
+  --land: #fafbfd;
+  --coast: #334155;
+  --border: #9ea9ba;
+  --graticule: #c5cee1;
+  --city: #2563eb;
+  --balise: #b3761e;
+  --on-balise: #0f172a;
+  --balise-text: #9b6418;
+  --carmine: #c81e2e;
+  --on-carmine: #ffffff;
+  --focus: #0f172a;
+  --chrome: rgb(232 237 244 / 0.72);
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.08), 0 8px 24px rgb(15 23 42 / 0.1);
+}
+
+[data-palette='controle'][data-theme='dark'] {
+  --paper: #090b12;
+  --surface: #0c0f17;
+  --ink: #f8fafc;
+  --ink-2: #94a3b8;
+  --rule: #1d2636;
+  --rule-2: #2a3447;
+  --water: #0b101a;
+  --land: #1b2233;
+  --coast: #cbd5e1;
+  --border: #4a5569;
+  --graticule: #242a36;
+  --city: #60a5fa;
+  --balise: #fbbf24;
+  --on-balise: #090b12;
+  --balise-text: #fbbf24;
+  --carmine: #ff6b78;
+  --on-carmine: #090b12;
+  --focus: #f8fafc;
+  --chrome: rgb(12 15 23 / 0.72);
+}
+
+[data-palette='sauge'][data-theme='light'] {
+  --paper: #fafbf9;
+  --surface: #f0f3ee;
+  --ink: #26332b;
+  --ink-2: #5b6a60;
+  --rule: #dfe5dc;
+  --rule-2: #c6d1c1;
+  --water: #e6eee8;
+  --land: #fdfdfd;
+  --coast: #44534a;
+  --border: #a1ad9f;
+  --graticule: #cdd6d0;
+  --city: #30764b;
+  --balise: #926e24;
+  --on-balise: #ffffff;
+  --balise-text: #926e24;
+  --carmine: #b3363b;
+  --on-carmine: #ffffff;
+  --focus: #26332b;
+  --chrome: rgb(240 243 238 / 0.72);
+  --shadow: 0 1px 2px rgb(38 51 43 / 0.08), 0 8px 24px rgb(38 51 43 / 0.1);
+}
+
+[data-palette='sauge'][data-theme='dark'] {
+  --paper: #121714;
+  --surface: #151b17;
+  --ink: #e9efe7;
+  --ink-2: #97a593;
+  --rule: #2a352d;
+  --rule-2: #3c4a40;
+  --water: #121a14;
+  --land: #212a24;
+  --coast: #c4cfc0;
+  --border: #576559;
+  --graticule: #2a332b;
+  --city: #6fbf8a;
+  --balise: #d9b45a;
+  --on-balise: #121714;
+  --balise-text: #d9b45a;
+  --carmine: #ee8f8f;
+  --on-carmine: #121714;
+  --focus: #e9efe7;
+  --chrome: rgb(21 27 23 / 0.72);
+}
+
+[data-palette='arcenciel'][data-theme='light'] {
+  --paper: #fafafa;
+  --surface: #f3f3f5;
+  --ink: #18181b;
+  --ink-2: #61616a;
+  --rule: #e7e7ec;
+  --rule-2: #d2d2db;
+  --water: #e9e8f8;
+  --land: #fdfdfd;
+  --coast: #3f3f46;
+  --border: #aaaab3;
+  --graticule: #d1d0de;
+  --city: #4f46e5;
+  --balise: #e3570c;
+  --on-balise: #18181b;
+  --balise-text: #c54b0c;
+  --carmine: #c92a2a;
+  --on-carmine: #ffffff;
+  --focus: #18181b;
+  --chrome: rgb(243 243 245 / 0.72);
+  --shadow: 0 1px 2px rgb(24 24 27 / 0.08), 0 8px 24px rgb(24 24 27 / 0.1);
+}
+
+[data-palette='arcenciel'][data-theme='dark'] {
+  --paper: #141416;
+  --surface: #18181b;
+  --ink: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --rule: #2e2e34;
+  --rule-2: #45454d;
+  --water: #16171c;
+  --land: #25252a;
+  --coast: #d4d4d8;
+  --border: #616169;
+  --graticule: #2f3036;
+  --city: #a5b4fc;
+  --balise: #ffa94d;
+  --on-balise: #141416;
+  --balise-text: #ffa94d;
+  --carmine: #ff8787;
+  --on-carmine: #141416;
+  --focus: #f4f4f5;
+  --chrome: rgb(24 24 27 / 0.72);
+}
+
+
+/* Rainbow: the state word and the titles in the colours of the spectrum. */
+[data-palette='arcenciel'] {
+  --rainbow: linear-gradient(90deg, #e03131, #e8590c, #c88a00, #2f9e44, #1c7ed6, #4c6ef5, #9c36b5);
+}
+
+[data-palette='arcenciel'][data-theme='dark'] {
+  --rainbow: linear-gradient(90deg, #ff8787, #ffa94d, #ffd43b, #69db7c, #74c0fc, #91a7ff, #da77f2);
+}

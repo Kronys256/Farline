@@ -1,7 +1,10 @@
 name: Release
 
-# Pushing a tag vX.Y.Z builds the installer and creates a DRAFT release with it
-# and its SHA256SUMS. Nothing is public until someone publishes the draft.
+# Pushing a tag vX.Y.Z builds the installer and creates a DRAFT release with it,
+# its SHA256SUMS, its updater signature and latest.json (what installed apps
+# read through releases/latest/download/latest.json). Nothing is public, and no
+# app is offered the update, until someone publishes the draft. A version with
+# a suffix (1.1.0-beta.1) becomes a pre-release, which installed apps ignore.
 on:
   push:
     tags: ['v*']
@@ -45,8 +48,13 @@ jobs:
       - name: Tests
         run: cargo test --workspace --locked
 
+      # Signs the installer for the updater with the private key kept as a
+      # repository secret (its public half is in tauri.conf.json).
       - name: Build the installer
-        run: pnpm tauri build
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: pnpm tauri build --config src-tauri/tauri.release.conf.json
 
       - name: Checksums
         shell: pwsh
@@ -54,12 +62,15 @@ jobs:
           $dir = 'target/release/bundle/nsis'
           $setup = Get-ChildItem $dir -Filter '*-setup.exe' | Select-Object -First 1
           if (-not $setup) { throw "No installer in $dir" }
+          $sig = Get-Item "$($setup.FullName).sig"
           $out = New-Item -ItemType Directory -Force dist-release
           Copy-Item $setup.FullName $out
           Push-Location $out
           Get-ChildItem -File | ForEach-Object { "$((Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" } | Set-Content -Encoding ascii SHA256SUMS
           Get-Content SHA256SUMS
           Pop-Location
+          Copy-Item $sig.FullName $out
+          "SETUP_NAME=$($setup.Name)" >> $env:GITHUB_ENV
 
       - name: Release notes
         shell: pwsh
@@ -67,13 +78,38 @@ jobs:
           $log = Get-Content -Raw CHANGELOG.md
           $m = [regex]::Match($log, "(?ms)^## \[$([regex]::Escape($env:VERSION))\][^\n]*\n(.*?)(?=^## \[|\z)")
           if (-not $m.Success) { throw "No CHANGELOG.md section for $env:VERSION" }
-          $m.Groups[1].Value.Trim() | Set-Content -Encoding utf8 notes.md
+          $notes = $m.Groups[1].Value.Trim() + "`n`n**Checksums**: see ``SHA256SUMS`` in the assets."
+          $notes | Set-Content -Encoding utf8 notes.md
+
+      # The app shows every release between the installed version and this one:
+      # the manifest carries the whole changelog, from the first release section.
+      - name: Update manifest
+        shell: pwsh
+        run: |
+          $log = Get-Content -Raw CHANGELOG.md
+          $start = $log.IndexOf("`n## [")
+          if ($start -lt 0) { throw 'No release section in CHANGELOG.md' }
+          $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:GITHUB_REF_NAME/$env:SETUP_NAME"
+          $manifest = [ordered]@{
+            version   = $env:VERSION
+            notes     = $log.Substring($start + 1).Trim()
+            pub_date  = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+            platforms = [ordered]@{
+              'windows-x86_64' = [ordered]@{
+                signature = (Get-Content -Raw "dist-release/$env:SETUP_NAME.sig").Trim()
+                url       = $url
+              }
+            }
+          }
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8NoBOM dist-release/latest.json
+          Get-Content dist-release/latest.json | Select-Object -First 3
 
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
+          $pre = if ($env:VERSION -like '*-*') { @('--prerelease') } else { @() }
           gh release create $env:GITHUB_REF_NAME (Get-ChildItem dist-release -File).FullName `
-            --draft --prerelease --verify-tag `
+            --draft @pre --verify-tag `
             --title "Farline $env:VERSION" --notes-file notes.md

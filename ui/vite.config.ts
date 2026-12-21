@@ -10,6 +10,9 @@ const brand = JSON.parse(readFileSync(new URL('../brand.json', import.meta.url),
   id: string;
 };
 
+// Shown by the update and "What's new" dialogs.
+const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
+
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 /** Replaces %BRAND_NAME% in index.html. */
@@ -32,6 +35,7 @@ export default defineConfig(({ mode }) => ({
     __MOCK__: JSON.stringify(mode === 'mock' || mode === 'test'),
     __BRAND__: JSON.stringify({ name: brand.name, id: brand.id }),
     __VERSION__: JSON.stringify(pkg.version),
+    __CHANGELOG__: JSON.stringify(changelog),
   },
   server: {
     port: 5173,

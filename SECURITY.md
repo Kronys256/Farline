@@ -21,6 +21,7 @@ Farline has two parts: the interface, which runs as the signed-in user and never
 | Another local user | Same limits. They cannot read your token: the Credential Manager is per user. They can disconnect the VPN, or connect it to a NordVPN server with their own key. |
 | A fake service or a squatted pipe | The pipe is created first by the service, other users cannot create instances of it, and the interface checks that the pipe belongs to the real service before it sends the private key. |
 | DLL hijacking | The service loads its DLLs only from its own folder in Program Files, which only administrators can change. |
+| A tampered update | The app installs an update only if its signature matches the public key built into it; the private key exists only as a secret of this repository's release workflow. Update checks can be turned off. |
 | Supply chain | WireGuard is built from a pinned tag and commit; WireGuardNT is checked against a pinned SHA-256. Rust and JavaScript dependencies are locked. |
 | Secrets in logs | Keys and tokens use types whose debug output is masked; the tunnel configuration is written encrypted (DPAPI) and deleted on disconnect. |
 

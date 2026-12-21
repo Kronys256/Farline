@@ -102,12 +102,17 @@ impl std::fmt::Debug for Tray {
 }
 
 impl Tray {
+    /// Applies the current state to the menu and the icon. Runs on the main
+    /// thread only, and never while holding `inner`: from another thread each
+    /// menu call waits for the main thread, which may itself be waiting.
     fn render(&self) {
-        let Ok(inner) = self.inner.lock() else { return };
-        let lang = inner.lang;
+        let (lang, report) = match self.inner.lock() {
+            Ok(inner) => (inner.lang, inner.report.clone()),
+            Err(_) => return,
+        };
         let _ = self.show.set_text(text(lang, Text::Show));
         let _ = self.quit.set_text(text(lang, Text::Quit));
-        let Some(report) = &inner.report else {
+        let Some(report) = report else {
             let _ = self.status.set_text(text(lang, Text::NoService));
             let _ = self.toggle.set_text(text(lang, Text::Connect));
             let _ = self.toggle.set_enabled(false);
@@ -249,7 +254,15 @@ pub fn update(app: &AppHandle, report: Option<&StatusReport>) {
     if let Ok(mut inner) = tray.inner.lock() {
         inner.report = report.cloned();
     }
-    tray.render();
+    render_later(app, &tray);
+}
+
+/// Queues a render on the main thread without waiting for it.
+fn render_later(app: &AppHandle, tray: &Arc<Tray>) {
+    let tray = Arc::clone(tray);
+    if let Err(e) = app.run_on_main_thread(move || tray.render()) {
+        tracing::debug!("tray not updated: {e}");
+    }
 }
 
 /// Called when the settings change: the language may have changed.
@@ -260,5 +273,5 @@ pub fn relabel(app: &AppHandle, settings: &Settings) {
     if let Ok(mut inner) = tray.inner.lock() {
         inner.lang = Lang::of(settings);
     }
-    tray.render();
+    render_later(app, &tray);
 }

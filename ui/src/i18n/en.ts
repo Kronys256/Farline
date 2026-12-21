@@ -34,6 +34,7 @@ const en: typeof fr = {
     switchTo: 'Go through {place}',
     ip: 'IP',
     ipChecking: 'checking…',
+    ipUnknown: 'unknown',
     ipVisible: 'visible',
     ipNord: 'Nord address',
     duration: 'Time',

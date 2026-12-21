@@ -16,6 +16,9 @@ import { useSettings } from './settings';
 
 /** Exponential smoothing of the rates, so the numbers do not jump every second. */
 const SMOOTHING = 0.4;
+/** Extra insights requests while the routes settle after a state change. */
+const INSIGHTS_RETRIES = 3;
+const INSIGHTS_RETRY_MS = 2000;
 
 function toTarget(key: PlaceKey | null, p2p: boolean): Target {
   if (!key) return { kind: 'quick', p2p };
@@ -91,10 +94,22 @@ export const useConnection = defineStore('connection', () => {
     };
   }
 
+  /**
+   * Asks for the public IP. After a state change the routes may still be
+   * settling: when the answer contradicts the state (protected while
+   * disconnected, or the reverse), it asks again a few times. A failure
+   * clears the value rather than leaving one that may be stale.
+   */
   async function refreshInsights() {
     insightsLoading.value = true;
     try {
-      const value = await useBackend().insights();
+      let value = await useBackend().insights();
+      for (let attempt = 0; attempt < INSIGHTS_RETRIES; attempt++) {
+        const expected = report.value.state === 'connected' ? true : report.value.state === 'disconnected' ? false : undefined;
+        if (expected === undefined || value.protected === expected) break;
+        await new Promise((resolve) => setTimeout(resolve, INSIGHTS_RETRY_MS));
+        value = await useBackend().insights();
+      }
       insights.value = value;
       if (!value.protected && value.latitude != null && value.longitude != null) {
         const round = (n: number) => Math.round(n * 10) / 10;
@@ -107,7 +122,8 @@ export const useConnection = defineStore('connection', () => {
         }
       }
     } catch {
-      // The IP panel shows the last known value; nothing else depends on it.
+      // Nothing else depends on it; the panel says the IP is unknown.
+      insights.value = undefined;
     } finally {
       insightsLoading.value = false;
     }

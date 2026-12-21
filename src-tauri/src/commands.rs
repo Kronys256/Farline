@@ -1,6 +1,9 @@
 //! The commands the web view may call. Their names and argument names are
 //! those of `ui/src/backend/tauri.ts`. Every input is checked here: the web
 //! view is not trusted more than any other local process.
+//!
+//! None of them runs on the main thread (sync): the main thread drives the
+//! window and the tray, and a command waiting there could freeze both.
 
 // Tauri hands commands their state and arguments by value.
 #![allow(clippy::needless_pass_by_value)]
@@ -32,7 +35,7 @@ async fn timed<T>(f: impl Future<Output = AppResult<T>>) -> AppResult<T> {
         .map_err(|_| AppError::new("internal", "the operation timed out"))?
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn has_token() -> bool {
     token::exists()
 }
@@ -99,22 +102,22 @@ pub async fn status() -> AppResult<StatusReport> {
     .await
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn subscribe(monitor: State<'_, Arc<Monitor>>, channel: Channel<StreamEvent>) -> u32 {
     monitor.add(channel)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn unsubscribe(monitor: State<'_, Arc<Monitor>>, id: u32) {
     monitor.remove(id);
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_settings(store: State<'_, Store>) -> Settings {
     store.load_settings()
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn save_settings(app: AppHandle, store: State<'_, Store>, settings: Settings) -> AppResult<()> {
     settings.validate()?;
     let autolaunch = app.autolaunch();
@@ -131,7 +134,7 @@ pub fn save_settings(app: AppHandle, store: State<'_, Store>, settings: Settings
     Ok(())
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn open_token_page(app: AppHandle) -> AppResult<()> {
     app.opener()
         .open_url(TOKEN_PAGE_URL, None::<&str>)

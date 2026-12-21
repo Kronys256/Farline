@@ -117,9 +117,21 @@ impl Monitor {
                 *last = next;
             }
         }
-        if let Ok(mut channels) = self.channels.lock() {
-            // A closed web view (reload) fails to receive: forget it.
-            channels.retain(|_, c| c.send(event.clone()).is_ok());
+        // Send outside the lock: a send may wait on the web view.
+        let targets: Vec<(u32, Channel<StreamEvent>)> = match self.channels.lock() {
+            Ok(channels) => channels.iter().map(|(id, c)| (*id, c.clone())).collect(),
+            Err(_) => return,
+        };
+        let closed: Vec<u32> = targets
+            .into_iter()
+            .filter(|(_, c)| c.send(event.clone()).is_err())
+            .map(|(id, _)| id)
+            .collect();
+        // A closed web view (reload) fails to receive: forget it.
+        if !closed.is_empty()
+            && let Ok(mut channels) = self.channels.lock()
+        {
+            channels.retain(|id, _| !closed.contains(id));
         }
     }
 

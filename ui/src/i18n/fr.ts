@@ -33,6 +33,7 @@ export default {
     switchTo: 'Passer par {place}',
     ip: 'IP',
     ipChecking: 'vérification…',
+    ipUnknown: 'inconnue',
     ipVisible: 'visible',
     ipNord: 'adresse Nord',
     duration: 'Durée',

@@ -134,6 +134,10 @@ impl ApiClient {
             .user_agent(user_agent())
             .connect_timeout(Duration::from_secs(10))
             .timeout(Duration::from_secs(30))
+            // No connection reuse: one opened before the tunnel came up (or
+            // went down) is stuck on the old route, and the next call would
+            // hang on it until the timeout. Calls are rare, the cost is small.
+            .pool_max_idle_per_host(0)
             .https_only(true);
         #[cfg(feature = "in-process-dns")]
         let builder = builder.hickory_dns(true);

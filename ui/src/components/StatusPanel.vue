@@ -162,7 +162,8 @@ const disabled = computed(
             {{ insights.ip }}
             <span class="hint" :class="{ exposed: !insights.protected }">{{ insights.protected ? t('status.ipNord') : t('status.ipVisible') }}</span>
           </template>
-          <span v-else class="hint">{{ t('status.ipChecking') }}</span>
+          <span v-else-if="connection.insightsLoading" class="hint">{{ t('status.ipChecking') }}</span>
+          <span v-else class="hint">{{ t('status.ipUnknown') }}</span>
         </dd>
       </div>
       <template v-if="state === 'connected'">

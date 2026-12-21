@@ -32,7 +32,7 @@ fn remove_conf() {
 
 impl TunnelBackend for WindowsBackend {
     fn conflict(&self) -> Option<Conflict> {
-        conflict::official_app_connected().then_some(Conflict::OfficialAppConnected)
+        conflict::detect()
     }
 
     fn set_guard(

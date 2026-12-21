@@ -163,8 +163,27 @@ pub struct TunnelStats {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Conflict {
-    /// The official NordVPN app is connected.
+    /// The official NordVPN app is connected: Internet traffic goes through
+    /// one of its adapters.
     OfficialAppConnected,
+    /// Another adapter (in practice the official NordVPN app, even when it is
+    /// not connected) holds 10.5.0.2, the address NordLynx requires. The user
+    /// has to quit that app.
+    TunnelAddressInUse,
+}
+
+impl Conflict {
+    /// English explanation for logs and the dev CLI (the UI translates the code).
+    pub fn describe(self) -> &'static str {
+        match self {
+            Self::OfficialAppConnected => {
+                "the official NordVPN app is connected: disconnect it first"
+            }
+            Self::TunnelAddressInUse => {
+                "another network adapter uses 10.5.0.2, usually the official NordVPN app even when it is disconnected: quit it first"
+            }
+        }
+    }
 }
 
 /// Stable error codes; the UI turns them into human sentences.

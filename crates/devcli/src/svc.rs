@@ -152,7 +152,7 @@ fn print_status(s: &StatusReport) {
         }
     );
     if let Some(c) = &s.conflict {
-        println!("  conflict: {c:?}");
+        println!("  conflict: {}", c.describe());
     }
     if let Some(e) = &s.error {
         println!("  error {:?}: {}", e.code, e.message);

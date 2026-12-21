@@ -268,10 +268,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
     pub async fn connect(&self, req: ConnectRequest) -> Result<(), IpcError> {
         validate_request(&req)?;
         if let Some(c) = self.blocking(super::backend::TunnelBackend::conflict).await {
-            return Err(IpcError::new(
-                ErrorCode::ConflictOfficialApp,
-                format!("conflict: {c:?}"),
-            ));
+            return Err(IpcError::new(ErrorCode::ConflictOfficialApp, c.describe()));
         }
         let generation = self.0.generation.fetch_add(1, Ordering::SeqCst) + 1;
         let this = self.clone();

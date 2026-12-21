@@ -105,9 +105,11 @@ for a port, a configuration or a file path.
 the tunnel. It can stay true in `error`, after a tunnel failure with the kill
 switch on, until the user disconnects or connects again.
 
-`conflict` is `"officialAppConnected"` when the official NordVPN app is
-connected (its service runs and one of its adapters is up). KroVPN never
-touches that app; the UI asks the user to disconnect it.
+`conflict` reports the official NordVPN app getting in the way. KroVPN never
+touches that app; the UI tells the user what to do:
+
+- `"officialAppConnected"`: the route to the Internet goes through one of its adapters. The user disconnects it.
+- `"tunnelAddressInUse"`: another adapter holds 10.5.0.2, the address every NordLynx client must use. In practice this is the official app's NordLynx adapter, which stays up while the app runs, even disconnected. Windows refuses the address on a second adapter, so the user has to quit the app.
 
 ### Error codes
 

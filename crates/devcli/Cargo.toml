@@ -1,6 +1,6 @@
 [package]
 name = "app-devcli"
-description = "Developer command line for Farline (API exploration, config generation, service control)"
+description = "Developer command line of the client (API exploration, config generation, service control)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

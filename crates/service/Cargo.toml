@@ -1,6 +1,6 @@
 [package]
 name = "app-service"
-description = "Privileged Farline manager service and WireGuard tunnel host"
+description = "Privileged manager service and WireGuard tunnel host"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

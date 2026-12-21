@@ -1,6 +1,6 @@
 [package]
 name = "app-ipc"
-description = "Messages and framing of the local IPC between the Farline UI and its privileged service"
+description = "Messages and framing of the local IPC between the UI and its privileged service"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

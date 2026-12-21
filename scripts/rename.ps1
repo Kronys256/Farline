@@ -72,9 +72,13 @@ foreach ($key in 'managerDisplayName', 'managerService', 'serviceExe', 'bundleId
 }
 $pairs.Add(@(($old.serviceExe -replace '\.exe$', ''), ($new.serviceExe -replace '\.exe$', '')))
 $pairs.Add(@($old.id.ToUpperInvariant(), $new.id.ToUpperInvariant()))
-$oldRepo = (Select-String -LiteralPath (Join-Path $root 'Cargo.toml') -Pattern '^repository = "(.+)"').Matches[0].Groups[1].Value
-if ($Repository) { $pairs.Insert(0, @($oldRepo, $Repository)) }
 $pairs = @($pairs | Sort-Object { -$_[0].Length })
+
+# The repository URL changes only with -Repository: it is shielded from the
+# name replacements, then put back (or replaced).
+$oldRepo = (Select-String -LiteralPath (Join-Path $root 'Cargo.toml') -Pattern '^repository = "(.+)"').Matches[0].Groups[1].Value
+$repoToken = '@@REPOSITORY_URL@@'
+$newRepo = if ($Repository) { $Repository } else { $oldRepo }
 
 # Files that spell the name out. Everything else reads brand.json.
 $LiteralFiles = @(
@@ -94,8 +98,9 @@ foreach ($rel in $LiteralFiles | Select-Object -Unique) {
     $path = Join-Path $root $rel
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { continue }
     $text = [IO.File]::ReadAllText($path)
-    $updated = $text
+    $updated = $text.Replace($oldRepo, $repoToken)
     foreach ($p in $pairs) { $updated = $updated.Replace($p[0], $p[1]) }
+    $updated = $updated.Replace($repoToken, $newRepo)
     if ($updated -cne $text -and $PSCmdlet.ShouldProcess($rel, 'replace old names')) {
         [IO.File]::WriteAllText($path, $updated, $utf8)
         Write-Host "[+] $rel"
@@ -103,7 +108,9 @@ foreach ($rel in $LiteralFiles | Select-Object -Unique) {
 }
 
 if ($PSCmdlet.ShouldProcess('brand.json', 'write new names')) {
-    [IO.File]::WriteAllText($brandPath, ($new | ConvertTo-Json) + "`n", $utf8)
+    # Written by hand: Windows PowerShell 5.1's ConvertTo-Json pads with extra spaces.
+    $lines = foreach ($k in $new.Keys) { '  {0}: {1}' -f (ConvertTo-Json $k), (ConvertTo-Json $new[$k]) }
+    [IO.File]::WriteAllText($brandPath, "{`n" + ($lines -join ",`n") + "`n}`n", $utf8)
     Write-Host '[+] brand.json'
 }
 

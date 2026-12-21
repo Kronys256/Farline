@@ -9,9 +9,11 @@
 //! - `connect` carries keys and an endpoint, never a raw configuration or a file
 //!   path. Unknown fields are rejected.
 //!
-//! This crate is transport agnostic: the Windows named pipe lives in the
-//! service and app crates, a Unix socket can be used on Linux later.
+//! Messages and framing are transport agnostic. On Windows, [`client`] opens the
+//! manager's named pipe; a Unix socket can be used on Linux later.
 
+#[cfg(windows)]
+pub mod client;
 pub mod codec;
 pub mod messages;
 
@@ -23,3 +25,6 @@ pub const PROTOCOL_VERSION: u32 = 1;
 
 /// Name of the manager's named pipe on Windows.
 pub const PIPE_NAME: &str = r"\\.\pipe\krovpn-manager";
+
+/// Name of the manager service. Clients check that the pipe is served by it.
+pub const MANAGER_SERVICE: &str = "KroVPNManager";

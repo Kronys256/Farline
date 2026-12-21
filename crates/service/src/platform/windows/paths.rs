@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 /// The manager service (`LocalSystem`, automatic start).
-pub const MANAGER_SERVICE: &str = "KroVPNManager";
+pub const MANAGER_SERVICE: &str = krovpn_ipc::MANAGER_SERVICE;
 pub const MANAGER_DISPLAY_NAME: &str = "KroVPN Manager";
 /// Tunnel name: also the WireGuard adapter name and the configuration file stem.
 pub const TUNNEL_NAME: &str = "krovpn0";

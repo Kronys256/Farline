@@ -5,6 +5,8 @@
 //! output goes to a file (`--out`) or `--reveal` is given explicitly.
 
 mod fixtures;
+#[cfg(windows)]
+mod svc;
 
 use std::net::IpAddr;
 use std::path::PathBuf;
@@ -42,6 +44,9 @@ enum Command {
         #[arg(long, default_value = "tests/fixtures/api")]
         out: PathBuf,
     },
+    /// Drive the KroVPN manager service through its named pipe.
+    #[cfg(windows)]
+    Svc(svc::SvcArgs),
 }
 
 #[derive(Args)]
@@ -63,7 +68,7 @@ struct RecommendArgs {
 }
 
 #[derive(Args)]
-struct GenConfArgs {
+struct ServerChoice {
     /// Server short name or hostname (fr1282, fr1282.nordvpn.com).
     #[arg(long, conflicts_with = "country")]
     server: Option<String>,
@@ -72,6 +77,12 @@ struct GenConfArgs {
     country: Option<String>,
     #[arg(long, requires = "country")]
     city: Option<String>,
+}
+
+#[derive(Args)]
+struct GenConfArgs {
+    #[command(flatten)]
+    choice: ServerChoice,
     /// Split routes instead of /0 (disables WireGuard's built-in kill switch).
     #[arg(long)]
     no_kill_switch: bool,
@@ -124,6 +135,8 @@ async fn run(command: Command) -> Result<(), BoxError> {
             Ok(())
         }
         Command::CaptureFixtures { out } => fixtures::capture(&out).await,
+        #[cfg(windows)]
+        Command::Svc(args) => svc::run(&api, args).await,
     }
 }
 
@@ -240,43 +253,52 @@ fn print_server(s: &Server) {
     );
 }
 
-async fn gen_conf(api: &ApiClient, args: GenConfArgs) -> Result<(), BoxError> {
-    let token = std::env::var("NORD_TOKEN").map_err(|_| "NORD_TOKEN is not set")?;
-    let token = AccessToken::parse(&token)?;
+fn token_from_env() -> Result<AccessToken, BoxError> {
+    let raw =
+        zeroize::Zeroizing::new(std::env::var("NORD_TOKEN").map_err(|_| "NORD_TOKEN is not set")?);
+    Ok(AccessToken::parse(&raw)?)
+}
 
-    let server = if let Some(name) = &args.server {
+/// A server by name, or the top recommendation for a country, city or overall.
+async fn select_server(api: &ApiClient, choice: &ServerChoice) -> Result<Server, BoxError> {
+    if let Some(name) = &choice.server {
         let catalog = load_catalog(api).await?;
-        catalog
+        return Ok(catalog
             .find_server(name)
             .cloned()
-            .ok_or_else(|| format!("unknown or unusable server: {name}"))?
-    } else {
-        let mut filter = RecommendFilter {
-            limit: 1,
-            ..RecommendFilter::default()
-        };
-        if let Some(q) = &args.country {
-            let catalog = load_catalog(api).await?;
-            let c = catalog
-                .find_country(q)
-                .ok_or_else(|| format!("unknown country: {q}"))?;
-            filter.country_id = Some(c.id);
-            if let Some(city) = &args.city {
-                filter.city_id = Some(
-                    catalog
-                        .find_city(c, city)
-                        .ok_or_else(|| format!("unknown city: {city}"))?
-                        .id,
-                );
-            }
-        }
-        api.recommendations(&filter)
-            .await?
-            .into_iter()
-            .next()
-            .ok_or("no recommended server")?
+            .ok_or_else(|| format!("unknown or unusable server: {name}"))?);
+    }
+    let mut filter = RecommendFilter {
+        limit: 1,
+        ..RecommendFilter::default()
     };
+    if let Some(q) = &choice.country {
+        let catalog = load_catalog(api).await?;
+        let c = catalog
+            .find_country(q)
+            .ok_or_else(|| format!("unknown country: {q}"))?;
+        filter.country_id = Some(c.id);
+        if let Some(city) = &choice.city {
+            filter.city_id = Some(
+                catalog
+                    .find_city(c, city)
+                    .ok_or_else(|| format!("unknown city: {city}"))?
+                    .id,
+            );
+        }
+    }
+    Ok(api
+        .recommendations(&filter)
+        .await?
+        .into_iter()
+        .next()
+        .ok_or("no recommended server")?)
+}
 
+async fn gen_conf(api: &ApiClient, args: GenConfArgs) -> Result<(), BoxError> {
+    let token = token_from_env()?;
+
+    let server = select_server(api, &args.choice).await?;
     let private_key = api.credentials(&token).await?;
     let spec = TunnelSpec {
         private_key,

@@ -503,3 +503,75 @@ async fn session_rejects_wrong_protocol() {
     };
     assert_eq!(e.code, ErrorCode::ProtocolMismatch);
 }
+
+#[cfg(windows)]
+#[tokio::test]
+async fn named_pipe_end_to_end() {
+    use krovpn_ipc::client::{ClientError, ManagerClient, ServerCheck};
+    use krovpn_service::platform::windows::pipe;
+
+    let _ = tracing_subscriber::fmt()
+        .with_env_filter("debug")
+        .with_test_writer()
+        .try_init();
+    let name = format!(r"\\.\pipe\krovpn-test-{}", std::process::id());
+    let (backend, manager) = setup(ok_directory());
+    backend.peer_answers.store(true, Ordering::SeqCst);
+    let (stop_tx, stop_rx) = tokio::sync::oneshot::channel::<()>();
+    let server = {
+        let name = name.clone();
+        tokio::spawn(async move {
+            pipe::serve_on(&name, manager, async {
+                let _ = stop_rx.await;
+            })
+            .await
+        })
+    };
+
+    // The pipe ACL lets this (interactive, non-elevated) user in.
+    let mut client = loop {
+        match ManagerClient::connect_at(&name, "test", ServerCheck::Unverified).await {
+            Ok(c) => break c,
+            Err(ClientError::ServiceNotRunning) => {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+            Err(e) => panic!("{e:?}"),
+        }
+    };
+    assert_eq!(client.service_version, env!("CARGO_PKG_VERSION"));
+    let Response::Status(s) = client.request(Request::Status).await.unwrap() else {
+        panic!("expected a status")
+    };
+    assert_eq!(s.state, TunnelState::Disconnected);
+    client.request(Request::Subscribe).await.unwrap();
+    client
+        .request(Request::Connect(request(true)))
+        .await
+        .unwrap();
+    loop {
+        if let Event::State(s) = client.next_event().await.unwrap()
+            && s.state == TunnelState::Connected
+        {
+            break;
+        }
+    }
+
+    // Another process (here: another server) cannot take over the pipe name.
+    let (_, squatter) = setup(ok_directory());
+    assert!(
+        pipe::serve_on(&name, squatter, std::future::ready(()))
+            .await
+            .is_err()
+    );
+
+    // In production the client only talks to the KroVPNManager service:
+    // this test process is not it.
+    let err = ManagerClient::connect_at(&name, "test", ServerCheck::Service)
+        .await
+        .unwrap_err();
+    assert!(matches!(err, ClientError::UntrustedServer { .. }), "{err}");
+
+    drop(client);
+    stop_tx.send(()).unwrap();
+    server.await.unwrap().unwrap();
+}

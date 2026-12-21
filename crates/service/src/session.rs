@@ -1,20 +1,27 @@
 //! One client connection on the IPC channel (named pipe on Windows).
+//!
+//! After `Hello`, requests and their responses flow in order. Once the client
+//! sends `Subscribe`, state and statistics events are interleaved with the
+//! responses on the same connection.
 
 use krovpn_ipc::{
-    ClientMessage, ErrorCode, FrameError, IpcError, PROTOCOL_VERSION, Request, Response,
+    ClientMessage, ErrorCode, Event, FrameError, IpcError, PROTOCOL_VERSION, Request, Response,
     ServerMessage, read_frame, write_frame,
 };
 use tokio::io::{AsyncRead, AsyncWrite};
-use tokio::sync::broadcast::error::RecvError;
+use tokio::sync::broadcast::{self, error::RecvError};
+use tokio::sync::mpsc;
 use tracing::{debug, info, warn};
 
 use crate::backend::{ServerDirectory, TunnelBackend};
 use crate::manager::Manager;
 
+type Incoming = Result<Option<ClientMessage>, FrameError>;
+
 /// Serves one client until it disconnects or breaks the protocol.
 pub async fn serve<S, B, D>(stream: S, manager: Manager<B, D>) -> Result<(), FrameError>
 where
-    S: AsyncRead + AsyncWrite + Unpin,
+    S: AsyncRead + AsyncWrite + Send + 'static,
     B: TunnelBackend,
     D: ServerDirectory,
 {
@@ -59,92 +66,110 @@ where
         }
     }
 
-    loop {
-        let message = match read_frame::<_, ClientMessage>(&mut reader).await {
-            Ok(Some(m)) => m,
-            Ok(None) => return Ok(()),
-            Err(FrameError::Io(e)) => return Err(FrameError::Io(e)),
-            Err(e) => {
-                warn!(error = %e, "invalid frame");
-                return reply_error(&mut writer, 0, ErrorCode::InvalidRequest, &e.to_string())
-                    .await;
+    // `read_frame` is not cancellation safe (a frame could be cut in half by
+    // `select!`), so frames are read by a dedicated task.
+    let (tx, mut incoming) = mpsc::channel::<Incoming>(4);
+    let reader_task = tokio::spawn(async move {
+        loop {
+            let frame = read_frame::<_, ClientMessage>(&mut reader).await;
+            let last = !matches!(frame, Ok(Some(_)));
+            if tx.send(frame).await.is_err() || last {
+                break;
             }
-        };
-        let ClientMessage::Request { id, request } = message else {
-            return reply_error(
-                &mut writer,
-                0,
-                ErrorCode::InvalidRequest,
-                "unexpected hello",
-            )
-            .await;
-        };
-        let result = match request {
-            Request::Connect(req) => {
-                debug!(server_id = req.server_id, "connect requested");
-                manager.connect(req).await.map(|()| Response::Accepted)
+        }
+    });
+
+    let mut events: Option<broadcast::Receiver<Event>> = None;
+    let result = loop {
+        tokio::select! {
+            frame = incoming.recv() => {
+                let message = match frame {
+                    None | Some(Ok(None)) => break Ok(()),
+                    Some(Ok(Some(m))) => m,
+                    Some(Err(FrameError::Io(e))) => break Err(FrameError::Io(e)),
+                    Some(Err(e)) => {
+                        warn!(error = %e, "invalid frame");
+                        break reply_error(&mut writer, 0, ErrorCode::InvalidRequest, &e.to_string()).await;
+                    }
+                };
+                let ClientMessage::Request { id, request } = message else {
+                    break reply_error(&mut writer, 0, ErrorCode::InvalidRequest, "unexpected hello").await;
+                };
+                if let Err(e) = handle(&mut writer, &manager, &mut events, id, request).await {
+                    break Err(e);
+                }
             }
-            Request::Disconnect => {
-                manager.disconnect().await;
-                Ok(Response::Accepted)
-            }
-            Request::Status => Ok(Response::Status(manager.status_with_conflict().await)),
-            Request::Subscribe => {
-                write_frame(
-                    &mut writer,
-                    &ServerMessage::Response {
-                        id,
-                        result: Ok(Response::Subscribed),
-                    },
-                )
-                .await?;
-                return stream_events(&mut reader, &mut writer, &manager).await;
-            }
-        };
-        write_frame(&mut writer, &ServerMessage::Response { id, result }).await?;
-    }
+            event = next_event(&mut events) => match event {
+                Ok(event) => {
+                    if let Err(e) = write_frame(&mut writer, &ServerMessage::Event { event }).await {
+                        break Err(e);
+                    }
+                }
+                Err(RecvError::Lagged(n)) => {
+                    debug!(n, "subscriber lagged: resending state");
+                    let event = Event::State(manager.status());
+                    if let Err(e) = write_frame(&mut writer, &ServerMessage::Event { event }).await {
+                        break Err(e);
+                    }
+                }
+                Err(RecvError::Closed) => break Ok(()),
+            },
+        }
+    };
+    reader_task.abort();
+    result
 }
 
-async fn stream_events<R, W, B, D>(
-    reader: &mut R,
+async fn handle<W, B, D>(
     writer: &mut W,
     manager: &Manager<B, D>,
+    events: &mut Option<broadcast::Receiver<Event>>,
+    id: u64,
+    request: Request,
 ) -> Result<(), FrameError>
 where
-    R: AsyncRead + Unpin,
     W: AsyncWrite + Unpin,
     B: TunnelBackend,
     D: ServerDirectory,
 {
-    let mut rx = manager.subscribe();
-    write_frame(
-        writer,
-        &ServerMessage::Event {
-            event: krovpn_ipc::Event::State(manager.status()),
-        },
-    )
-    .await?;
-    loop {
-        tokio::select! {
-            event = rx.recv() => match event {
-                Ok(event) => write_frame(writer, &ServerMessage::Event { event }).await?,
-                Err(RecvError::Lagged(n)) => {
-                    debug!(n, "subscriber lagged: resending state");
-                    write_frame(writer, &ServerMessage::Event {
-                        event: krovpn_ipc::Event::State(manager.status()),
-                    }).await?;
-                }
-                Err(RecvError::Closed) => return Ok(()),
-            },
-            // A subscriber sends nothing more: any frame or EOF ends the stream.
-            incoming = read_frame::<_, ClientMessage>(reader) => {
-                return match incoming {
-                    Ok(None) => Ok(()),
-                    Ok(Some(_)) => reply_error(writer, 0, ErrorCode::InvalidRequest, "subscription is read-only").await,
-                    Err(e) => Err(e),
-                };
-            }
+    let result = match request {
+        Request::Connect(req) => {
+            debug!(server_id = req.server_id, "connect requested");
+            manager.connect(req).await.map(|()| Response::Accepted)
         }
+        Request::Disconnect => {
+            manager.disconnect().await;
+            Ok(Response::Accepted)
+        }
+        Request::Status => Ok(Response::Status(manager.status_with_conflict().await)),
+        Request::Subscribe => {
+            let first = events.is_none();
+            if first {
+                *events = Some(manager.subscribe());
+            }
+            write_frame(
+                writer,
+                &ServerMessage::Response {
+                    id,
+                    result: Ok(Response::Subscribed),
+                },
+            )
+            .await?;
+            if first {
+                let event = Event::State(manager.status());
+                write_frame(writer, &ServerMessage::Event { event }).await?;
+            }
+            return Ok(());
+        }
+    };
+    write_frame(writer, &ServerMessage::Response { id, result }).await
+}
+
+/// Next event of the subscription, or never when not subscribed.
+async fn next_event(events: &mut Option<broadcast::Receiver<Event>>) -> Result<Event, RecvError> {
+    match events {
+        Some(rx) => rx.recv().await,
+        None => std::future::pending().await,
     }
 }
 

@@ -31,9 +31,14 @@ pub const READABLE_DIR_SDDL: &str = "O:SYG:SYD:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)
 ///   `FILE_READ_ATTRIBUTES` | `FILE_WRITE_EA` | `FILE_READ_EA` | `FILE_WRITE_DATA` |
 ///   `FILE_READ_DATA`.
 ///
+/// - owner rights (OW): full control for the creator of the pipe, so that it can
+///   create further instances. The creator is the manager (SYSTEM); a process
+///   that created the pipe before it would own it anyway, which the manager
+///   detects (`first_pipe_instance`) and clients detect (server PID check).
+///
 /// Network logons and services other than SYSTEM get no access; remote
 /// clients are also rejected by the pipe flags.
-pub const PIPE_SDDL: &str = "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;0x0012019B;;;IU)";
+pub const PIPE_SDDL: &str = "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;OW)(A;;0x0012019B;;;IU)";
 
 /// A self-relative security descriptor allocated by Windows, freed on drop.
 pub struct SecurityDescriptor(PSECURITY_DESCRIPTOR);

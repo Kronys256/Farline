@@ -13,6 +13,7 @@ path = "src/main.rs"
 
 [dependencies]
 krovpn-core.workspace = true
+krovpn-ipc.workspace = true
 clap.workspace = true
 reqwest.workspace = true
 serde_json.workspace = true

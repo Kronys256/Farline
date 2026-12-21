@@ -4,7 +4,7 @@
 //! sends `Subscribe`, state and statistics events are interleaved with the
 //! responses on the same connection.
 
-use farline_ipc::{
+use app_ipc::{
     ClientMessage, ErrorCode, Event, FrameError, IpcError, PROTOCOL_VERSION, Request, Response,
     ServerMessage, read_frame, write_frame,
 };

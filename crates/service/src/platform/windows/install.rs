@@ -41,7 +41,7 @@ pub fn uninstall() -> Result<(), String> {
         Err(e) => errors.push(format!("remove {}: {e}", paths::data_dir().display())),
     }
     if errors.is_empty() {
-        println!("Farline service removed");
+        println!("{} service removed", app_brand::NAME);
         Ok(())
     } else {
         Err(errors.join("; "))

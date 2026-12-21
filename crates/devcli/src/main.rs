@@ -1,4 +1,4 @@
-//! Developer command line for Farline.
+//! Developer command line for the client.
 //!
 //! The access token is read from the `NORD_TOKEN` environment variable and is
 //! never printed. Generated configurations hide the private key unless the
@@ -12,14 +12,18 @@ use std::net::IpAddr;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use app_core::catalog::Catalog;
+use app_core::conf::{DnsChoice, TunnelSpec};
+use app_core::model::Server;
+use app_core::{AccessToken, ApiClient, RecommendFilter};
 use clap::{Args, Parser, Subcommand};
-use farline_core::catalog::Catalog;
-use farline_core::conf::{DnsChoice, TunnelSpec};
-use farline_core::model::Server;
-use farline_core::{AccessToken, ApiClient, RecommendFilter};
 
 #[derive(Parser)]
-#[command(name = "devcli", version, about = "Farline developer tools")]
+#[command(
+    name = "devcli",
+    version,
+    about = "Developer tools of the unofficial NordLynx client"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -44,7 +48,7 @@ enum Command {
         #[arg(long, default_value = "tests/fixtures/api")]
         out: PathBuf,
     },
-    /// Drive the Farline manager service through its named pipe.
+    /// Drive the manager service through its named pipe.
     #[cfg(windows)]
     Svc(svc::SvcArgs),
 }

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Checks a running Farline connection for IP, DNS and IPv6 leaks, and
+    Checks a running connection for IP, DNS and IPv6 leaks, and
     optionally the kill switch when the tunnel process crashes.
 
 .DESCRIPTION
@@ -8,7 +8,7 @@
     for example after `devcli svc connect --country France`.
 
     Checks:
-      1. the Farline adapter (farline0) is up and routes 1.1.1.1;
+      1. the tunnel adapter (named in brand.json) is up and routes 1.1.1.1;
       2. NordVPN's IP insights say the public IP is protected (and differs from
          -BaselineIp when given);
       3. DNS: name resolutions produce no port 53 packet outside the tunnel
@@ -32,8 +32,8 @@
 param(
     [string] $BaselineIp,
     [switch] $CrashTest,
-    [string] $Adapter = 'farline0',
-    [string] $OutDir = (Join-Path $env:TEMP 'farline-leak-test')
+    [string] $Adapter = (& (Join-Path $PSScriptRoot 'brand.ps1')).tunnel,
+    [string] $OutDir = (Join-Path $env:TEMP ((& (Join-Path $PSScriptRoot 'brand.ps1')).id + '-leak-test'))
 )
 
 $ErrorActionPreference = 'Stop'
@@ -99,7 +99,7 @@ Add-Result 'DNS servers' 'INFO' "$Adapter uses $dnsServers"
 $etl = Join-Path $OutDir 'dns.etl'
 $txt = Join-Path $OutDir 'dns.txt'
 pktmon filter remove | Out-Null
-pktmon filter add farline-dns -p 53 | Out-Null
+pktmon filter add leak-test-dns -p 53 | Out-Null
 try {
     pktmon start --capture --comp nics --pkt-size 128 --file-name $etl | Out-Null
     Clear-DnsClientCache

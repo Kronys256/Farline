@@ -71,6 +71,76 @@ dependencies = [
 ]
 
 [[package]]
+name = "app-brand"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "app-core"
+version = "0.1.0"
+dependencies = [
+ "app-brand",
+ "base64 0.23.1",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "wiremock",
+ "zeroize",
+]
+
+[[package]]
+name = "app-devcli"
+version = "0.1.0"
+dependencies = [
+ "app-brand",
+ "app-core",
+ "app-ipc",
+ "clap",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "zeroize",
+]
+
+[[package]]
+name = "app-ipc"
+version = "0.1.0"
+dependencies = [
+ "app-brand",
+ "app-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "windows",
+ "zeroize",
+]
+
+[[package]]
+name = "app-service"
+version = "0.1.0"
+dependencies = [
+ "app-brand",
+ "app-core",
+ "app-ipc",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "windows",
+ "windows-service",
+ "zeroize",
+]
+
+[[package]]
 name = "array-const-fn-init"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -373,65 +443,6 @@ checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "farline-core"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "reqwest",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tracing",
- "wiremock",
- "zeroize",
-]
-
-[[package]]
-name = "farline-devcli"
-version = "0.1.0"
-dependencies = [
- "clap",
- "farline-core",
- "farline-ipc",
- "reqwest",
- "serde_json",
- "tokio",
- "zeroize",
-]
-
-[[package]]
-name = "farline-ipc"
-version = "0.1.0"
-dependencies = [
- "farline-core",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "windows",
- "zeroize",
-]
-
-[[package]]
-name = "farline-service"
-version = "0.1.0"
-dependencies = [
- "farline-core",
- "farline-ipc",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "windows",
- "windows-service",
- "zeroize",
 ]
 
 [[package]]

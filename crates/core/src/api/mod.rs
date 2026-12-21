@@ -18,7 +18,9 @@ use crate::model::{Country, IpInsights, Server, ServerList};
 use crate::secret::Secret;
 
 pub const DEFAULT_BASE_URL: &str = "https://api.nordvpn.com";
-const USER_AGENT: &str = concat!("Farline/", env!("CARGO_PKG_VERSION"));
+fn user_agent() -> String {
+    format!("{}/{}", app_brand::NAME, env!("CARGO_PKG_VERSION"))
+}
 
 /// Fields requested from `/v1/servers`: cuts the response from ~25 MB to ~8 MB.
 const SERVER_FIELDS: &[&str] = &[
@@ -129,7 +131,7 @@ impl ApiClient {
     /// Uses another base URL (tests point it at a local mock server).
     pub fn with_base_url(base_url: impl Into<String>) -> Result<Self, ApiError> {
         let builder = reqwest::Client::builder()
-            .user_agent(USER_AGENT)
+            .user_agent(user_agent())
             .connect_timeout(Duration::from_secs(10))
             .timeout(Duration::from_secs(30))
             .https_only(true);
@@ -150,7 +152,7 @@ impl ApiClient {
     pub fn for_tests(base_url: impl Into<String>) -> Self {
         Self {
             http: reqwest::Client::builder()
-                .user_agent(USER_AGENT)
+                .user_agent(user_agent())
                 .build()
                 .expect("test client"),
             base_url: base_url.into().trim_end_matches('/').to_owned(),

@@ -1,0 +1,13 @@
+{
+  "$comment": "Single source of the product name. Change it with scripts/rename.ps1, never by hand: see docs/renaming.md.",
+  "name": "Farline",
+  "id": "farline",
+  "managerService": "FarlineManager",
+  "managerDisplayName": "Farline Manager",
+  "tunnel": "farline0",
+  "pipe": "farline-manager",
+  "dataDir": "Farline",
+  "serviceExe": "farline-service.exe",
+  "logEnv": "FARLINE_LOG",
+  "bundleId": "io.github.kronys256.farline"
+}

@@ -1,7 +1,7 @@
 //! Named pipe client of the manager (Windows).
 //!
 //! Before sending anything, the client checks that the process serving the
-//! pipe is the `FarlineManager` service as registered in the service control
+//! pipe is the manager service as registered in the service control
 //! manager. A process that managed to create the pipe first could otherwise
 //! receive the private key sent with `connect`.
 
@@ -32,10 +32,11 @@ const ERROR_PIPE_BUSY: i32 = 231;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ClientError {
-    #[error("the Farline service is not running")]
+    #[error("the {} service is not running", app_brand::NAME)]
     ServiceNotRunning,
     #[error(
-        "the pipe is not served by the Farline service (pid {server_pid}, expected {expected:?})"
+        "the pipe is not served by the {} service (pid {server_pid}, expected {expected:?})",
+        app_brand::NAME
     )]
     UntrustedServer {
         server_pid: u32,
@@ -58,11 +59,11 @@ pub enum ClientError {
 /// How the server end of the pipe is authenticated.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ServerCheck {
-    /// The server must be the running `FarlineManager` service. Always use this
+    /// The server must be the running manager service. Always use this
     /// outside development.
     Service,
     /// No check. Only for a manager started by hand in a console
-    /// (`farline-service console`) during development.
+    /// (`<service exe> console`) during development.
     Unverified,
 }
 

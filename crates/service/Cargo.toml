@@ -1,5 +1,5 @@
 [package]
-name = "farline-service"
+name = "app-service"
 description = "Privileged Farline manager service and WireGuard tunnel host"
 version.workspace = true
 edition.workspace = true
@@ -12,8 +12,9 @@ name = "farline-service"
 path = "src/main.rs"
 
 [dependencies]
-farline-core = { workspace = true, features = ["in-process-dns"] }
-farline-ipc.workspace = true
+app-brand.workspace = true
+app-core = { workspace = true, features = ["in-process-dns"] }
+app-ipc.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

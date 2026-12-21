@@ -44,7 +44,7 @@ use crate::backend::{BackendError, GuardMode};
 
 const RPC_C_AUTHN_WINNT: u32 = 10;
 const IPPROTO_UDP: u8 = 17;
-const WIREGUARD_PORT: u16 = farline_core::conf::WIREGUARD_PORT;
+const WIREGUARD_PORT: u16 = app_core::conf::WIREGUARD_PORT;
 
 /// An open dynamic WFP session holding our filters.
 struct Session(HANDLE);
@@ -308,7 +308,7 @@ fn open_session(
     peer: Option<Ipv4Addr>,
     tunnel_luid: Option<u64>,
 ) -> Result<Session, BackendError> {
-    let session_name = wide("Farline guard");
+    let session_name = wide(format!("{} guard", app_brand::NAME));
     let session = FWPM_SESSION0 {
         displayData: FWPM_DISPLAY_DATA0 {
             name: PWSTR(session_name.as_ptr().cast_mut()),
@@ -339,7 +339,7 @@ fn open_session(
     let mut builder = Builder {
         engine,
         sublayer: GUID::new().map_err(|e| BackendError::new(format!("GUID: {e}")))?,
-        name: wide("Farline guard"),
+        name: wide(format!("{} guard", app_brand::NAME)),
         app_id: std::ptr::null_mut(),
     };
     // SAFETY: valid path; the blob is freed in Builder::drop.

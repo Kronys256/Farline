@@ -4,9 +4,9 @@
 use std::future::Future;
 use std::time::SystemTime;
 
-use farline_core::model::Server;
-use farline_core::{ApiClient, ApiError, Secret};
-use farline_ipc::{Conflict, ServerInfo};
+use app_core::model::Server;
+use app_core::{ApiClient, ApiError, Secret};
+use app_ipc::{Conflict, ServerInfo};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, thiserror::Error)]

@@ -1,5 +1,5 @@
 [package]
-name = "farline-devcli"
+name = "app-devcli"
 description = "Developer command line for Farline (API exploration, config generation, service control)"
 version.workspace = true
 edition.workspace = true
@@ -12,8 +12,9 @@ name = "devcli"
 path = "src/main.rs"
 
 [dependencies]
-farline-core.workspace = true
-farline-ipc.workspace = true
+app-brand.workspace = true
+app-core.workspace = true
+app-ipc.workspace = true
 clap.workspace = true
 reqwest.workspace = true
 serde_json.workspace = true

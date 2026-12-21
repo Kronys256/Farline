@@ -1,4 +1,4 @@
-//! Farline privileged service.
+//! Privileged service: manager and WireGuard tunnel host.
 //!
 //! - [`manager`]: platform-independent connection state machine;
 //! - [`session`]: one IPC client connection;

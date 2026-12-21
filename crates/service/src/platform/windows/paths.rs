@@ -3,10 +3,10 @@
 use std::path::PathBuf;
 
 /// The manager service (`LocalSystem`, automatic start).
-pub const MANAGER_SERVICE: &str = farline_ipc::MANAGER_SERVICE;
-pub const MANAGER_DISPLAY_NAME: &str = "Farline Manager";
+pub const MANAGER_SERVICE: &str = app_brand::MANAGER_SERVICE;
+pub const MANAGER_DISPLAY_NAME: &str = app_brand::MANAGER_DISPLAY_NAME;
 /// Tunnel name: also the WireGuard adapter name and the configuration file stem.
-pub const TUNNEL_NAME: &str = "farline0";
+pub const TUNNEL_NAME: &str = app_brand::TUNNEL;
 /// Service name format required by embeddable-dll-service.
 pub const TUNNEL_SERVICE_PREFIX: &str = "WireGuardTunnel$";
 
@@ -14,11 +14,11 @@ pub fn tunnel_service_name() -> String {
     format!("{TUNNEL_SERVICE_PREFIX}{TUNNEL_NAME}")
 }
 
-/// `%ProgramData%\Farline`.
+/// `%ProgramData%\<product>`.
 pub fn data_dir() -> PathBuf {
     let base = std::env::var_os("ProgramData")
         .map_or_else(|| PathBuf::from(r"C:\ProgramData"), PathBuf::from);
-    base.join("Farline")
+    base.join(app_brand::DATA_DIR)
 }
 
 /// Holds the encrypted tunnel configuration (and tunnel.dll's `log.bin`).

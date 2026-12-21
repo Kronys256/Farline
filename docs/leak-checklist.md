@@ -8,7 +8,7 @@ generated configuration into an issue: the scripts never print them.
 
 ```powershell
 # Build (normal user)
-cargo build --release -p farline-service -p farline-devcli
+cargo build --release -p app-service -p app-devcli
 .\scripts\build-wireguard-deps.ps1
 
 # Install the service (admin)

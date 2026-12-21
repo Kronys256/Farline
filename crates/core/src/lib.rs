@@ -1,4 +1,4 @@
-//! Platform-independent core of Farline: NordVPN API client, domain models,
+//! Platform-independent core of the client: NordVPN API client, domain models,
 //! server catalog and WireGuard configuration generation.
 //!
 //! Nothing in this crate depends on Windows, so it can be reused as is by a

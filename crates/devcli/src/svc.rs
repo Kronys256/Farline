@@ -3,20 +3,20 @@
 use std::net::IpAddr;
 use std::time::Duration;
 
-use clap::{Args, Subcommand};
-use farline_core::ApiClient;
-use farline_core::conf::DnsChoice;
-use farline_ipc::client::{ManagerClient, ServerCheck};
-use farline_ipc::{
+use app_core::ApiClient;
+use app_core::conf::DnsChoice;
+use app_ipc::client::{ManagerClient, ServerCheck};
+use app_ipc::{
     ConnectOptions, ConnectRequest, Event, Request, Response, StatusReport, TunnelState,
 };
+use clap::{Args, Subcommand};
 
 use crate::{BoxError, ServerChoice, select_server, token_from_env};
 
 #[derive(Args)]
 pub struct SvcArgs {
-    /// Skip the check that the pipe is served by the `FarlineManager` service.
-    /// Only for a manager started with `farline-service console`.
+    /// Skip the check that the pipe is served by the manager service.
+    /// Only for a manager started with `<service exe> console`.
     #[arg(long, global = true)]
     unverified: bool,
     #[command(subcommand)]

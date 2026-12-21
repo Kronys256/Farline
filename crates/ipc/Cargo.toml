@@ -1,5 +1,5 @@
 [package]
-name = "farline-ipc"
+name = "app-ipc"
 description = "Messages and framing of the local IPC between the Farline UI and its privileged service"
 version.workspace = true
 edition.workspace = true
@@ -8,7 +8,8 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-farline-core.workspace = true
+app-brand.workspace = true
+app-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

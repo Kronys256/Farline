@@ -2,9 +2,9 @@
 
 use std::path::PathBuf;
 
-use farline_core::api::raw::{RawCountry, RawInsights, RawServer};
-use farline_core::catalog::Catalog;
-use farline_core::model::{Country, IpInsights, Server, ServerList, SkipReason};
+use app_core::api::raw::{RawCountry, RawInsights, RawServer};
+use app_core::catalog::Catalog;
+use app_core::model::{Country, IpInsights, Server, ServerList, SkipReason};
 
 fn fixture(name: &str) -> String {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -66,7 +66,7 @@ fn servers_are_converted_and_specialty_servers_skipped() {
 fn recommendations_are_parsed() {
     let raw: Vec<RawServer> = serde_json::from_str(&fixture("recommendations_fr.json")).unwrap();
     let list = ServerList::from_raw(&raw);
-    assert_ne!(list.servers, [] as [farline_core::model::Server; 0]);
+    assert_ne!(list.servers, [] as [app_core::model::Server; 0]);
     for s in &list.servers {
         assert_eq!(s.country_code.as_deref(), Some("FR"));
         assert!(s.city_name.is_some());
@@ -112,7 +112,7 @@ fn catalog_joins_and_looks_up() {
     );
 
     let best = catalog.least_loaded(Some("FR"), None, false, 5);
-    assert_ne!(best, [] as [&farline_core::model::Server; 0]);
+    assert_ne!(best, [] as [&app_core::model::Server; 0]);
     assert!(best.windows(2).all(|w| w[0].load <= w[1].load));
     assert!(best.iter().all(|s| s.country_code.as_deref() == Some("FR")));
 }

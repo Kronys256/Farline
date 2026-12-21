@@ -128,16 +128,17 @@ impl ApiClient {
 
     /// Uses another base URL (tests point it at a local mock server).
     pub fn with_base_url(base_url: impl Into<String>) -> Result<Self, ApiError> {
-        let http = reqwest::Client::builder()
+        let builder = reqwest::Client::builder()
             .user_agent(USER_AGENT)
             .connect_timeout(Duration::from_secs(10))
             .timeout(Duration::from_secs(30))
-            .https_only(true)
-            .build()
-            .map_err(|source| ApiError::Network {
-                endpoint: "client",
-                source,
-            })?;
+            .https_only(true);
+        #[cfg(feature = "in-process-dns")]
+        let builder = builder.hickory_dns(true);
+        let http = builder.build().map_err(|source| ApiError::Network {
+            endpoint: "client",
+            source,
+        })?;
         Ok(Self {
             http,
             base_url: base_url.into().trim_end_matches('/').to_owned(),

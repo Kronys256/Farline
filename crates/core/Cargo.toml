@@ -7,6 +7,12 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[features]
+# Resolve DNS inside the process instead of through the system resolver
+# service. Used by the privileged service: while its firewall guard blocks all
+# traffic except its own executable, the system DNS service is blocked too.
+in-process-dns = ["reqwest/hickory-dns"]
+
 [dependencies]
 base64.workspace = true
 reqwest.workspace = true

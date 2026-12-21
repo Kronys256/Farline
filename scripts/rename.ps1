@@ -122,7 +122,7 @@ try {
     Pop-Location
 }
 if ($left -and -not $WhatIfPreference) {
-    Write-Warning "These tracked files still mention '$($old.name)' or '$($old.id)'; check them by hand:"
+    Write-Warning "These tracked files still mention '$($old.name)' or '$($old.id)'; check them by hand (the repository URL changes only with -Repository):"
     $left | ForEach-Object { Write-Warning "  $_" }
 }
 

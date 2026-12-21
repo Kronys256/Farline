@@ -54,7 +54,7 @@ error. Read buffers are zeroized because `connect` frames carry a private key.
 ### Client messages
 
 ```jsonc
-{"type": "hello", "protocol": 1, "client": "farline-ui 0.9.0"}
+{"type": "hello", "protocol": 1, "client": "farline-ui 1.0.0"}
 
 {"type": "request", "id": 7, "request": {
   "command": "connect",
@@ -79,7 +79,7 @@ for a port, a configuration or a file path.
 ### Service messages
 
 ```jsonc
-{"type": "helloAck", "protocol": 1, "serviceVersion": "0.9.0"}
+{"type": "helloAck", "protocol": 1, "serviceVersion": "1.0.0"}
 
 {"type": "response", "id": 7, "result": {"ok": {"kind": "accepted"}}}
 {"type": "response", "id": 9, "result": {"ok": {"kind": "status", "value": { /* StatusReport */ }}}}

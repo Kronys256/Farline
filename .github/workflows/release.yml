@@ -1,0 +1,79 @@
+name: Release
+
+# Pushing a tag vX.Y.Z builds the installer and creates a DRAFT release with it
+# and its SHA256SUMS. Nothing is public until someone publishes the draft.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tag matches the app version
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw ui/package.json | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match ui/package.json version $version" }
+          if ((Select-String -Path Cargo.toml -Pattern "^version = `"$version`"" -Quiet) -ne $true) { throw "Cargo.toml version differs from $version" }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # The upstream build.bat downloads its Go and LLVM toolchains (pinned by
+      # SHA-256 upstream) into .deps: keep them between runs.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: third_party/.cache/wireguard-windows/.deps
+          key: wireguard-deps-${{ hashFiles('scripts/build-wireguard-deps.ps1') }}
+      - name: WireGuard binaries
+        shell: pwsh
+        run: ./scripts/build-wireguard-deps.ps1
+
+      - name: Tests
+        run: cargo test --workspace --locked
+
+      - name: Build the installer
+        run: pnpm tauri build
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          $dir = 'target/release/bundle/nsis'
+          $setup = Get-ChildItem $dir -Filter '*-setup.exe' | Select-Object -First 1
+          if (-not $setup) { throw "No installer in $dir" }
+          $out = New-Item -ItemType Directory -Force dist-release
+          Copy-Item $setup.FullName $out
+          Push-Location $out
+          Get-ChildItem -File | ForEach-Object { "$((Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" } | Set-Content -Encoding ascii SHA256SUMS
+          Get-Content SHA256SUMS
+          Pop-Location
+
+      - name: Release notes
+        shell: pwsh
+        run: |
+          $log = Get-Content -Raw CHANGELOG.md
+          $m = [regex]::Match($log, "(?ms)^## \[$([regex]::Escape($env:VERSION))\][^\n]*\n(.*?)(?=^## \[|\z)")
+          if (-not $m.Success) { throw "No CHANGELOG.md section for $env:VERSION" }
+          $m.Groups[1].Value.Trim() | Set-Content -Encoding utf8 notes.md
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create $env:GITHUB_REF_NAME (Get-ChildItem dist-release -File).FullName `
+            --draft --prerelease --verify-tag `
+            --title "Farline $env:VERSION" --notes-file notes.md

@@ -1,0 +1,85 @@
+# Farline
+
+Un client Windows léger et libre qui se connecte aux serveurs NordVPN en WireGuard (NordLynx), avec une carte sur laquelle on clique.
+
+> **Client non officiel, sans lien avec Nord Security. NordVPN est une marque de Nord Security.**
+
+[English](README.md)
+
+## Ce qu'il fait
+
+- Se connecte en un clic au meilleur serveur recommandé par NordVPN à cet instant : n'importe où, dans un pays, dans une ville, ou sur un serveur précis (`fr1282`).
+- Une carte du monde : un clic sur une ville la choisit, un double-clic s'y connecte ou y bascule. Une liste des pays, avec drapeaux et filtre, fait de même.
+- Kill switch activé par défaut : rien ne sort du PC hors du tunnel, IPv6 compris, même pendant un changement de serveur ou après un plantage du tunnel.
+- DNS de Nord, ou un ou deux résolveurs publics de ton choix.
+- Favoris, lieux récents, filtre P2P, démarrage avec Windows, icône dans la zone de notification, thèmes clair et sombre, français et anglais.
+- Aucune télémétrie. Les seuls appels réseau vont à l'API NordVPN (liste des serveurs, recommandations, ta clé WireGuard, ton IP publique).
+
+## Prérequis
+
+- Windows 10 ou 11, x64. Développé et testé sous Windows 11.
+- Un abonnement NordVPN actif et un **jeton d'accès**, créé dans Nord Account, rubrique NordVPN > [Jetons d'accès](https://my.nordaccount.com/dashboard/nordvpn/access-tokens/). L'app ouvre cette page pour toi.
+- Les droits administrateur une seule fois, pour installer le service.
+
+L'app officielle NordVPN n'est pas nécessaire. Elle peut rester installée : Farline refuse seulement de se connecter tant qu'elle est connectée, et n'y touche jamais.
+
+## Installation
+
+1. Télécharge `Farline_<version>_x64-setup.exe` depuis la [dernière version](https://github.com/Kronys256/Farline/releases/latest).
+2. Si tu veux, vérifie-le avec le fichier `SHA256SUMS` de la même version :
+
+   ```powershell
+   (Get-FileHash .\Farline_0.1.0_x64-setup.exe -Algorithm SHA256).Hash
+   ```
+
+3. Lance-le. Les binaires ne sont pas encore signés : Windows SmartScreen peut avertir d'un éditeur inconnu. Choisis **Informations complémentaires**, puis **Exécuter quand même**. Windows demande ensuite les droits administrateur, pour le service.
+4. Colle ton jeton d'accès sur le premier écran.
+
+Le jeton est gardé dans le Gestionnaire d'identifiants de Windows, pour ton compte Windows seulement. **Réglages > Oublier le jeton** l'efface du PC. Il reste valable chez Nord tant que tu ne le révoques pas dans Nord Account.
+
+## Désinstallation
+
+Paramètres Windows > Applications > Farline > Désinstaller. Cela retire le service, l'adaptateur réseau, les règles de pare-feu et les données du service. Pour effacer aussi le jeton, utilise d'abord **Oublier le jeton**, ou supprime l'entrée `farline/nord-access-token` dans le Gestionnaire d'identifiants (Informations d'identification Windows).
+
+## Fonctionnement
+
+| Partie | Tourne en tant que | Rôle |
+|---|---|---|
+| `farline.exe` | Toi | L'interface (Tauri, Vue). Parle à NordVPN pour la liste des serveurs et ta clé WireGuard, et au service par un canal nommé local. Ne tourne jamais en administrateur. |
+| `farline-service.exe` | LocalSystem | Le service gestionnaire. Vérifie auprès de NordVPN que le serveur demandé existe vraiment, écrit la configuration WireGuard (chiffrée avec DPAPI), démarre le tunnel, tient la garde du pare-feu et rapporte l'état. |
+| `tunnel.dll`, `wireguard.dll` | LocalSystem | Le service tunnel et le pilote WireGuardNT officiels de WireGuard, non modifiés. |
+
+L'interface ne peut pas faire connecter le service à autre chose qu'un serveur NordVPN : le service relit le serveur lui-même et refuse toute adresse ou clé qui ne correspond pas. Plus de détails dans [docs/ipc.md](docs/ipc.md) et [SECURITY.md](SECURITY.md) (en anglais).
+
+## Limites
+
+- Windows x64 seulement pour l'instant. Une version Linux est possible plus tard : la plus grande partie du code ne dépend pas de Windows.
+- IPv4 seulement : les serveurs NordLynx n'ont pas d'IPv6, donc l'IPv6 est bloqué pendant la connexion.
+- Pas de serveurs obfusqués, Double VPN, Onion ou à IP dédiée.
+- Binaires non signés (voir Installation).
+
+## Compiler depuis les sources
+
+Prérequis : Rust (la version de `rust-toolchain.toml`), Node.js 24, pnpm, Visual Studio Build Tools avec la charge de travail C++, Git.
+
+```powershell
+# Binaires WireGuard, depuis les sources officielles épinglées (télécharge sa propre chaîne Go)
+.\scripts\build-wireguard-deps.ps1
+pnpm install
+pnpm tauri build          # installeur dans target\release\bundle\nsis\
+```
+
+Pour développer :
+
+```powershell
+cargo build --release -p app-service
+.\scripts\dev-install.ps1     # en administrateur : installe le service depuis target\release
+pnpm tauri dev                # l'interface, avec rechargement à chaud
+pnpm --dir ui dev:mock        # l'interface seule dans un navigateur, avec des données factices
+```
+
+Vérifications : `cargo test --workspace`, `cargo clippy --workspace --all-targets`, `pnpm --dir ui lint`, `pnpm --dir ui test`, `pnpm --dir ui screenshots` (Playwright). Avant une version, suis [docs/leak-checklist.md](docs/leak-checklist.md).
+
+## Licence
+
+[MIT](LICENSE). Composants tiers et leurs licences : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). WireGuard est une marque déposée de Jason A. Donenfeld.

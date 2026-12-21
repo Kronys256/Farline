@@ -86,6 +86,7 @@ $LiteralFiles = @(
     'crates/service/Cargo.toml'     # [[bin]] name of the service executable
     'src-tauri/tauri.conf.json'     # productName, identifier, window title
     'src-tauri/Cargo.toml'
+    'src-tauri/windows/hooks.nsh'    # service executable, Run value
     'README.md', 'README.fr.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD_PARTY_NOTICES.md'
 ) + @(Get-ChildItem -Path (Join-Path $root 'docs'), (Join-Path $root '.github') -Recurse -File -Include *.md, *.yml -ErrorAction SilentlyContinue |
         ForEach-Object { $_.FullName.Substring($root.Path.Length + 1) -replace '\\', '/' })

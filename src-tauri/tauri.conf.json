@@ -7,7 +7,7 @@
   "build": {
     "beforeDevCommand": "pnpm --dir ui dev",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "pnpm --dir ui build",
+    "beforeBuildCommand": "pnpm --dir ui build && cargo build --release -p app-service",
     "frontendDist": "../ui/dist"
   },
   "app": {
@@ -32,7 +32,31 @@
     }
   },
   "bundle": {
-    "active": false,
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Kronys256",
+    "copyright": "Copyright (c) 2026 Kronys256",
+    "homepage": "https://github.com/Kronys256/Farline",
+    "license": "MIT",
+    "category": "Utility",
+    "shortDescription": "Unofficial NordLynx (WireGuard) client for NordVPN subscribers",
+    "longDescription": "Unofficial client, not affiliated with Nord Security. NordVPN is a trademark of Nord Security.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "resources": {
+      "../target/release/farline-service.exe": "farline-service.exe",
+      "../third_party/out/amd64/tunnel.dll": "tunnel.dll",
+      "../third_party/out/amd64/wireguard.dll": "wireguard.dll",
+      "../third_party/out/amd64/wireguard-nt-LICENSE.txt": "wireguard-nt-LICENSE.txt",
+      "../LICENSE": "LICENSE.txt",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "installerHooks": "./windows/hooks.nsh",
+        "languages": ["English", "French"],
+        "displayLanguageSelector": false
+      }
+    }
   }
 }

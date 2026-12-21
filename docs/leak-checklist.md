@@ -6,13 +6,10 @@ generated configuration into an issue: the scripts never print them.
 
 ## Setup
 
-```powershell
-# Build (normal user)
-cargo build --release -p app-service -p app-devcli
-.\scripts\build-wireguard-deps.ps1
+Install the release candidate with its installer (`target\release\bundle\nsis\Farline_<version>_x64-setup.exe`, or the draft release's asset). The checks below drive the service with `devcli`, built from the same commit:
 
-# Install the service (admin)
-.\scripts\dev-install.ps1
+```powershell
+cargo build --release -p app-devcli
 ```
 
 Then:
@@ -64,11 +61,14 @@ The script writes details to `%TEMP%\farline-leak-test`.
 - [ ] **Official app conflict**: connect the official app, then try `svc connect`. It is refused with `conflictOfficialApp`, and nothing of the official app is changed.
 - [ ] **Disconnect**: `svc disconnect` gives the real IP back. In an elevated terminal, `netsh wfp show filters` written to a file contains no `Farline guard` entry.
 
-## 4. Uninstall leaves no trace (admin)
+## 4. Interface
 
-```powershell
-.\scripts\dev-install.ps1 -Uninstall
-```
+- [ ] The interface opens without administrator rights (Task Manager, Details tab: the `Elevated` column says No for `farline.exe`), including when started from the installer's last page.
+- [ ] Pasting the token, connecting from the map, the country list and the search, switching countries and disconnecting all work, and the tray icon follows the state.
+
+## 5. Uninstall leaves no trace (admin)
+
+Uninstall Farline from Windows Settings > Apps.
 
 - [ ] `sc.exe query FarlineManager` and `sc.exe query 'WireGuardTunnel$farline0'` both report that the service does not exist.
 - [ ] `Get-NetAdapter farline0` finds nothing.

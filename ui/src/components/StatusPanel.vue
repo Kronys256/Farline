@@ -299,7 +299,7 @@ const disabled = computed(
 .blocked {
   padding: var(--space-3);
   border: 1px solid var(--rule-2);
-  border-left: 3px solid var(--ink);
+  border-radius: var(--radius-sm);
   background: repeating-linear-gradient(135deg, transparent 0 6px, var(--surface) 6px 7px);
   font-size: var(--text-sm);
 }

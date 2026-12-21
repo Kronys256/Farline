@@ -1,6 +1,6 @@
 //! Hosting of the WireGuard tunnel through `tunnel.dll` (wireguard-windows
-//! embeddable-dll-service). This runs in the `WireGuardTunnel$krovpn0` service
-//! process, started by the SCM as `krovpn-service.exe /service <conf>`.
+//! embeddable-dll-service). This runs in the `WireGuardTunnel$farline0` service
+//! process, started by the SCM as `farline-service.exe /service <conf>`.
 
 use std::path::Path;
 

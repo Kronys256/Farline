@@ -1,4 +1,4 @@
-# KroVPN
+# Farline
 
 A lightweight, open-source desktop client for Windows that connects to NordVPN servers over WireGuard (NordLynx).
 

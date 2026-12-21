@@ -1,7 +1,7 @@
 # IPC between the UI and the manager service
 
 The UI runs as the signed-in user and never with administrator rights. Every
-privileged operation goes through the **KroVPN manager**, a Windows service
+privileged operation goes through the **Farline manager**, a Windows service
 running as LocalSystem, over a local named pipe.
 
 The protocol is small on purpose: it is easy to audit, and the service accepts
@@ -12,8 +12,8 @@ script.
 
 | | |
 |---|---|
-| Pipe | `\\.\pipe\krovpn-manager` |
-| Server | `krovpn-service.exe /manager`, service `KroVPNManager` |
+| Pipe | `\\.\pipe\farline-manager` |
+| Server | `farline-service.exe /manager`, service `FarlineManager` |
 | Pipe flags | `FILE_FLAG_FIRST_PIPE_INSTANCE`, `PIPE_REJECT_REMOTE_CLIENTS`, byte mode |
 | Security descriptor | `D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;OW)(A;;0x0012019B;;;IU)` |
 
@@ -26,14 +26,14 @@ The access rules:
 
 ### Authenticating the server
 
-A process could try to create `\\.\pipe\krovpn-manager` before the manager does
+A process could try to create `\\.\pipe\farline-manager` before the manager does
 (for example while the service restarts) and receive the private key sent with
 `connect`. Two checks prevent that:
 
 1. The manager creates the pipe with `FILE_FLAG_FIRST_PIPE_INSTANCE`. If the name is already taken, it refuses to start and logs an error. It never serves behind a squatter.
 2. Before sending anything, the client compares two process IDs:
    - the pipe server's, from `GetNamedPipeServerProcessId`;
-   - the running `KroVPNManager` service's, from `QueryServiceStatusEx`.
+   - the running `FarlineManager` service's, from `QueryServiceStatusEx`.
 
    If they differ, the client stops. The connection is opened with `SECURITY_IDENTIFICATION`, so the server cannot impersonate the user either.
 
@@ -54,7 +54,7 @@ error. Read buffers are zeroized because `connect` frames carry a private key.
 ### Client messages
 
 ```jsonc
-{"type": "hello", "protocol": 1, "client": "krovpn-ui 0.1.0"}
+{"type": "hello", "protocol": 1, "client": "farline-ui 0.1.0"}
 
 {"type": "request", "id": 7, "request": {
   "command": "connect",
@@ -105,7 +105,7 @@ for a port, a configuration or a file path.
 the tunnel. It can stay true in `error`, after a tunnel failure with the kill
 switch on, until the user disconnects or connects again.
 
-`conflict` reports the official NordVPN app getting in the way. KroVPN never
+`conflict` reports the official NordVPN app getting in the way. Farline never
 touches that app; the UI tells the user what to do:
 
 - `"officialAppConnected"`: the route to the Internet goes through one of its adapters. The user disconnects it.
@@ -142,8 +142,8 @@ recent request wins.
 3. **Configuration**: the service writes the WireGuard configuration itself:
    - address `10.5.0.2/32`, port 51820, keepalive 25;
    - routes `0.0.0.0/0, ::/0` with the kill switch, or `0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1` without it;
-   - the file is encrypted with DPAPI as SYSTEM into `%ProgramData%\KroVPN\tunnels\krovpn0.conf.dpapi`, a directory only SYSTEM and Administrators can open.
-4. **Tunnel**: the service creates and starts `WireGuardTunnel$krovpn0` (`krovpn-service.exe /service <conf>`, hosted by `tunnel.dll`).
+   - the file is encrypted with DPAPI as SYSTEM into `%ProgramData%\Farline\tunnels\farline0.conf.dpapi`, a directory only SYSTEM and Administrators can open.
+4. **Tunnel**: the service creates and starts `WireGuardTunnel$farline0` (`farline-service.exe /service <conf>`, hosted by `tunnel.dll`).
 5. **Handshake**: the state becomes `connected` only once WireGuard reports a handshake newer than the start of the attempt.
 
 The private key exists in the service's memory only for the time of step 3. It
@@ -158,11 +158,11 @@ therefore keeps its own dynamic WFP session.
 | Mode | When | Allows |
 |---|---|---|
 | `blockAll` | While connecting and after a tunnel crash, with the kill switch | Loopback, DHCP, the service executable, UDP 51820 to the chosen server |
-| `tunnel` | While connected with the kill switch | Same as `blockAll`, plus all traffic through the `krovpn0` adapter |
+| `tunnel` | While connected with the kill switch | Same as `blockAll`, plus all traffic through the `farline0` adapter |
 | `blockIpv6` | While connected without the kill switch | Everything except IPv6 outside loopback (NordLynx has no IPv6) |
 | off | Disconnected | Everything |
 
 Being dynamic, the session vanishes if the manager itself stops. The SCM then
 restarts the manager within seconds, and it restores the guard from
-`%ProgramData%\KroVPN\state.json`. A persistent, boot-time block is planned for
+`%ProgramData%\Farline\state.json`. A persistent, boot-time block is planned for
 a later version.

@@ -18,7 +18,7 @@ use crate::model::{Country, IpInsights, Server, ServerList};
 use crate::secret::Secret;
 
 pub const DEFAULT_BASE_URL: &str = "https://api.nordvpn.com";
-const USER_AGENT: &str = concat!("KroVPN/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("Farline/", env!("CARGO_PKG_VERSION"));
 
 /// Fields requested from `/v1/servers`: cuts the response from ~25 MB to ~8 MB.
 const SERVER_FIELDS: &[&str] = &[

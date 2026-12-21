@@ -5,14 +5,14 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
-use krovpn_core::conf::DnsChoice;
-use krovpn_core::model::Server;
-use krovpn_core::{ApiError, Secret, WgKey};
-use krovpn_ipc::*;
-use krovpn_service::backend::{
+use farline_core::conf::DnsChoice;
+use farline_core::model::Server;
+use farline_core::{ApiError, Secret, WgKey};
+use farline_ipc::*;
+use farline_service::backend::{
     BackendError, GuardMode, PersistedState, RawStats, ServerDirectory, TunnelBackend,
 };
-use krovpn_service::manager::{Manager, Timeouts};
+use farline_service::manager::{Manager, Timeouts};
 
 const SERVER_PUB: &str = "fBDBNyQwzgoMplxv42RcI9apIEhUNpFEZ13JPDL4WQQ=";
 const OTHER_PUB: &str = "WBEzmcit5IBYxszAL6nW5wddp2TKnL+nuK2/z2evCWs=";
@@ -411,7 +411,7 @@ async fn session_speaks_the_protocol() {
     backend.peer_answers.store(true, Ordering::SeqCst);
     let (client, server_side) = tokio::io::duplex(16 * 1024);
     let m = manager.clone();
-    let task = tokio::spawn(async move { krovpn_service::session::serve(server_side, m).await });
+    let task = tokio::spawn(async move { farline_service::session::serve(server_side, m).await });
 
     let (mut rd, mut wr) = tokio::io::split(client);
     write_frame(
@@ -487,7 +487,7 @@ async fn session_speaks_the_protocol() {
 async fn session_rejects_wrong_protocol() {
     let (_, manager) = setup(ok_directory());
     let (client, server_side) = tokio::io::duplex(4096);
-    tokio::spawn(async move { krovpn_service::session::serve(server_side, manager).await });
+    tokio::spawn(async move { farline_service::session::serve(server_side, manager).await });
     let (mut rd, mut wr) = tokio::io::split(client);
     write_frame(
         &mut wr,
@@ -508,14 +508,14 @@ async fn session_rejects_wrong_protocol() {
 #[cfg(windows)]
 #[tokio::test]
 async fn named_pipe_end_to_end() {
-    use krovpn_ipc::client::{ClientError, ManagerClient, ServerCheck};
-    use krovpn_service::platform::windows::pipe;
+    use farline_ipc::client::{ClientError, ManagerClient, ServerCheck};
+    use farline_service::platform::windows::pipe;
 
     let _ = tracing_subscriber::fmt()
         .with_env_filter("debug")
         .with_test_writer()
         .try_init();
-    let name = format!(r"\\.\pipe\krovpn-test-{}", std::process::id());
+    let name = format!(r"\\.\pipe\farline-test-{}", std::process::id());
     let (backend, manager) = setup(ok_directory());
     backend.peer_answers.store(true, Ordering::SeqCst);
     let (stop_tx, stop_rx) = tokio::sync::oneshot::channel::<()>();
@@ -565,7 +565,7 @@ async fn named_pipe_end_to_end() {
             .is_err()
     );
 
-    // In production the client only talks to the KroVPNManager service:
+    // In production the client only talks to the FarlineManager service:
     // this test process is not it.
     let err = ManagerClient::connect_at(&name, "test", ServerCheck::Service)
         .await

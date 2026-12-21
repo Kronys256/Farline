@@ -1,4 +1,4 @@
-//! KroVPN privileged service.
+//! Farline privileged service.
 //!
 //! - [`manager`]: platform-independent connection state machine;
 //! - [`session`]: one IPC client connection;

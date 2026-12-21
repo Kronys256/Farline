@@ -11,8 +11,8 @@
 
 use std::net::Ipv4Addr;
 
-use krovpn_core::conf::NORDLYNX_ADDRESS;
-use krovpn_ipc::Conflict;
+use farline_core::conf::NORDLYNX_ADDRESS;
+use farline_ipc::Conflict;
 use windows::Win32::NetworkManagement::IpHelper::{
     GAA_FLAG_SKIP_ANYCAST, GAA_FLAG_SKIP_DNS_SERVER, GAA_FLAG_SKIP_MULTICAST, GetAdaptersAddresses,
     GetBestInterface, IP_ADAPTER_ADDRESSES_LH,

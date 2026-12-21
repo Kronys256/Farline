@@ -376,6 +376,65 @@ dependencies = [
 ]
 
 [[package]]
+name = "farline-core"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "wiremock",
+ "zeroize",
+]
+
+[[package]]
+name = "farline-devcli"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "farline-core",
+ "farline-ipc",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "zeroize",
+]
+
+[[package]]
+name = "farline-ipc"
+version = "0.1.0"
+dependencies = [
+ "farline-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "windows",
+ "zeroize",
+]
+
+[[package]]
+name = "farline-service"
+version = "0.1.0"
+dependencies = [
+ "farline-core",
+ "farline-ipc",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-appender",
+ "tracing-subscriber",
+ "windows",
+ "windows-service",
+ "zeroize",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -942,65 +1001,6 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "krovpn-core"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "reqwest",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tracing",
- "wiremock",
- "zeroize",
-]
-
-[[package]]
-name = "krovpn-devcli"
-version = "0.1.0"
-dependencies = [
- "clap",
- "krovpn-core",
- "krovpn-ipc",
- "reqwest",
- "serde_json",
- "tokio",
- "zeroize",
-]
-
-[[package]]
-name = "krovpn-ipc"
-version = "0.1.0"
-dependencies = [
- "krovpn-core",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "windows",
- "zeroize",
-]
-
-[[package]]
-name = "krovpn-service"
-version = "0.1.0"
-dependencies = [
- "krovpn-core",
- "krovpn-ipc",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tracing",
- "tracing-appender",
- "tracing-subscriber",
- "windows",
- "windows-service",
- "zeroize",
 ]
 
 [[package]]

@@ -1,4 +1,4 @@
-//! Developer command line for KroVPN.
+//! Developer command line for Farline.
 //!
 //! The access token is read from the `NORD_TOKEN` environment variable and is
 //! never printed. Generated configurations hide the private key unless the
@@ -13,13 +13,13 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use clap::{Args, Parser, Subcommand};
-use krovpn_core::catalog::Catalog;
-use krovpn_core::conf::{DnsChoice, TunnelSpec};
-use krovpn_core::model::Server;
-use krovpn_core::{AccessToken, ApiClient, RecommendFilter};
+use farline_core::catalog::Catalog;
+use farline_core::conf::{DnsChoice, TunnelSpec};
+use farline_core::model::Server;
+use farline_core::{AccessToken, ApiClient, RecommendFilter};
 
 #[derive(Parser)]
-#[command(name = "devcli", version, about = "KroVPN developer tools")]
+#[command(name = "devcli", version, about = "Farline developer tools")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -44,7 +44,7 @@ enum Command {
         #[arg(long, default_value = "tests/fixtures/api")]
         out: PathBuf,
     },
-    /// Drive the KroVPN manager service through its named pipe.
+    /// Drive the Farline manager service through its named pipe.
     #[cfg(windows)]
     Svc(svc::SvcArgs),
 }

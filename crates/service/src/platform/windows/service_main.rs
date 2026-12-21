@@ -4,7 +4,7 @@ use std::ffi::OsString;
 use std::sync::Arc;
 use std::time::Duration;
 
-use krovpn_core::ApiClient;
+use farline_core::ApiClient;
 use tokio::sync::oneshot;
 use tracing::{error, info};
 use tracing_subscriber::EnvFilter;
@@ -18,10 +18,10 @@ use super::backend::{WindowsBackend, ensure_directories};
 use super::{paths, pipe};
 use crate::manager::{Manager, Timeouts};
 
-/// Logs to `%ProgramData%\KroVPN\logs` with daily rotation (7 files kept), or
+/// Logs to `%ProgramData%\Farline\logs` with daily rotation (7 files kept), or
 /// to the console.
 fn init_logging(console: bool) -> Option<tracing_appender::non_blocking::WorkerGuard> {
-    let filter = EnvFilter::try_from_env("KROVPN_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
+    let filter = EnvFilter::try_from_env("FARLINE_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
     if console {
         tracing_subscriber::fmt().with_env_filter(filter).init();
         return None;

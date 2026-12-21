@@ -2,8 +2,8 @@
 
 use std::io::ErrorKind;
 
-use krovpn_core::Secret;
-use krovpn_ipc::Conflict;
+use farline_core::Secret;
+use farline_ipc::Conflict;
 use tracing::{info, warn};
 
 use super::{acl, conflict, dpapi, paths, scm, wfp, wgnt};

@@ -1,8 +1,8 @@
 use std::net::Ipv4Addr;
 
-use krovpn_core::conf::DnsChoice;
-use krovpn_core::{Secret, WgKey};
-use krovpn_ipc::*;
+use farline_core::conf::DnsChoice;
+use farline_core::{Secret, WgKey};
+use farline_ipc::*;
 use tokio::io::{AsyncWriteExt, duplex};
 
 const SERVER_PUB: &str = "fBDBNyQwzgoMplxv42RcI9apIEhUNpFEZ13JPDL4WQQ=";

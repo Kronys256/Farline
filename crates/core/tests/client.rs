@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use krovpn_core::{AccessToken, ApiClient, ApiError, RecommendFilter};
+use farline_core::{AccessToken, ApiClient, ApiError, RecommendFilter};
 use wiremock::matchers::{header, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
@@ -155,7 +155,7 @@ async fn recommendations_send_filters_and_parse_servers() {
         })
         .await
         .unwrap();
-    assert_ne!(servers, [] as [krovpn_core::model::Server; 0]);
+    assert_ne!(servers, [] as [farline_core::model::Server; 0]);
     assert!(
         servers
             .iter()

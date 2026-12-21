@@ -51,7 +51,7 @@ pub fn create_tunnel_service(conf_path: &Path) -> Result<(), BackendError> {
         std::env::current_exe().map_err(|e| BackendError::new(format!("current exe: {e}")))?;
     let info = ServiceInfo {
         name: OsString::from(paths::tunnel_service_name()),
-        display_name: OsString::from(format!("KroVPN Tunnel: {}", paths::TUNNEL_NAME)),
+        display_name: OsString::from(format!("Farline Tunnel: {}", paths::TUNNEL_NAME)),
         service_type: ServiceType::OWN_PROCESS,
         start_type: ServiceStartType::AutoStart,
         error_control: ServiceErrorControl::Normal,
@@ -74,7 +74,7 @@ pub fn create_tunnel_service(conf_path: &Path) -> Result<(), BackendError> {
         .set_config_service_sid_info(ServiceSidType::Unrestricted)
         .map_err(|e| err("set tunnel service SID type", &e))?;
     service
-        .set_description("WireGuard tunnel of KroVPN (unofficial NordLynx client)")
+        .set_description("WireGuard tunnel of Farline (unofficial NordLynx client)")
         .map_err(|e| err("set description", &e))?;
     Ok(())
 }
@@ -207,7 +207,7 @@ pub fn create_manager_service(exe: &Path) -> Result<(), BackendError> {
         .create_service(&info, ServiceAccess::CHANGE_CONFIG | ServiceAccess::START)
         .map_err(|e| err("create manager service", &e))?;
     service
-        .set_description("Manages KroVPN WireGuard connections (unofficial NordVPN client)")
+        .set_description("Manages Farline WireGuard connections (unofficial NordVPN client)")
         .map_err(|e| err("set description", &e))?;
     service
         .set_config_service_sid_info(ServiceSidType::Unrestricted)

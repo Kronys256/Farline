@@ -10,8 +10,8 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use krovpn_core::api::{DEFAULT_BASE_URL, wireguard_servers_path};
-use krovpn_core::model::EXCLUDED_GROUPS;
+use farline_core::api::{DEFAULT_BASE_URL, wireguard_servers_path};
+use farline_core::model::EXCLUDED_GROUPS;
 use serde_json::{Value, json};
 
 use crate::BoxError;
@@ -33,7 +33,7 @@ async fn get(http: &reqwest::Client, path: &str) -> Result<Value, BoxError> {
 pub async fn capture(out: &Path) -> Result<(), BoxError> {
     std::fs::create_dir_all(out)?;
     let http = reqwest::Client::builder()
-        .user_agent("KroVPN-devcli")
+        .user_agent("Farline-devcli")
         .https_only(true)
         .build()?;
 

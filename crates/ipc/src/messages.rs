@@ -2,8 +2,8 @@
 
 use std::net::Ipv4Addr;
 
-use krovpn_core::conf::DnsChoice;
-use krovpn_core::{PrivateKey, WgKey};
+use farline_core::conf::DnsChoice;
+use farline_core::{PrivateKey, WgKey};
 use serde::{Deserialize, Serialize};
 
 /// Messages sent by the UI or the dev CLI.

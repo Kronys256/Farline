@@ -1,6 +1,6 @@
 [package]
-name = "krovpn-service"
-description = "Privileged KroVPN manager service and WireGuard tunnel host"
+name = "farline-service"
+description = "Privileged Farline manager service and WireGuard tunnel host"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,12 +8,12 @@ repository.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "krovpn-service"
+name = "farline-service"
 path = "src/main.rs"
 
 [dependencies]
-krovpn-core = { workspace = true, features = ["in-process-dns"] }
-krovpn-ipc.workspace = true
+farline-core = { workspace = true, features = ["in-process-dns"] }
+farline-ipc.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

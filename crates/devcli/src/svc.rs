@@ -4,10 +4,10 @@ use std::net::IpAddr;
 use std::time::Duration;
 
 use clap::{Args, Subcommand};
-use krovpn_core::ApiClient;
-use krovpn_core::conf::DnsChoice;
-use krovpn_ipc::client::{ManagerClient, ServerCheck};
-use krovpn_ipc::{
+use farline_core::ApiClient;
+use farline_core::conf::DnsChoice;
+use farline_ipc::client::{ManagerClient, ServerCheck};
+use farline_ipc::{
     ConnectOptions, ConnectRequest, Event, Request, Response, StatusReport, TunnelState,
 };
 
@@ -15,8 +15,8 @@ use crate::{BoxError, ServerChoice, select_server, token_from_env};
 
 #[derive(Args)]
 pub struct SvcArgs {
-    /// Skip the check that the pipe is served by the `KroVPNManager` service.
-    /// Only for a manager started with `krovpn-service console`.
+    /// Skip the check that the pipe is served by the `FarlineManager` service.
+    /// Only for a manager started with `farline-service console`.
     #[arg(long, global = true)]
     unverified: bool,
     #[command(subcommand)]

@@ -1,7 +1,7 @@
 //! Named pipe client of the manager (Windows).
 //!
 //! Before sending anything, the client checks that the process serving the
-//! pipe is the `KroVPNManager` service as registered in the service control
+//! pipe is the `FarlineManager` service as registered in the service control
 //! manager. A process that managed to create the pipe first could otherwise
 //! receive the private key sent with `connect`.
 
@@ -32,10 +32,10 @@ const ERROR_PIPE_BUSY: i32 = 231;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ClientError {
-    #[error("the KroVPN service is not running")]
+    #[error("the Farline service is not running")]
     ServiceNotRunning,
     #[error(
-        "the pipe is not served by the KroVPN service (pid {server_pid}, expected {expected:?})"
+        "the pipe is not served by the Farline service (pid {server_pid}, expected {expected:?})"
     )]
     UntrustedServer {
         server_pid: u32,
@@ -58,11 +58,11 @@ pub enum ClientError {
 /// How the server end of the pipe is authenticated.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ServerCheck {
-    /// The server must be the running `KroVPNManager` service. Always use this
+    /// The server must be the running `FarlineManager` service. Always use this
     /// outside development.
     Service,
     /// No check. Only for a manager started by hand in a console
-    /// (`krovpn-service console`) during development.
+    /// (`farline-service console`) during development.
     Unverified,
 }
 

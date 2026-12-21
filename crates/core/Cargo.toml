@@ -1,5 +1,5 @@
 [package]
-name = "krovpn-core"
+name = "farline-core"
 description = "NordVPN API client, models and WireGuard configuration generation (platform independent)"
 version.workspace = true
 edition.workspace = true

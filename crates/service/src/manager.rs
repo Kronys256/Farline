@@ -8,10 +8,10 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use krovpn_core::Secret;
-use krovpn_core::conf::{ConfError, TunnelSpec, validate_dns};
-use krovpn_core::model::Server;
-use krovpn_ipc::{
+use farline_core::Secret;
+use farline_core::conf::{ConfError, TunnelSpec, validate_dns};
+use farline_core::model::Server;
+use farline_ipc::{
     ConnectOptions, ConnectRequest, ErrorCode, Event, IpcError, ServerInfo, StatusReport,
     TunnelState, TunnelStats,
 };
@@ -99,7 +99,7 @@ fn conf_error(e: &ConfError) -> IpcError {
 
 /// Checks a request before anything is touched. Pure, for unit tests.
 pub fn validate_request(req: &ConnectRequest) -> Result<(), IpcError> {
-    if !krovpn_core::conf::is_public_unicast_v4(req.endpoint) {
+    if !farline_core::conf::is_public_unicast_v4(req.endpoint) {
         return Err(IpcError::new(
             ErrorCode::EndpointNotPublic,
             format!("{} is not a public unicast IPv4 address", req.endpoint),

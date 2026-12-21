@@ -1,6 +1,6 @@
 [package]
-name = "krovpn-devcli"
-description = "Developer command line for KroVPN (API exploration, config generation, service control)"
+name = "farline-devcli"
+description = "Developer command line for Farline (API exploration, config generation, service control)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,8 +12,8 @@ name = "devcli"
 path = "src/main.rs"
 
 [dependencies]
-krovpn-core.workspace = true
-krovpn-ipc.workspace = true
+farline-core.workspace = true
+farline-ipc.workspace = true
 clap.workspace = true
 reqwest.workspace = true
 serde_json.workspace = true

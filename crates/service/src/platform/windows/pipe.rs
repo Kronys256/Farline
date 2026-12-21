@@ -2,7 +2,7 @@
 
 use std::io;
 
-use krovpn_ipc::PIPE_NAME;
+use farline_ipc::PIPE_NAME;
 use tokio::net::windows::named_pipe::{NamedPipeServer, PipeMode, ServerOptions};
 use tracing::{debug, warn};
 

@@ -1,5 +1,5 @@
 //! Local IPC between the unprivileged UI (or dev CLI) and the privileged
-//! KroVPN manager service.
+//! Farline manager service.
 //!
 //! The protocol is deliberately small (see `docs/ipc.md`):
 //! - a frame is a little-endian `u32` length followed by UTF-8 JSON, at most
@@ -24,7 +24,7 @@ pub use messages::*;
 pub const PROTOCOL_VERSION: u32 = 1;
 
 /// Name of the manager's named pipe on Windows.
-pub const PIPE_NAME: &str = r"\\.\pipe\krovpn-manager";
+pub const PIPE_NAME: &str = r"\\.\pipe\farline-manager";
 
 /// Name of the manager service. Clients check that the pipe is served by it.
-pub const MANAGER_SERVICE: &str = "KroVPNManager";
+pub const MANAGER_SERVICE: &str = "FarlineManager";

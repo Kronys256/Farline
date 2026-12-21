@@ -4,9 +4,9 @@
 use std::future::Future;
 use std::time::SystemTime;
 
-use krovpn_core::model::Server;
-use krovpn_core::{ApiClient, ApiError, Secret};
-use krovpn_ipc::{Conflict, ServerInfo};
+use farline_core::model::Server;
+use farline_core::{ApiClient, ApiError, Secret};
+use farline_ipc::{Conflict, ServerInfo};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, thiserror::Error)]

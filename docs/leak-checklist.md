@@ -8,7 +8,7 @@ generated configuration into an issue: the scripts never print them.
 
 ```powershell
 # Build (normal user)
-cargo build --release -p krovpn-service -p krovpn-devcli
+cargo build --release -p farline-service -p farline-devcli
 .\scripts\build-wireguard-deps.ps1
 
 # Install the service (admin)
@@ -17,7 +17,7 @@ cargo build --release -p krovpn-service -p krovpn-devcli
 
 Then:
 
-1. Disconnect the official NordVPN app if it is installed. It may stay installed: KroVPN refuses to connect while it is connected.
+1. Disconnect the official NordVPN app if it is installed. It may stay installed: Farline refuses to connect while it is connected.
 2. Note your real public IP, so you can check later that it no longer shows:
 
    ```powershell
@@ -44,14 +44,14 @@ Then:
 .\scripts\leak-test.ps1 -BaselineIp <your real IP> -CrashTest
 ```
 
-- [ ] **Adapter and route**: `krovpn0` is up and 1.1.1.1 is routed through it.
+- [ ] **Adapter and route**: `farline0` is up and 1.1.1.1 is routed through it.
 - [ ] **Public IP**: NordVPN's insights say `protected = true`, and the IP differs from your real one.
 - [ ] **DNS**: while resolving names, every port 53 packet comes from or goes to the tunnel address (pktmon capture). The tunnel adapter itself shows DNS in clear before encryption: that is expected.
 - [ ] **IPv6**: a TCP connection to a public IPv6 address fails.
 - [ ] **Kill switch**: once the tunnel process is killed, nothing leaves the machine.
 - [ ] **Recovery**: the manager restarts the tunnel within 45 s.
 
-The script writes details to `%TEMP%\krovpn-leak-test`.
+The script writes details to `%TEMP%\farline-leak-test`.
 
 ## 3. Manual checks
 
@@ -60,9 +60,9 @@ The script writes details to `%TEMP%\krovpn-leak-test`.
 - [ ] **Network change**: while connected, switch Wi-Fi networks or unplug and replug Ethernet. `svc watch` shows the handshake coming back, and `leak-test.ps1` passes again.
 - [ ] **Sleep**: put the PC to sleep for a few minutes, then wake it. The connection comes back to `Connected`, or stays `Reconnecting` with traffic blocked. It never shows `Connected` while traffic leaks.
 - [ ] **Reboot while connected (kill switch on)**: after the reboot, `svc status` shows `Connected` or `Reconnecting` before any browser can load a page outside the tunnel.
-- [ ] **Manager restart (admin)**: run `Restart-Service KroVPNManager` while connected. The tunnel survives, and `svc status` shows `Connected` again.
+- [ ] **Manager restart (admin)**: run `Restart-Service FarlineManager` while connected. The tunnel survives, and `svc status` shows `Connected` again.
 - [ ] **Official app conflict**: connect the official app, then try `svc connect`. It is refused with `conflictOfficialApp`, and nothing of the official app is changed.
-- [ ] **Disconnect**: `svc disconnect` gives the real IP back. In an elevated terminal, `netsh wfp show filters` written to a file contains no `KroVPN guard` entry.
+- [ ] **Disconnect**: `svc disconnect` gives the real IP back. In an elevated terminal, `netsh wfp show filters` written to a file contains no `Farline guard` entry.
 
 ## 4. Uninstall leaves no trace (admin)
 
@@ -70,7 +70,7 @@ The script writes details to `%TEMP%\krovpn-leak-test`.
 .\scripts\dev-install.ps1 -Uninstall
 ```
 
-- [ ] `sc.exe query KroVPNManager` and `sc.exe query 'WireGuardTunnel$krovpn0'` both report that the service does not exist.
-- [ ] `Get-NetAdapter krovpn0` finds nothing.
-- [ ] `netsh wfp show filters` contains no `KroVPN` entry.
-- [ ] `%ProgramData%\KroVPN` and `%ProgramFiles%\KroVPN` are gone.
+- [ ] `sc.exe query FarlineManager` and `sc.exe query 'WireGuardTunnel$farline0'` both report that the service does not exist.
+- [ ] `Get-NetAdapter farline0` finds nothing.
+- [ ] `netsh wfp show filters` contains no `Farline` entry.
+- [ ] `%ProgramData%\Farline` and `%ProgramFiles%\Farline` are gone.

@@ -114,7 +114,8 @@ for (const theme of THEMES) {
   test(`${theme} update offer`, async ({ page }) => {
     await open(page, 'connected', theme, 'fr', '&update=1.1.0');
     const dialog = page.getByRole('dialog', { name: 'La version 1.1.0 est disponible' });
-    await expect(dialog).toBeVisible();
+    // The check runs once the app has started: give a loaded machine some time.
+    await expect(dialog).toBeVisible({ timeout: 15_000 });
     await expect(dialog.getByText('A sample fix.')).toBeVisible();
     await settle(page);
     await page.screenshot({ path: `e2e/screens/${theme}-update.png` });

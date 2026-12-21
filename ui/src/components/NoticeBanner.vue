@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhWarningCircle } from '@phosphor-icons/vue';
+import { CircleAlert } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useConnection } from '@/stores/connection';
@@ -19,7 +19,7 @@ const message = computed(() => {
 
 <template>
   <div v-if="message" class="notice" role="status">
-    <PhWarningCircle :size="18" aria-hidden="true" />
+    <CircleAlert :size="18" aria-hidden="true" />
     <p>{{ message }}</p>
   </div>
 </template>

@@ -9,7 +9,7 @@
 import { geoDistance } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
-import { PhGlobeHemisphereWest, PhMinus, PhPlus } from '@phosphor-icons/vue';
+import { Globe, Minus, Plus } from '@lucide/vue';
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { CityEntry, CountryEntry, PlaceKey } from '@/backend';
@@ -63,6 +63,10 @@ interface Palette {
   border: string;
   graticule: string;
   city: string;
+  /** Edge of the city marks: the paper, or a darker shade where the fill is faint. */
+  cityEdge: string;
+  /** Rainbow palette: the stops cities and the course take their colours from. */
+  spectrum: string[];
   ink: string;
   ink2: string;
   balise: string;
@@ -82,12 +86,23 @@ function readColors() {
     border: v('--border'),
     graticule: v('--graticule'),
     city: v('--city'),
+    cityEdge: v('--city-edge') || v('--paper'),
+    spectrum: v('--spectrum').split(/\s+/).filter((c) => c.startsWith('#')),
     ink: v('--ink'),
     ink2: v('--ink-2'),
     balise: v('--balise'),
     carmine: v('--carmine'),
     rule2: v('--rule-2'),
   };
+}
+
+/**
+ * A city's colour: the palette's, or with the rainbow one of the spectrum's,
+ * picked from its id so that neighbours differ and a city keeps its colour.
+ */
+function cityColor(pal: Palette, city: CityEntry): string {
+  const n = pal.spectrum.length;
+  return n > 1 ? (pal.spectrum[city.id % n] as string) : pal.city;
 }
 
 // ---- Cities in reference space -------------------------------------------------
@@ -353,18 +368,19 @@ function draw(now: number) {
   // Small hubs first, so the larger marks stay on top where they overlap.
   const bySize = (a: { m: Mark }, b: { m: Mark }) => a.m.city.serverCount - b.m.city.serverCount;
   c.lineWidth = 1.5;
-  c.strokeStyle = pal.paper;
-  c.fillStyle = pal.city;
+  c.strokeStyle = pal.cityEdge;
   c.globalAlpha = 0.3;
   for (const { m, sx, sy } of dimmed) {
     c.beginPath();
     c.arc(sx, sy, markRadius(m.city), 0, Math.PI * 2);
+    c.fillStyle = cityColor(pal, m.city);
     c.fill();
   }
   c.globalAlpha = 1;
   for (const { m, sx, sy } of [...visible].sort(bySize)) {
     c.beginPath();
     c.arc(sx, sy, markRadius(m.city), 0, Math.PI * 2);
+    c.fillStyle = cityColor(pal, m.city);
     c.fill();
     c.stroke();
   }
@@ -427,6 +443,12 @@ function draw(now: number) {
     if (state === 'connected') {
       c.setLineDash([]);
       c.strokeStyle = pal.balise;
+      const [first, end] = [pts[0], pts[last]];
+      if (pal.spectrum.length > 1 && first && end) {
+        const gradient = c.createLinearGradient(first[0], first[1], end[0], end[1]);
+        pal.spectrum.forEach((stop, i) => gradient.addColorStop(i / (pal.spectrum.length - 1), stop));
+        c.strokeStyle = gradient;
+      }
       c.lineWidth = 2.4;
     } else {
       c.setLineDash([6, 6]);
@@ -720,13 +742,13 @@ const ariaLabel = computed(() => {
 
     <div class="controls" role="group" :aria-label="t('map.label')">
       <button class="btn btn-icon control" type="button" :title="t('map.zoomIn')" :aria-label="t('map.zoomIn')" @click="zoomBy(2)">
-        <PhPlus :size="16" />
+        <Plus :size="16" />
       </button>
       <button class="btn btn-icon control" type="button" :title="t('map.zoomOut')" :aria-label="t('map.zoomOut')" @click="zoomBy(0.5)">
-        <PhMinus :size="16" />
+        <Minus :size="16" />
       </button>
       <button class="btn btn-icon control" type="button" :title="t('map.reset')" :aria-label="t('map.reset')" @click="resetView">
-        <PhGlobeHemisphereWest :size="16" />
+        <Globe :size="16" />
       </button>
     </div>
 

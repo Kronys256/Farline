@@ -16,7 +16,7 @@
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
-    "@phosphor-icons/vue": "^2.2.1",
+    "@lucide/vue": "^1.94.0",
     "@tauri-apps/api": "^2.13.0",
     "d3-geo": "^3.1.2",
     "d3-selection": "^3.0.0",

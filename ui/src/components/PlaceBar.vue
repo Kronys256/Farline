@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhClockCounterClockwise, PhMagnifyingGlass, PhStar } from '@phosphor-icons/vue';
+import { History, Search, Star } from '@lucide/vue';
 import {
   ComboboxAnchor,
   ComboboxContent,
@@ -71,7 +71,7 @@ function context(p: Place): string | undefined {
       @update:model-value="(v) => choose(v as PlaceKey | null)"
     >
       <ComboboxAnchor class="anchor">
-        <PhMagnifyingGlass :size="16" class="lens" aria-hidden="true" />
+        <Search :size="16" class="lens" aria-hidden="true" />
         <ComboboxInput
           v-model="query"
           class="field input"
@@ -100,7 +100,7 @@ function context(p: Place): string | undefined {
 
     <PopoverRoot :open="listOpen === 'favorites'" @update:open="(o) => (listOpen = o ? 'favorites' : null)">
       <PopoverTrigger class="btn btn-quiet tab" :aria-label="t('place.favorites')">
-        <PhStar :size="16" aria-hidden="true" />
+        <Star :size="16" aria-hidden="true" />
         <span>{{ t('place.favorites') }}</span>
       </PopoverTrigger>
       <PopoverPortal>
@@ -123,7 +123,7 @@ function context(p: Place): string | undefined {
 
     <PopoverRoot :open="listOpen === 'recents'" @update:open="(o) => (listOpen = o ? 'recents' : null)">
       <PopoverTrigger class="btn btn-quiet tab" :aria-label="t('place.recents')">
-        <PhClockCounterClockwise :size="16" aria-hidden="true" />
+        <History :size="16" aria-hidden="true" />
         <span>{{ t('place.recents') }}</span>
       </PopoverTrigger>
       <PopoverPortal>

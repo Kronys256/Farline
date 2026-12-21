@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhGearSix } from '@phosphor-icons/vue';
+import { Settings } from '@lucide/vue';
 import { useI18n } from 'vue-i18n';
 import { useBackend } from '@/backend/instance';
 
@@ -30,7 +30,7 @@ const app = __BRAND__.name;
         :title="t('titlebar.settings')"
         @click="$emit('settings')"
       >
-        <PhGearSix :size="16" />
+        <Settings :size="16" />
       </button>
       <span v-if="showSettings" class="sep" aria-hidden="true" />
       <button class="chrome-btn" type="button" :aria-label="t('titlebar.minimize')" :title="t('titlebar.minimize')" @click="win.minimize()">

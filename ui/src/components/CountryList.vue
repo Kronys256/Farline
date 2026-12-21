@@ -4,7 +4,7 @@
  * server of that country at that moment (NordVPN's own ranking, as for quick
  * connect), or moves there when already connected.
  */
-import { PhMagnifyingGlass, PhX } from '@phosphor-icons/vue';
+import { Search, X } from '@lucide/vue';
 import { computed, nextTick, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { PlaceKey } from '@/backend';
@@ -104,7 +104,7 @@ function pick(row: Row) {
       <span class="hint">{{ t('countries.hint') }}</span>
     </header>
     <div class="filter">
-      <PhMagnifyingGlass :size="14" class="lens" aria-hidden="true" />
+      <Search :size="14" class="lens" aria-hidden="true" />
       <input
         v-model="query"
         class="field input"
@@ -116,7 +116,7 @@ function pick(row: Row) {
         @keydown.esc.prevent="query = ''"
       />
       <button v-if="query" class="btn btn-quiet btn-icon clear" type="button" :aria-label="t('countries.clear')" :title="t('countries.clear')" @click="query = ''">
-        <PhX :size="12" />
+        <X :size="12" />
       </button>
     </div>
     <ul ref="list" class="list" role="list">

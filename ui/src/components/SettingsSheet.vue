@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhMonitor, PhMoon, PhSun, PhX } from '@phosphor-icons/vue';
+import { Monitor, Moon, Sun, X } from '@lucide/vue';
 import {
   DialogClose,
   DialogContent,
@@ -78,9 +78,9 @@ async function signOut() {
 }
 
 const themes: { value: ThemePreference; label: string; icon: Component }[] = [
-  { value: 'system', label: 'settings.themeSystem', icon: PhMonitor },
-  { value: 'light', label: 'settings.themeLight', icon: PhSun },
-  { value: 'dark', label: 'settings.themeDark', icon: PhMoon },
+  { value: 'system', label: 'settings.themeSystem', icon: Monitor },
+  { value: 'light', label: 'settings.themeLight', icon: Sun },
+  { value: 'dark', label: 'settings.themeDark', icon: Moon },
 ];
 // Each language is named in itself, so anyone can find theirs.
 const languages = LANGUAGES;
@@ -131,7 +131,7 @@ watch(
         <header class="sheet-head">
           <DialogTitle class="sheet-title">{{ t('settings.title') }}</DialogTitle>
           <DialogClose class="btn btn-quiet btn-icon" :aria-label="t('settings.close')">
-            <PhX :size="16" />
+            <X :size="16" />
           </DialogClose>
         </header>
         <DialogDescription class="sr-only">{{ t('settings.title') }}</DialogDescription>

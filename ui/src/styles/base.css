@@ -244,16 +244,30 @@ button:disabled {
   }
 }
 
-/* Rainbow palette: the state word once protected and the main button in the
-   colours of the spectrum (more specific than the components' own colours). */
-html[data-palette='arcenciel'] .word.is-connected {
+/* Rainbow palette, as in Lasso: the titles, the state word, the state card's
+   edge and the main button in the colours of the spectrum (more specific than
+   the components' own colours). */
+html[data-palette='arcenciel'] :is(.titlebar .name, .word:not(.is-error), .countries .title, .sheet-title, .section-title, .update .title, .onboarding h1) {
   background: var(--rainbow);
   background-clip: text;
   color: transparent;
+}
+
+html[data-palette='arcenciel'] .state-card {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    var(--rainbow) border-box;
 }
 
 html[data-palette='arcenciel'] .btn-primary {
   border-color: transparent;
   background: var(--rainbow-soft);
   color: #18181b;
+}
+
+/* Lucide icons, drawn like Lasso's: a 1.8 stroke, sharp at 16 px. */
+svg.lucide {
+  flex: none;
+  stroke-width: 1.8;
 }

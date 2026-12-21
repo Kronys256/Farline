@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhPower, PhShieldCheck, PhStar, PhWarning } from '@phosphor-icons/vue';
+import { Power, ShieldCheck, Star, TriangleAlert } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CountryList from '@/components/CountryList.vue';
@@ -119,7 +119,7 @@ const disabled = computed(
             :title="t(favorite ? 'place.removeFavorite' : 'place.addFavorite', { place: placeTitle })"
             @click="settings.toggleFavorite(place.key)"
           >
-            <PhStar :size="18" :weight="favorite ? 'fill' : 'regular'" />
+            <Star :size="18" :fill="favorite ? 'currentColor' : 'none'" />
           </button>
         </template>
         <template v-else>
@@ -135,7 +135,7 @@ const disabled = computed(
     </div>
 
     <button class="btn main" :class="primaryClass" type="button" :disabled="disabled" @click="primary">
-      <PhPower :size="18" aria-hidden="true" />
+      <Power :size="18" aria-hidden="true" />
       {{ primaryLabel }}
     </button>
 
@@ -144,12 +144,12 @@ const disabled = computed(
     </button>
 
     <p v-if="errorText" class="error" role="alert">
-      <PhWarning :size="16" weight="bold" aria-hidden="true" />
+      <TriangleAlert :size="16" :stroke-width="2.2" aria-hidden="true" />
       <span>{{ errorText }}</span>
     </p>
 
     <div v-if="connection.report.trafficBlocked && state !== 'connected'" class="blocked">
-      <p class="blocked-title"><PhShieldCheck :size="16" aria-hidden="true" /> {{ t('status.blocked') }}</p>
+      <p class="blocked-title"><ShieldCheck :size="16" aria-hidden="true" /> {{ t('status.blocked') }}</p>
       <p class="blocked-hint">{{ t('status.blockedHint') }}</p>
       <button v-if="state === 'error'" class="btn btn-quiet link" type="button" @click="connection.disconnect()">
         {{ t('status.unblock') }}

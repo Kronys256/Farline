@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhArrowSquareOut, PhEye, PhEyeSlash, PhWarning } from '@phosphor-icons/vue';
+import { ExternalLink, Eye, EyeOff, TriangleAlert } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBackend } from '@/backend/instance';
@@ -33,7 +33,7 @@ function submit() {
             <p>{{ t('onboarding.step1') }}</p>
             <button class="btn" type="button" @click="useBackend().openTokenPage()">
               {{ t('onboarding.step1Button') }}
-              <PhArrowSquareOut :size="16" aria-hidden="true" />
+              <ExternalLink :size="16" aria-hidden="true" />
             </button>
           </div>
         </li>
@@ -65,12 +65,12 @@ function submit() {
                 :title="reveal ? t('onboarding.hide') : t('onboarding.show')"
                 @click="reveal = !reveal"
               >
-                <PhEyeSlash v-if="reveal" :size="16" />
-                <PhEye v-else :size="16" />
+                <EyeOff v-if="reveal" :size="16" />
+                <Eye v-else :size="16" />
               </button>
             </div>
             <p v-if="session.signInError" id="token-error" class="error" role="alert">
-              <PhWarning :size="16" weight="bold" aria-hidden="true" />
+              <TriangleAlert :size="16" :stroke-width="2.2" aria-hidden="true" />
               {{ t(`error.${session.signInError.code}`, { app }) }}
             </p>
             <button class="btn btn-primary submit" type="submit" :disabled="!canSubmit">

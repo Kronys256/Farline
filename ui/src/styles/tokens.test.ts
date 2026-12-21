@@ -59,8 +59,6 @@ const GRAPHICS: [string, string][] = [
   ['balise', 'land'],
   ['carmine', 'water'],
   ['ink', 'water'],
-  ['city', 'land'], // city marks
-  ['city', 'water'],
   ['coast', 'water'],
 ];
 
@@ -84,5 +82,11 @@ describe.each(THEMES)('%s theme', (_, vars) => {
 
   it.each(GRAPHICS)('mark %s on %s reaches 3:1', (fg, bg) => {
     expect(contrast(vars[fg] as string, vars[bg] as string)).toBeGreaterThanOrEqual(3);
+  });
+
+  // A city mark is its fill, or else its edge where the fill is too faint.
+  it.each(['land', 'water'])('city marks stand out on %s', (bg) => {
+    const best = Math.max(contrast(vars.city as string, vars[bg] as string), contrast(vars['city-edge'] as string, vars[bg] as string));
+    expect(best).toBeGreaterThanOrEqual(3);
   });
 });

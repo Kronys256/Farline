@@ -61,12 +61,13 @@
   --ink-2: #6f6158;
   --rule: #eaded4;
   --rule-2: #dac8b9;
-  --water: #e4e1d6;
+  --water: #f0e1d6;
   --land: #fcf4ed;
   --coast: #5a4b43;
   --border: #baa99c;
-  --graticule: #cfcabf;
-  --city: #366a41;
+  --graticule: #d9cabf;
+  --city: #a6623f;
+  --city-edge: #f7eee6;
   --balise: #a6623f;
   --on-balise: #ffffff;
   --balise-text: #9a5c3c;
@@ -95,12 +96,13 @@
   --ink-2: #b09d90;
   --rule: #382c24;
   --rule-2: #4a3b31;
-  --water: #191914;
-  --land: #2f251f;
+  --water: #1d1410;
+  --land: #2d221b;
   --coast: #d3c2b4;
   --border: #69584e;
-  --graticule: #34312a;
-  --city: #8cc497;
+  --graticule: #372d27;
+  --city: #c9764f;
+  --city-edge: #1c1612;
   --balise: #c9764f;
   --on-balise: #1c1612;
   --balise-text: #c9764f;
@@ -128,18 +130,19 @@
   --ink-2: #6a6280;
   --rule: #eee9f8;
   --rule-2: #ded7f0;
-  --water: #f3ece6;
+  --water: #ede8ff;
   --land: #fefdff;
   --coast: #4f4863;
   --border: #bbb4ce;
-  --graticule: #dad3d4;
-  --city: #a87700;
+  --graticule: #d5d0e8;
+  --city: #6d4aff;
+  --city-edge: #fbf9ff;
   --balise: #6d4aff;
   --on-balise: #ffffff;
   --balise-text: #6d4aff;
   --accent-fill: #6d4aff;
   --on-accent: #ffffff;
-  --carmine: #cc2b35;
+  --carmine: #c82a34;
   --on-carmine: #ffffff;
   --ok: #1c8256;
   --focus: #1d1b2a;
@@ -161,12 +164,13 @@
   --ink-2: #a594dc;
   --rule: #2c2552;
   --rule-2: #3e3170;
-  --water: #1a191e;
-  --land: #212142;
+  --water: #161228;
+  --land: #211e40;
   --coast: #d6ccff;
   --border: #5d4f90;
-  --graticule: #332f40;
-  --city: #fff34d;
+  --graticule: #302948;
+  --city: #c084fc;
+  --city-edge: #11112a;
   --balise: #c084fc;
   --on-balise: #11112a;
   --balise-text: #c084fc;
@@ -199,7 +203,8 @@
   --coast: #343a6b;
   --border: #a6abc8;
   --graticule: #c7cbe5;
-  --city: #2338ff;
+  --city: #ffcc00;
+  --city-edge: #9b7c00;
   --balise: #9b7c00;
   --on-balise: #0b0f3a;
   --balise-text: #876c00;
@@ -227,12 +232,13 @@
   --ink-2: #a3a3c2;
   --rule: #1b2150;
   --rule-2: #2c3478;
-  --water: #0b0c1f;
-  --land: #14183d;
+  --water: #090a1f;
+  --land: #111438;
   --coast: #d6d4e6;
   --border: #50558e;
-  --graticule: #26273c;
-  --city: #6f7bff;
+  --graticule: #25263c;
+  --city: #ffcc00;
+  --city-edge: #07081a;
   --balise: #ffcc00;
   --on-balise: #07081a;
   --balise-text: #ffcc00;
@@ -260,12 +266,13 @@
   --ink-2: #526077;
   --rule: #e2e8f0;
   --rule-2: #c7d1de;
-  --water: #ece9e3;
+  --water: #dee6f8;
   --land: #fafcfd;
   --coast: #334155;
   --border: #a4afbf;
-  --graticule: #d0d0d0;
-  --city: #b7791f;
+  --graticule: #c5cee1;
+  --city: #2563eb;
+  --city-edge: #f2f5f9;
   --balise: #2563eb;
   --on-balise: #ffffff;
   --balise-text: #2563eb;
@@ -293,12 +300,13 @@
   --ink-2: #94a3b8;
   --rule: #1d2636;
   --rule-2: #2a3447;
-  --water: #15120d;
-  --land: #1b2233;
+  --water: #0b101a;
+  --land: #151d2b;
   --coast: #cbd5e1;
   --border: #4a5569;
-  --graticule: #2c2c2c;
-  --city: #fbbf24;
+  --graticule: #242a36;
+  --city: #60a5fa;
+  --city-edge: #090b12;
   --balise: #60a5fa;
   --on-balise: #090b12;
   --balise-text: #60a5fa;
@@ -326,12 +334,13 @@
   --ink-2: #5b6a60;
   --rule: #dfe5dc;
   --rule-2: #c6d1c1;
-  --water: #f0eee4;
+  --water: #e6eee8;
   --land: #fdfefd;
   --coast: #44534a;
   --border: #a6b2a4;
-  --graticule: #d5d6cc;
-  --city: #9a7426;
+  --graticule: #cdd6d0;
+  --city: #30764b;
+  --city-edge: #fafbf9;
   --balise: #30764b;
   --on-balise: #ffffff;
   --balise-text: #30764b;
@@ -359,12 +368,13 @@
   --ink-2: #97a593;
   --rule: #2a352d;
   --rule-2: #3c4a40;
-  --water: #181912;
-  --land: #212a24;
+  --water: #121a14;
+  --land: #1d2720;
   --coast: #c4cfc0;
   --border: #576559;
-  --graticule: #2f3229;
-  --city: #d9b45a;
+  --graticule: #2a332b;
+  --city: #6fbf8a;
+  --city-edge: #121714;
   --balise: #6fbf8a;
   --on-balise: #121714;
   --balise-text: #6fbf8a;
@@ -392,12 +402,13 @@
   --ink-2: #61616a;
   --rule: #e7e7ec;
   --rule-2: #d2d2db;
-  --water: #f8eae2;
+  --water: #e9e8f8;
   --land: #fdfdfd;
   --coast: #3f3f46;
   --border: #b0b0b9;
-  --graticule: #ddd1cc;
-  --city: #e8590c;
+  --graticule: #d1d0de;
+  --city: #4f46e5;
+  --city-edge: #fafafa;
   --balise: #4f46e5;
   --on-balise: #ffffff;
   --balise-text: #4f46e5;
@@ -425,12 +436,13 @@
   --ink-2: #a1a1aa;
   --rule: #2e2e34;
   --rule-2: #45454d;
-  --water: #1c1612;
-  --land: #25252a;
+  --water: #16171c;
+  --land: #22232a;
   --coast: #d4d4d8;
   --border: #616169;
-  --graticule: #342f2d;
-  --city: #ffa94d;
+  --graticule: #2f3036;
+  --city: #a5b4fc;
+  --city-edge: #141416;
   --balise: #a5b4fc;
   --on-balise: #141416;
   --balise-text: #a5b4fc;
@@ -464,6 +476,7 @@
   --border: #9e9a8d;
   --graticule: #c7ccc9;
   --city: #1f6f8b;
+  --city-edge: #f5f1e6;
   --balise: #c4501a;
   --on-balise: #ffffff;
   --balise-text: #ba4c18;
@@ -492,11 +505,12 @@
   --rule: #2b3644;
   --rule-2: #435163;
   --water: #151e28;
-  --land: #253242;
+  --land: #222f3d;
   --coast: #c4cad3;
   --border: #606c7c;
   --graticule: #2f3842;
   --city: #6bb3cf;
+  --city-edge: #18212c;
   --balise: #f0893c;
   --on-balise: #18212c;
   --balise-text: #f0893c;
@@ -514,12 +528,17 @@
 }
 
 
-/* Rainbow: the state word and the main button in the colours of the spectrum. */
+/* Rainbow, as in Lasso: titles, the state card, the main button and the
+   switches in the colours of the spectrum; on the chart, each city takes one
+   of them and the course runs through them all.
+   --spectrum lists the stops the chart reads. */
 [data-palette='arcenciel'] {
+  --spectrum: #e03131 #e8590c #c88a00 #2f9e44 #1c7ed6 #4c6ef5 #9c36b5;
   --rainbow: linear-gradient(90deg, #e03131, #e8590c, #c88a00, #2f9e44, #1c7ed6, #4c6ef5, #9c36b5);
   --rainbow-soft: linear-gradient(90deg, #ffa8a8, #ffc078, #ffe066, #8ce99a, #74c0fc, #b197fc);
 }
 
 [data-palette='arcenciel'][data-theme='dark'] {
+  --spectrum: #ff8787 #ffa94d #ffd43b #69db7c #74c0fc #91a7ff #da77f2;
   --rainbow: linear-gradient(90deg, #ff8787, #ffa94d, #ffd43b, #69db7c, #74c0fc, #91a7ff, #da77f2);
 }

@@ -85,24 +85,94 @@ pub trait ServerDirectory: Send + Sync + 'static {
 /// keep someone waiting on a server switch.
 const LOOKUP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(8);
 
-impl ServerDirectory for ApiClient {
+/// The NordVPN API, through a new client for every lookup.
+///
+/// The service resolves names itself (see app-core's in-process-dns), and a
+/// resolver reads the system's DNS servers once, when first used. Kept for the
+/// life of the service, it would still query the DNS servers of the physical
+/// adapter once a tunnel is up, which WireGuard's kill switch blocks for this
+/// process: lookups then hang as soon as the cached address expires. A new
+/// client reads the DNS servers in force at that moment (the tunnel's).
+#[derive(Debug, Default)]
+pub struct NordDirectory;
+
+impl ServerDirectory for NordDirectory {
     /// One retry after a network failure: during a switch the route to the
     /// API changes with the exit server, and a first attempt may fail.
     async fn lookup(&self, id: u64) -> Result<Option<Server>, ApiError> {
-        let attempt =
-            async || match tokio::time::timeout(LOOKUP_TIMEOUT, self.server_by_id(id)).await {
-                Ok(result) => result,
-                Err(_) => Err(ApiError::Http {
-                    endpoint: "servers",
-                    status: 504,
-                }),
+        diagnose_dns().await;
+        let mut attempt = 1;
+        loop {
+            let started = std::time::Instant::now();
+            let result = match ApiClient::new() {
+                Ok(api) => match tokio::time::timeout(LOOKUP_TIMEOUT, api.server_by_id(id)).await {
+                    Ok(result) => result,
+                    Err(_) => Err(ApiError::Http {
+                        endpoint: "servers",
+                        status: 504,
+                    }),
+                },
+                Err(e) => Err(e),
             };
-        match attempt().await {
-            Err(ApiError::Network { .. } | ApiError::Http { status: 504, .. }) => {
-                tokio::time::sleep(std::time::Duration::from_millis(400)).await;
-                attempt().await
+            let elapsed_ms = started.elapsed().as_millis();
+            match &result {
+                Ok(found) => tracing::info!(
+                    id,
+                    attempt,
+                    elapsed_ms,
+                    found = found.is_some(),
+                    "server lookup done"
+                ),
+                Err(error) => {
+                    tracing::warn!(id, attempt, elapsed_ms, %error, "server lookup attempt failed");
+                }
             }
-            other => other,
+            match result {
+                Err(ApiError::Network { .. } | ApiError::Http { status: 504, .. })
+                    if attempt == 1 =>
+                {
+                    attempt += 1;
+                    tokio::time::sleep(std::time::Duration::from_millis(400)).await;
+                }
+                other => return other,
+            }
         }
+    }
+}
+
+/// Logs which DNS servers a fresh resolver sees and how long resolving the API
+/// takes with them: the first thing to read when a lookup fails.
+async fn diagnose_dns() {
+    let started = std::time::Instant::now();
+    let resolver = match hickory_resolver::Resolver::builder_tokio()
+        .and_then(hickory_resolver::ResolverBuilder::build)
+    {
+        Ok(r) => r,
+        Err(error) => {
+            tracing::warn!(%error, "dns diagnosis: cannot read the system DNS configuration");
+            return;
+        }
+    };
+    let servers: Vec<String> = hickory_resolver::system_conf::read_system_conf()
+        .map(|(config, _)| {
+            config
+                .name_servers()
+                .iter()
+                .map(|ns| ns.ip.to_string())
+                .collect()
+        })
+        .unwrap_or_default();
+    let host = app_core::api::DEFAULT_BASE_URL.trim_start_matches("https://");
+    match tokio::time::timeout(std::time::Duration::from_secs(5), resolver.lookup_ip(host)).await {
+        Ok(Ok(ips)) => tracing::info!(
+            ?servers,
+            elapsed_ms = started.elapsed().as_millis(),
+            addresses = ?ips.iter().collect::<Vec<_>>(),
+            "dns diagnosis: api resolved"
+        ),
+        Ok(Err(error)) => {
+            tracing::warn!(?servers, elapsed_ms = started.elapsed().as_millis(), %error, "dns diagnosis: api not resolved");
+        }
+        Err(_) => tracing::warn!(?servers, "dns diagnosis: no answer within 5 s"),
     }
 }

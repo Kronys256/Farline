@@ -180,6 +180,7 @@ dependencies = [
  "app-brand",
  "app-core",
  "app-ipc",
+ "hickory-resolver",
  "serde",
  "serde_json",
  "thiserror 2.0.21",

@@ -12,7 +12,7 @@ import { zoom as d3zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior, type
 import { PhGlobeHemisphereWest, PhMinus, PhPlus } from '@phosphor-icons/vue';
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { CityEntry, CountryEntry } from '@/backend';
+import type { CityEntry, CountryEntry, PlaceKey } from '@/backend';
 import { countryAnchors, createChart, loadDetailedOutlines, niceScale, routePoints, type Chart, type Outlines } from '@/lib/chart';
 import { formatCoordinates, formatKm } from '@/lib/format';
 import { useCatalog } from '@/stores/catalog';
@@ -533,13 +533,26 @@ let downAt: [number, number] | undefined;
 function onPointerDown(e: PointerEvent) {
   downAt = [e.clientX, e.clientY];
 }
+function cityAt(e: MouseEvent): Mark | undefined {
+  const rect = canvas.value?.getBoundingClientRect();
+  return rect ? hit(e.clientX - rect.left, e.clientY - rect.top) : undefined;
+}
+
 function onClick(e: MouseEvent) {
   // Ignore the click that ends a drag.
   if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
-  const rect = canvas.value?.getBoundingClientRect();
-  if (!rect) return;
-  const m = hit(e.clientX - rect.left, e.clientY - rect.top);
+  const m = cityAt(e);
   if (m) ui.select(`city:${m.city.id}`, false);
+}
+
+/** Double click on a city while connected: move there, like « Passer par ». */
+function onDoubleClick(e: MouseEvent) {
+  const m = cityAt(e);
+  if (!m || connection.state !== 'connected' || connection.busy) return;
+  if (m.city.id === connection.destination?.place?.city?.id) return;
+  const key: PlaceKey = `city:${m.city.id}`;
+  ui.select(key, false);
+  void connection.connect(key);
 }
 
 function zoomBy(factor: number) {
@@ -611,6 +624,11 @@ onMounted(async () => {
   if (canvas.value) {
     behavior = d3zoom<HTMLCanvasElement, unknown>()
       .scaleExtent([1, 40])
+      // d3's own rule, plus: a double click on a city is ours (see onDoubleClick).
+      .filter((e: MouseEvent | WheelEvent) => {
+        if ((e.ctrlKey && e.type !== 'wheel') || e.button) return false;
+        return e.type !== 'dblclick' || !cityAt(e);
+      })
       .on('zoom', (e: D3ZoomEvent<HTMLCanvasElement, unknown>) => {
         view = e.transform;
         if (view.k >= DETAIL_ZOOM && !detailed && !detailedLoading && chart) {
@@ -683,6 +701,7 @@ const ariaLabel = computed(() => {
       @pointerleave="onPointerLeave"
       @pointerdown="onPointerDown"
       @click="onClick"
+    @dblclick="onDoubleClick"
     />
 
     <div class="controls" role="group" :aria-label="t('map.label')">

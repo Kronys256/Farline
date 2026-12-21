@@ -4,7 +4,7 @@ use std::ffi::OsString;
 use std::sync::Arc;
 use std::time::Duration;
 
-use app_core::ApiClient;
+use crate::backend::NordDirectory;
 use tokio::sync::oneshot;
 use tracing::{error, info};
 use tracing_subscriber::EnvFilter;
@@ -46,10 +46,9 @@ fn init_logging(console: bool) -> Option<tracing_appender::non_blocking::WorkerG
 /// Runs the manager until `shutdown` resolves.
 pub async fn run_manager(shutdown: impl std::future::Future<Output = ()>) -> Result<(), String> {
     ensure_directories().map_err(|e| format!("data directories: {e}"))?;
-    let api = ApiClient::new().map_err(|e| e.to_string())?;
     let manager = Manager::new(
         Arc::new(WindowsBackend::default()),
-        api,
+        NordDirectory,
         Timeouts::default(),
     );
     manager.init().await;

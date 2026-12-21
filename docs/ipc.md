@@ -140,7 +140,7 @@ recent request wins.
    - the official app must not be connected.
 2. **Verification**: the service asks the NordVPN API for `serverId` over HTTPS. The server's `station` must equal `endpoint`, its `wireguard_udp` public key must equal `peerPublicKey`, and it must be online. A local process can therefore steer the tunnel only to a genuine NordVPN server, never to an arbitrary endpoint.
 3. **Configuration**: the service writes the WireGuard configuration itself:
-   - address `10.5.0.2/32`, port 51820, keepalive 25;
+   - address `10.5.0.2/16` (as in Nord Account's own WireGuard configuration), port 51820, keepalive 25;
    - routes `0.0.0.0/0, ::/0` with the kill switch, or `0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1` without it;
    - the file is encrypted with DPAPI as SYSTEM into `%ProgramData%\Farline\tunnels\farline0.conf.dpapi`, a directory only SYSTEM and Administrators can open.
 4. **Tunnel**: the service creates and starts `WireGuardTunnel$farline0` (`farline-service.exe /service <conf>`, hosted by `tunnel.dll`).

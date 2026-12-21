@@ -17,7 +17,9 @@ use crate::secret::Secret;
 pub const WIREGUARD_PORT: u16 = 51820;
 /// Interface address used by NordLynx for every client.
 pub const NORDLYNX_ADDRESS: Ipv4Addr = Ipv4Addr::new(10, 5, 0, 2);
-pub const NORDLYNX_PREFIX: u8 = 32;
+/// Prefix length of [`NORDLYNX_ADDRESS`], as in the configuration Nord Account
+/// generates for manual setups (`Address = 10.5.0.2/16`).
+pub const NORDLYNX_PREFIX: u8 = 16;
 /// NordVPN DNS servers.
 pub const NORD_DNS: [Ipv4Addr; 2] = [
     Ipv4Addr::new(103, 86, 96, 100),
@@ -172,7 +174,7 @@ mod tests {
     fn renders_expected_config() {
         let rendered = spec().render().unwrap();
         let expected = format!(
-            "[Interface]\nPrivateKey = {FAKE_PRIV}\nAddress = 10.5.0.2/32\nDNS = 103.86.96.100, 103.86.99.100\n\n\
+            "[Interface]\nPrivateKey = {FAKE_PRIV}\nAddress = 10.5.0.2/16\nDNS = 103.86.96.100, 103.86.99.100\n\n\
              [Peer]\nPublicKey = {SERVER_PUB}\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = 187.13.199.173:51820\nPersistentKeepalive = 25\n"
         );
         assert_eq!(rendered.expose(), &expected);

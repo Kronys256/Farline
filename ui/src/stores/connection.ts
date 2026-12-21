@@ -65,6 +65,7 @@ export const useConnection = defineStore('connection', () => {
   });
 
   function onState(next: StatusReport) {
+    serviceError.value = null;
     const previous = report.value.state;
     report.value = next;
     if (next.state !== previous && (next.state === 'connected' || next.state === 'disconnected')) {
@@ -116,10 +117,18 @@ export const useConnection = defineStore('connection', () => {
     clock ??= setInterval(() => (now.value = Date.now()), 1000);
     home.value ??= useSettings().settings.lastHome ?? undefined;
     const backend = useBackend();
+    // Subscribe first: the stream reports the service coming back later on.
+    try {
+      unsubscribe ??= await backend.subscribe({
+        onState,
+        onStats,
+        onService: (e) => (serviceError.value = e),
+      });
+    } catch (e) {
+      serviceError.value = asError(e);
+    }
     try {
       onState(await backend.status());
-      unsubscribe ??= await backend.subscribe({ onState, onStats });
-      serviceError.value = null;
     } catch (e) {
       serviceError.value = asError(e);
     }

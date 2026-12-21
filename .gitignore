@@ -52,3 +52,6 @@ Thumbs.db
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+
+# Tauri generated schemas
+/src-tauri/gen/

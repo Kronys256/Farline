@@ -12,7 +12,10 @@ import {
   type TunnelStats,
 } from './types';
 
-type StreamEvent = { kind: 'state'; value: StatusReport } | { kind: 'stats'; value: TunnelStats };
+type StreamEvent =
+  | { kind: 'state'; value: StatusReport }
+  | { kind: 'stats'; value: TunnelStats }
+  | { kind: 'service'; value: AppError };
 
 async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   try {
@@ -39,7 +42,8 @@ export function createTauriBackend(): Backend {
       const channel = new Channel<StreamEvent>();
       channel.onmessage = (event) => {
         if (event.kind === 'state') handlers.onState(event.value);
-        else handlers.onStats(event.value);
+        else if (event.kind === 'stats') handlers.onStats(event.value);
+        else handlers.onService?.(event.value);
       };
       const id = await call<number>('subscribe', { channel });
       return () => {

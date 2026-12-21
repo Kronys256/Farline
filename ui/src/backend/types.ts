@@ -173,6 +173,8 @@ export const defaultSettings = (): Settings => ({
 export interface Subscription {
   onState(report: StatusReport): void;
   onStats(stats: TunnelStats): void;
+  /** The service stopped answering; the next onState means it is back. */
+  onService?(error: AppError): void;
 }
 
 export type Unsubscribe = () => void;

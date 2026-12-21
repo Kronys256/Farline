@@ -2,7 +2,7 @@
 
 use std::net::Ipv4Addr;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::api::raw::{RawCountry, RawInsights, RawServer};
 use crate::key::WgKey;
@@ -70,7 +70,7 @@ impl Country {
 }
 
 /// A server usable with WireGuard (NordLynx).
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Server {
     pub id: u64,

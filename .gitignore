@@ -1,0 +1,50 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / front-end
+node_modules/
+/ui/dist/
+/dist/
+*.tsbuildinfo
+.vite/
+/playwright-report/
+/test-results/
+
+# Tauri generated
+/src-tauri/gen/
+/src-tauri/binaries/
+
+# Third-party binaries are fetched or built, never committed
+/third_party/out/
+/third_party/.cache/
+
+# Secrets and tunnel configurations: never commit
+.env
+.env.*
+!.env.example
+*.conf
+*.conf.dpapi
+*.pem
+*.key
+*.pfx
+
+# Raw API captures (may contain secrets) - only sanitized fixtures are committed
+/tests/fixtures/raw/
+
+# Logs
+*.log
+logs/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local assistant tooling
+.claude/
+CLAUDE.md
+CLAUDE.local.md

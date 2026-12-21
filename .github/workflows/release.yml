@@ -45,6 +45,10 @@ jobs:
         shell: pwsh
         run: ./scripts/build-wireguard-deps.ps1
 
+      # Building the app checks that the files the installer ships exist.
+      - name: Service
+        run: cargo build --release -p app-service --locked
+
       - name: Tests
         run: cargo test --workspace --locked
 

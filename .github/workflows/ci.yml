@@ -29,6 +29,17 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
+      # Building the app checks that the files the installer ships exist. The
+      # checks here build neither the service in release nor WireGuard: empty
+      # stand-ins are enough (the release workflow builds the real ones).
+      - name: Installer files (stand-ins)
+        shell: pwsh
+        run: |
+          foreach ($f in 'target/release/farline-service.exe', 'third_party/out/amd64/tunnel.dll',
+                         'third_party/out/amd64/wireguard.dll', 'third_party/out/amd64/wireguard-nt-LICENSE.txt') {
+            if (-not (Test-Path $f)) { New-Item -ItemType File -Force $f | Out-Null }
+          }
+
       - name: Rust format
         run: cargo fmt --all --check
       - name: Clippy

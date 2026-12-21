@@ -62,9 +62,11 @@ error. Read buffers are zeroized because `connect` frames carry a private key.
   "endpoint": "187.13.199.173",
   "peerPublicKey": "fBDBNyQwzgoMplxv42RcI9apIEhUNpFEZ13JPDL4WQQ=",
   "privateKey": "<44 base64 characters>",
-  "options": {"killSwitch": true, "dns": {"kind": "nord"}}
+  "options": {"killSwitch": true, "dns": {"kind": "nord"}, "allowLan": false}
 }}
 // dns can also be {"kind": "custom", "servers": ["9.9.9.9"]}: 1 or 2 public IPv4 addresses
+// allowLan (optional, false by default): private, link-local and multicast
+// addresses stay reachable outside the tunnel, DNS excepted
 
 {"type": "request", "id": 8, "request": {"command": "disconnect"}}
 {"type": "request", "id": 9, "request": {"command": "status"}}

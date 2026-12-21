@@ -36,6 +36,17 @@ pub enum GuardMode {
     BlockIpv6,
 }
 
+/// What a guard lets through besides its mode.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct GuardExtras {
+    /// Endpoint of the WireGuard server, kept reachable on UDP 51820 while
+    /// blocking, so that the tunnel can handshake.
+    pub peer: Option<std::net::Ipv4Addr>,
+    /// Local network reachable outside the tunnel (private, link-local and
+    /// multicast ranges), DNS excepted.
+    pub lan: bool,
+}
+
 /// Raw counters read from the WireGuard adapter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RawStats {
@@ -51,18 +62,14 @@ pub struct RawStats {
 pub struct PersistedState {
     pub server: ServerInfo,
     pub kill_switch: bool,
+    #[serde(default)]
+    pub allow_lan: bool,
 }
 
 pub trait TunnelBackend: Send + Sync + 'static {
     /// Detects a connected official NordVPN app.
     fn conflict(&self) -> Option<Conflict>;
-    /// `peer`: endpoint of the WireGuard server, kept reachable on UDP 51820
-    /// in [`GuardMode::BlockAll`].
-    fn set_guard(
-        &self,
-        mode: GuardMode,
-        peer: Option<std::net::Ipv4Addr>,
-    ) -> Result<(), BackendError>;
+    fn set_guard(&self, mode: GuardMode, extras: GuardExtras) -> Result<(), BackendError>;
     /// Writes the protected configuration and starts the tunnel service.
     /// Returns once the service reports running (its firewall rules are in place).
     fn start_tunnel(&self, conf: &Secret<String>) -> Result<(), BackendError>;

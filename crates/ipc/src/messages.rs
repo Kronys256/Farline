@@ -51,6 +51,10 @@ pub struct ConnectRequest {
 pub struct ConnectOptions {
     pub kill_switch: bool,
     pub dns: DnsChoice,
+    /// Keep the local network (printers, NAS, casting) reachable outside the
+    /// tunnel. DNS to the local network stays blocked.
+    #[serde(default)]
+    pub allow_lan: bool,
 }
 
 impl Default for ConnectOptions {
@@ -58,6 +62,7 @@ impl Default for ConnectOptions {
         Self {
             kill_switch: true,
             dns: DnsChoice::Nord,
+            allow_lan: false,
         }
     }
 }

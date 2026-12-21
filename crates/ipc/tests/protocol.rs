@@ -19,6 +19,7 @@ fn connect_message() -> ClientMessage {
             options: ConnectOptions {
                 kill_switch: true,
                 dns: DnsChoice::Custom(vec!["9.9.9.9".parse().unwrap()]),
+                allow_lan: true,
             },
         }),
     }

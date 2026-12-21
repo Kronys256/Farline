@@ -10,7 +10,7 @@ use app_core::model::Server;
 use app_core::{ApiError, Secret, WgKey};
 use app_ipc::*;
 use app_service::backend::{
-    BackendError, GuardMode, PersistedState, RawStats, ServerDirectory, TunnelBackend,
+    BackendError, GuardExtras, GuardMode, PersistedState, RawStats, ServerDirectory, TunnelBackend,
 };
 use app_service::manager::{Manager, Timeouts};
 
@@ -28,6 +28,7 @@ struct FakeBackend {
     fail_start: AtomicBool,
     starts: AtomicU32,
     guards: Mutex<Vec<GuardMode>>,
+    lan: Mutex<Vec<bool>>,
     conf: Mutex<Option<String>>,
     state: Mutex<Option<PersistedState>>,
     started_at: Mutex<Option<SystemTime>>,
@@ -45,8 +46,9 @@ impl TunnelBackend for FakeBackend {
             .load(Ordering::SeqCst)
             .then_some(Conflict::OfficialAppConnected)
     }
-    fn set_guard(&self, mode: GuardMode, _peer: Option<Ipv4Addr>) -> Result<(), BackendError> {
+    fn set_guard(&self, mode: GuardMode, extras: GuardExtras) -> Result<(), BackendError> {
         self.guards.lock().unwrap().push(mode);
+        self.lan.lock().unwrap().push(extras.lan);
         Ok(())
     }
     fn start_tunnel(&self, conf: &Secret<String>) -> Result<(), BackendError> {
@@ -135,6 +137,7 @@ fn request(kill_switch: bool) -> ConnectRequest {
         options: ConnectOptions {
             kill_switch,
             dns: DnsChoice::Nord,
+            allow_lan: false,
         },
     }
 }
@@ -173,6 +176,27 @@ async fn wait_for(
         tokio::time::sleep(Duration::from_millis(20)).await;
     }
     panic!("state {state:?} not reached, still {:?}", manager.status());
+}
+
+#[tokio::test]
+async fn local_network_keeps_the_manager_guard_as_kill_switch() {
+    let (backend, manager) = setup(ok_directory());
+    backend.peer_answers.store(true, Ordering::SeqCst);
+    let mut req = request(true);
+    req.options.allow_lan = true;
+
+    manager.connect(req).await.unwrap();
+    let report = wait_for(&manager, TunnelState::Connected).await;
+
+    assert!(report.traffic_blocked);
+    // WireGuard's own blocking is off (no /0 route): the manager's guard,
+    // with the local network let through, is the kill switch.
+    let conf = backend.conf.lock().unwrap().clone().unwrap();
+    assert!(conf.contains("AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1"));
+    let guards = backend.guards.lock().unwrap().clone();
+    assert_eq!(guards, vec![GuardMode::BlockAll, GuardMode::Tunnel]);
+    assert_eq!(*backend.lan.lock().unwrap(), vec![true, true]);
+    assert!(backend.load_state().unwrap().allow_lan);
 }
 
 #[tokio::test]
@@ -414,6 +438,7 @@ async fn init_adopts_running_tunnel_and_resumes_protection() {
     backend.save_state(Some(&PersistedState {
         server: info.clone(),
         kill_switch: true,
+        allow_lan: false,
     }));
     backend.running.store(true, Ordering::SeqCst);
     manager.init().await;
@@ -425,6 +450,7 @@ async fn init_adopts_running_tunnel_and_resumes_protection() {
     backend.save_state(Some(&PersistedState {
         server: info,
         kill_switch: true,
+        allow_lan: false,
     }));
     manager.init().await;
     assert_eq!(manager.status().state, TunnelState::Reconnecting);

@@ -314,6 +314,7 @@ async fn gen_conf(api: &ApiClient, args: GenConfArgs) -> Result<(), BoxError> {
             DnsChoice::Custom(args.dns.clone())
         },
         kill_switch: !args.no_kill_switch,
+        allow_lan: false,
     };
     let rendered = spec.render()?;
     eprintln!(

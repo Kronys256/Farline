@@ -60,6 +60,10 @@ pub struct TunnelSpec {
     /// Windows block all traffic outside the tunnel (see wireguard-windows
     /// `docs/netquirk.md`).
     pub kill_switch: bool,
+    /// Local network reachable outside the tunnel. WireGuard's own blocking
+    /// rules would forbid it, so they are not requested: the manager's
+    /// firewall guard is then the kill switch on its own.
+    pub allow_lan: bool,
 }
 
 impl TunnelSpec {
@@ -81,10 +85,12 @@ impl TunnelSpec {
         }
     }
 
-    /// `AllowedIPs` value. Without the kill switch, the default route is split in
-    /// halves so that WireGuard does not install its blocking firewall rules.
+    /// `AllowedIPs` value. Without the kill switch, or with the local network
+    /// allowed, the default route is split in halves so that WireGuard does not
+    /// install its blocking firewall rules. The local subnets keep their more
+    /// specific on-link routes either way.
     pub fn allowed_ips(&self) -> &'static str {
-        if self.kill_switch {
+        if self.kill_switch && !self.allow_lan {
             "0.0.0.0/0, ::/0"
         } else {
             "0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1"
@@ -167,6 +173,7 @@ mod tests {
             endpoint: Ipv4Addr::new(187, 13, 199, 173),
             dns: DnsChoice::Nord,
             kill_switch: true,
+            allow_lan: false,
         }
     }
 
@@ -191,6 +198,17 @@ mod tests {
                 .contains("AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1\n")
         );
         assert!(!r.expose().contains("/0"));
+    }
+
+    #[test]
+    fn local_network_turns_wireguard_blocking_off() {
+        let mut s = spec();
+        s.allow_lan = true;
+        let r = s.render().unwrap();
+        assert!(r.expose().contains(
+            "AllowedIPs = 0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1
+"
+        ));
     }
 
     #[test]

@@ -18,7 +18,9 @@ use app_ipc::{
 use tokio::sync::broadcast;
 use tracing::{info, warn};
 
-use crate::backend::{GuardMode, PersistedState, RawStats, ServerDirectory, TunnelBackend};
+use crate::backend::{
+    GuardExtras, GuardMode, PersistedState, RawStats, ServerDirectory, TunnelBackend,
+};
 
 #[derive(Debug, Clone, Copy)]
 pub struct Timeouts {
@@ -46,6 +48,7 @@ impl Default for Timeouts {
 struct Inner {
     report: StatusReport,
     kill_switch: bool,
+    allow_lan: bool,
     /// Handshakes before this instant do not count (set at each (re)start).
     handshake_baseline: SystemTime,
     restarts: u32,
@@ -151,6 +154,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
             inner: Mutex::new(Inner {
                 report: StatusReport::disconnected(now_ms()),
                 kill_switch: true,
+                allow_lan: false,
                 handshake_baseline: SystemTime::now(),
                 restarts: 0,
             }),
@@ -210,8 +214,11 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
     /// Applies a firewall guard. While everything is blocked, the endpoint of
     /// the current server stays reachable so that the tunnel can handshake.
     fn guard(&self, mode: GuardMode) {
-        let peer = self.status().server.map(|s| s.endpoint);
-        if let Err(e) = self.0.backend.set_guard(mode, peer) {
+        let extras = GuardExtras {
+            peer: self.status().server.map(|s| s.endpoint),
+            lan: self.inner().allow_lan,
+        };
+        if let Err(e) = self.0.backend.set_guard(mode, extras) {
             warn!(?mode, error = %e, "could not apply firewall guard");
         }
     }
@@ -227,6 +234,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
                 {
                     let mut inner = self.inner();
                     inner.kill_switch = state.kill_switch;
+                    inner.allow_lan = state.allow_lan;
                     inner.handshake_baseline = SystemTime::UNIX_EPOCH;
                 }
                 self.guard(if state.kill_switch {
@@ -246,6 +254,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
                 {
                     let mut inner = self.inner();
                     inner.kill_switch = true;
+                    inner.allow_lan = state.allow_lan;
                     inner.restarts = 0;
                 }
                 self.set_state(|r| {
@@ -294,7 +303,11 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
             previous.state,
             TunnelState::Connected | TunnelState::Reconnecting
         ) || previous.traffic_blocked;
-        let ConnectOptions { kill_switch, dns } = req.options.clone();
+        let ConnectOptions {
+            kill_switch,
+            dns,
+            allow_lan,
+        } = req.options.clone();
 
         self.set_state(|r| {
             r.state = TunnelState::Connecting;
@@ -329,6 +342,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
             endpoint: server.station,
             dns,
             kill_switch,
+            allow_lan,
         };
         let conf = match spec.render() {
             Ok(c) => c,
@@ -344,16 +358,17 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
         self.set_state(|r| r.server = Some(info.clone()));
 
         // Phase B: bring the tunnel up.
-        if kill_switch {
-            self.guard(GuardMode::BlockAll);
-            self.set_state(|r| r.traffic_blocked = true);
-        }
         let baseline = SystemTime::now();
         {
             let mut inner = self.inner();
             inner.kill_switch = kill_switch;
+            inner.allow_lan = allow_lan;
             inner.handshake_baseline = baseline;
             inner.restarts = 0;
+        }
+        if kill_switch {
+            self.guard(GuardMode::BlockAll);
+            self.set_state(|r| r.traffic_blocked = true);
         }
         let started = self
             .blocking(move |b| {
@@ -376,6 +391,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
         let persisted = PersistedState {
             server: info,
             kill_switch,
+            allow_lan,
         };
         self.blocking(move |b| b.save_state(Some(&persisted))).await;
         // The adapter exists once the tunnel service reports running: with the

@@ -103,6 +103,7 @@ pub async fn run(api: &ApiClient, args: SvcArgs) -> Result<(), BoxError> {
                 private_key,
                 options: ConnectOptions {
                     kill_switch: !no_kill_switch,
+                    allow_lan: false,
                     dns: if dns.is_empty() {
                         DnsChoice::Nord
                     } else {

@@ -7,7 +7,9 @@ use app_ipc::Conflict;
 use tracing::{info, warn};
 
 use super::{acl, conflict, dpapi, paths, scm, wfp, wgnt};
-use crate::backend::{BackendError, GuardMode, PersistedState, RawStats, TunnelBackend};
+use crate::backend::{
+    BackendError, GuardExtras, GuardMode, PersistedState, RawStats, TunnelBackend,
+};
 
 #[derive(Debug, Default)]
 pub struct WindowsBackend {
@@ -35,13 +37,9 @@ impl TunnelBackend for WindowsBackend {
         conflict::detect()
     }
 
-    fn set_guard(
-        &self,
-        mode: GuardMode,
-        peer: Option<std::net::Ipv4Addr>,
-    ) -> Result<(), BackendError> {
-        info!(?mode, "firewall guard");
-        self.guard.apply(mode, peer)
+    fn set_guard(&self, mode: GuardMode, extras: GuardExtras) -> Result<(), BackendError> {
+        info!(?mode, lan = extras.lan, "firewall guard");
+        self.guard.apply(mode, extras)
     }
 
     fn start_tunnel(&self, conf: &Secret<String>) -> Result<(), BackendError> {

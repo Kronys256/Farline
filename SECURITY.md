@@ -28,6 +28,7 @@ Out of scope: malware already running as administrator or SYSTEM, and physical a
 
 ## Known limits
 
-- If the manager service itself crashes, its firewall guard is gone until Windows restarts it (a few seconds). WireGuard's own kill switch stays in place as long as the tunnel runs.
+- If the manager service itself crashes, its firewall guard is gone until Windows restarts it (a few seconds). WireGuard's own kill switch stays in place as long as the tunnel runs, except with **local network access** on: WireGuard's rules would block the local network, so they are not used and the service's guard is then the only kill switch.
+- With local network access on, devices of the local network can reach the PC and the PC can reach them (DNS excepted: name lookups outside the tunnel stay blocked). Leave it off on networks you do not trust.
 - There is no blocking at boot before the service starts (no "lockdown mode" yet).
 - The binaries are not code-signed yet.

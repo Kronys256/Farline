@@ -1,0 +1,93 @@
+/*
+ * Every screen in light and dark, saved to e2e/screens/ for review (not
+ * compared pixel by pixel), plus the two flows that matter most.
+ */
+import { expect, test, type Page } from '@playwright/test';
+
+const SCREENS = ['onboarding', 'disconnected', 'connecting', 'connected', 'error', 'conflict', 'service'] as const;
+const THEMES = ['light', 'dark'] as const;
+
+async function open(page: Page, scenario: string, theme: string, locale = 'fr') {
+  await page.goto(`/?scenario=${scenario}&theme=${theme}&locale=${locale}`);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+async function settle(page: Page) {
+  // Map flights last about half a second; reduced motion makes them instant.
+  await page.waitForTimeout(800);
+}
+
+for (const theme of THEMES) {
+  for (const scenario of SCREENS) {
+    test(`${theme} ${scenario}`, async ({ page }) => {
+      await open(page, scenario, theme);
+      if (scenario === 'onboarding') {
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      } else {
+        await expect(page.getByRole('region', { name: 'État de la connexion' })).toBeVisible();
+      }
+      await settle(page);
+      await page.screenshot({ path: `e2e/screens/${theme}-${scenario}.png` });
+    });
+  }
+
+  test(`${theme} settings`, async ({ page }) => {
+    await open(page, 'connected', theme);
+    await page.getByRole('button', { name: 'Réglages' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await settle(page);
+    await page.screenshot({ path: `e2e/screens/${theme}-settings.png` });
+  });
+
+  test(`${theme} search`, async ({ page }) => {
+    await open(page, 'disconnected', theme);
+    await page.getByRole('combobox', { name: 'Chercher un lieu' }).fill('am');
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await settle(page);
+    await page.screenshot({ path: `e2e/screens/${theme}-search.png` });
+  });
+}
+
+test('english connected screen', async ({ page }) => {
+  await open(page, 'connected', 'light', 'en');
+  await expect(page.getByText('Protected')).toBeVisible();
+  await settle(page);
+  await page.screenshot({ path: 'e2e/screens/light-connected-en.png' });
+});
+
+test('search with the keyboard, then connect in two steps', async ({ page }) => {
+  await open(page, 'disconnected', 'light');
+  const search = page.getByRole('combobox', { name: 'Chercher un lieu' });
+  await search.fill('zurich');
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  const status = page.getByRole('region', { name: 'État de la connexion' });
+  await expect(status.getByText('Zurich')).toBeVisible();
+  await status.getByRole('button', { name: 'Se connecter' }).click();
+  await expect(status.getByText('En route')).toBeVisible();
+  await expect(status.getByText('Protégé')).toBeVisible({ timeout: 5000 });
+  await expect(status.getByText('adresse Nord')).toBeVisible();
+  await status.getByRole('button', { name: 'Couper' }).click();
+  await expect(status.getByText('Non protégé')).toBeVisible();
+});
+
+test('onboarding rejects a bad token, then accepts a good one', async ({ page }) => {
+  await open(page, 'onboarding', 'light');
+  const field = page.getByLabel('Jeton d’accès');
+  await field.fill('not-a-token-but-long-enough:');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.getByRole('alert')).toContainText('Nord refuse ce jeton');
+  await field.fill('0123456789abcdef0123456789abcdef');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.getByRole('region', { name: 'État de la connexion' })).toBeVisible();
+});
+
+test('no network request leaves the page', async ({ page }) => {
+  const outside: string[] = [];
+  page.on('request', (r) => {
+    if (!r.url().startsWith('http://localhost:5173')) outside.push(r.url());
+  });
+  await open(page, 'connected', 'light');
+  await settle(page);
+  expect(outside).toEqual([]);
+});

@@ -1,0 +1,58 @@
+/*
+ * Backend over Tauri commands (src-tauri/src/commands.rs). Errors arrive as
+ * `AppError` objects; anything else is wrapped as `internal`.
+ */
+import { Channel, invoke } from '@tauri-apps/api/core';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+import {
+  isAppError,
+  type AppError,
+  type Backend,
+  type StatusReport,
+  type TunnelStats,
+} from './types';
+
+type StreamEvent = { kind: 'state'; value: StatusReport } | { kind: 'stats'; value: TunnelStats };
+
+async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
+  try {
+    return await invoke<T>(command, args);
+  } catch (e) {
+    if (isAppError(e)) throw e;
+    const error: AppError = { code: 'internal', message: String(e) };
+    throw error;
+  }
+}
+
+export function createTauriBackend(): Backend {
+  const win = getCurrentWindow();
+  return {
+    hasToken: () => call('has_token'),
+    signIn: (token) => call('sign_in', { token }),
+    signOut: () => call('sign_out'),
+    catalog: () => call('catalog'),
+    insights: () => call('ip_insights'),
+    connect: (target, options) => call('connect', { target, options }),
+    disconnect: () => call('disconnect'),
+    status: () => call('status'),
+    async subscribe(handlers) {
+      const channel = new Channel<StreamEvent>();
+      channel.onmessage = (event) => {
+        if (event.kind === 'state') handlers.onState(event.value);
+        else handlers.onStats(event.value);
+      };
+      const id = await call<number>('subscribe', { channel });
+      return () => {
+        void call('unsubscribe', { id }).catch(() => {});
+      };
+    },
+    loadSettings: () => call('load_settings'),
+    saveSettings: (settings) => call('save_settings', { settings }),
+    openTokenPage: () => call('open_token_page'),
+    window: {
+      minimize: () => win.minimize(),
+      toggleMaximize: () => win.toggleMaximize(),
+      close: () => win.close(),
+    },
+  };
+}

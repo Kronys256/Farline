@@ -1,0 +1,13 @@
+{
+  "name": "app",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "pnpm --dir ui dev",
+    "dev:mock": "pnpm --dir ui dev:mock",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

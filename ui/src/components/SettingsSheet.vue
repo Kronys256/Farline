@@ -1,0 +1,448 @@
+<script setup lang="ts">
+import { PhX } from '@phosphor-icons/vue';
+import {
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogOverlay,
+  DialogPortal,
+  DialogRoot,
+  DialogTitle,
+  RadioGroupItem,
+  RadioGroupRoot,
+  SwitchRoot,
+  SwitchThumb,
+} from 'reka-ui';
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import type { LocalePreference, ThemePreference } from '@/backend';
+import { parseDnsList } from '@/lib/dns';
+import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
+import { useUi } from '@/stores/ui';
+
+const { t } = useI18n();
+const ui = useUi();
+const store = useSettings();
+const session = useSession();
+const app = __BRAND__.name;
+const version = __VERSION__;
+
+const s = computed(() => store.settings);
+
+const dnsKind = computed({
+  get: () => s.value.dns.kind,
+  set: (kind: 'nord' | 'custom') => {
+    if (kind === 'nord') void store.update({ dns: { kind: 'nord' } });
+    else commitDns();
+  },
+});
+const dnsText = ref(s.value.dns.kind === 'custom' ? s.value.dns.servers.join(', ') : '');
+const dnsError = ref('');
+const customChosen = ref(s.value.dns.kind === 'custom');
+
+watch(dnsKind, (k) => (customChosen.value = k === 'custom'));
+
+function commitDns() {
+  customChosen.value = true;
+  const parsed = parseDnsList(dnsText.value);
+  if (!parsed.ok) {
+    dnsError.value = parsed.invalid ? t('settings.dnsInvalid', { value: parsed.invalid }) : '';
+    return;
+  }
+  dnsError.value = '';
+  void store.update({ dns: { kind: 'custom', servers: parsed.servers } });
+}
+
+const confirmSignOut = ref(false);
+watch(
+  () => ui.settingsOpen,
+  (open) => {
+    if (!open) confirmSignOut.value = false;
+  },
+);
+
+async function signOut() {
+  if (!confirmSignOut.value) {
+    confirmSignOut.value = true;
+    return;
+  }
+  ui.settingsOpen = false;
+  await session.signOut();
+}
+
+const themes: { value: ThemePreference; label: string }[] = [
+  { value: 'system', label: 'settings.themeSystem' },
+  { value: 'light', label: 'settings.themeLight' },
+  { value: 'dark', label: 'settings.themeDark' },
+];
+const locales: { value: LocalePreference; label: string }[] = [
+  { value: 'system', label: 'settings.languageSystem' },
+  { value: 'fr', label: 'Français' },
+  { value: 'en', label: 'English' },
+];
+</script>
+
+<template>
+  <DialogRoot v-model:open="ui.settingsOpen">
+    <DialogPortal>
+      <DialogOverlay class="sheet-overlay" />
+      <DialogContent class="sheet">
+        <header class="sheet-head">
+          <DialogTitle class="sheet-title">{{ t('settings.title') }}</DialogTitle>
+          <DialogClose class="btn btn-quiet btn-icon" :aria-label="t('settings.close')">
+            <PhX :size="16" />
+          </DialogClose>
+        </header>
+        <DialogDescription class="sr-only">{{ t('settings.title') }}</DialogDescription>
+
+        <div class="sheet-body">
+          <section>
+            <h2 class="eyebrow">{{ t('settings.protection') }}</h2>
+
+            <div class="setting">
+              <div class="text">
+                <label for="kill-switch">{{ t('settings.killSwitch') }}</label>
+                <p class="hint">{{ t('settings.killSwitchHint') }}</p>
+              </div>
+              <SwitchRoot
+                id="kill-switch"
+                class="switch"
+                :model-value="s.killSwitch"
+                @update:model-value="(v: boolean) => store.update({ killSwitch: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+
+            <fieldset class="setting stacked">
+              <legend>{{ t('settings.dns') }}</legend>
+              <RadioGroupRoot v-model="dnsKind" class="radios" :aria-label="t('settings.dns')">
+                <label class="radio">
+                  <RadioGroupItem value="nord" class="dot" />
+                  <span>
+                    {{ t('settings.dnsNord') }}
+                    <span class="hint block">{{ t('settings.dnsNordHint') }}</span>
+                  </span>
+                </label>
+                <label class="radio">
+                  <RadioGroupItem value="custom" class="dot" />
+                  <span>
+                    {{ t('settings.dnsCustom') }}
+                    <span class="hint block">{{ t('settings.dnsCustomHint') }}</span>
+                  </span>
+                </label>
+              </RadioGroupRoot>
+              <input
+                v-if="customChosen"
+                v-model="dnsText"
+                class="field mono dns"
+                placeholder="9.9.9.9, 149.112.112.112"
+                :aria-label="t('settings.dnsCustom')"
+                :aria-invalid="!!dnsError"
+                spellcheck="false"
+                @change="commitDns"
+              />
+              <p v-if="dnsError" class="error" role="alert">{{ dnsError }}</p>
+            </fieldset>
+          </section>
+
+          <section>
+            <h2 class="eyebrow">{{ t('settings.app') }}</h2>
+            <div class="setting">
+              <label for="autostart">{{ t('settings.autostart') }}</label>
+              <SwitchRoot
+                id="autostart"
+                class="switch"
+                :model-value="s.autostart"
+                @update:model-value="(v: boolean) => store.update({ autostart: v })"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+
+            <div class="setting">
+              <span id="theme-label">{{ t('settings.theme') }}</span>
+              <RadioGroupRoot
+                class="segments"
+                aria-labelledby="theme-label"
+                orientation="horizontal"
+                :model-value="s.theme"
+                @update:model-value="(v) => store.update({ theme: v as ThemePreference })"
+              >
+                <RadioGroupItem v-for="o in themes" :key="o.value" :value="o.value" class="segment">
+                  {{ t(o.label) }}
+                </RadioGroupItem>
+              </RadioGroupRoot>
+            </div>
+
+            <div class="setting">
+              <span id="locale-label">{{ t('settings.language') }}</span>
+              <RadioGroupRoot
+                class="segments"
+                aria-labelledby="locale-label"
+                orientation="horizontal"
+                :model-value="s.locale"
+                @update:model-value="(v) => store.update({ locale: v as LocalePreference })"
+              >
+                <RadioGroupItem v-for="o in locales" :key="o.value" :value="o.value" class="segment">
+                  {{ o.value === 'system' ? t(o.label) : o.label }}
+                </RadioGroupItem>
+              </RadioGroupRoot>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="eyebrow">{{ t('settings.account') }}</h2>
+            <p class="hint">{{ t('settings.signOutHint') }}</p>
+            <p v-if="confirmSignOut" class="confirm">{{ t('settings.signOutConfirm') }}</p>
+            <button class="btn" :class="{ danger: confirmSignOut }" type="button" @click="signOut">
+              {{ t('settings.signOut') }}
+            </button>
+          </section>
+
+          <section class="about">
+            <h2 class="eyebrow">{{ t('settings.about') }}</h2>
+            <p>
+              <strong>{{ app }}</strong>
+              <span class="num version">{{ t('settings.version', { version }) }}</span>
+            </p>
+            <p class="hint">{{ t('app.unofficial') }}</p>
+            <p class="hint">{{ t('settings.license') }} {{ t('settings.privacy') }}</p>
+          </section>
+        </div>
+      </DialogContent>
+    </DialogPortal>
+  </DialogRoot>
+</template>
+
+<style>
+.sheet-overlay {
+  position: fixed;
+  inset: var(--titlebar-height) 0 0;
+  z-index: 40;
+  background: rgb(15 20 28 / 0.28);
+  animation: fade var(--duration-base) var(--ease-out);
+}
+
+.sheet {
+  position: fixed;
+  top: var(--titlebar-height);
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100vw);
+  border-left: 1px solid var(--rule-2);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  box-shadow: var(--shadow);
+  animation: slide-in var(--duration-base) var(--ease-out);
+}
+
+.sheet:focus {
+  outline: none;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5) var(--space-2);
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow: auto;
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.sheet section {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sheet section:last-child {
+  border-bottom: 0;
+}
+
+.sheet h2 {
+  margin: 0 0 var(--space-3);
+  font-weight: 400;
+}
+
+.sheet .setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+}
+
+.sheet .setting.stacked {
+  display: block;
+}
+
+.sheet legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+.sheet .text label {
+  display: block;
+}
+
+.sheet .hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.sheet .hint.block {
+  display: block;
+  margin-top: 0;
+}
+
+.sheet .switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--ink-2);
+  border-radius: 11px;
+  background: var(--surface);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.sheet .switch[data-state='checked'] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.sheet .thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.sheet .thumb[data-state='checked'] {
+  transform: translateX(18px);
+  background: var(--paper);
+}
+
+.sheet .radios {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sheet .radio {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.sheet .dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  padding: 0;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.sheet .dot[data-state='checked'] {
+  border-color: var(--ink);
+  background: radial-gradient(var(--ink) 0 4px, transparent 4.5px);
+}
+
+.sheet .dns {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.sheet .segments {
+  display: inline-flex;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.sheet .segment {
+  min-height: 30px;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+}
+
+.sheet .segment + .segment {
+  border-left: 1px solid var(--rule-2);
+}
+
+.sheet .segment[data-state='checked'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sheet .confirm {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.sheet .btn.danger {
+  border-color: var(--carmine);
+  background: var(--carmine);
+  color: var(--on-carmine);
+}
+
+.sheet .btn {
+  margin-top: var(--space-3);
+}
+
+.sheet .error {
+  margin: var(--space-2) 0 0;
+  color: var(--carmine);
+  font-size: var(--text-sm);
+}
+
+.sheet .about p {
+  margin: 0 0 var(--space-2);
+}
+
+.sheet .version {
+  margin-left: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+</style>

@@ -164,12 +164,14 @@ function context(p: Place): string | undefined {
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border-top: 1px solid var(--rule);
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .search {
   flex: 1;
   min-width: 0;
+  max-width: 460px;
+  margin-right: auto;
 }
 
 .anchor {
@@ -190,31 +192,29 @@ function context(p: Place): string | undefined {
 }
 
 .tab {
-  gap: var(--space-2);
-  padding: 0 var(--space-3);
+  flex: none;
+  gap: 6px;
+  padding: 0 var(--space-2);
   font-size: var(--text-sm);
   color: var(--ink);
 }
 
 .tab[data-state='open'] {
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .check {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border: 1.5px solid var(--ink-2);
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .p2p[aria-pressed='true'] .check {
-  border-color: var(--ink);
-  background:
-    linear-gradient(var(--ink), var(--ink)) center / 6px 6px no-repeat;
-}
-
-.p2p[aria-pressed='true'] {
-  background: var(--surface);
+  border-color: var(--accent-fill);
+  background: var(--accent-fill)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / 10px no-repeat;
 }
 </style>
 
@@ -228,10 +228,11 @@ function context(p: Place): string | undefined {
   padding: var(--space-1);
   border: 1px solid var(--rule-2);
   border-radius: var(--radius-md);
-  background: var(--paper);
+  background: var(--panel);
   box-shadow: var(--shadow);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
 }
 
 .popover .plain {
@@ -257,15 +258,15 @@ function context(p: Place): string | undefined {
 
 .popover .item[data-highlighted],
 .popover .item:hover {
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .popover .code {
   font-size: var(--text-xs);
   color: var(--ink-2);
   text-align: center;
-  border: 1px solid var(--rule-2);
-  border-radius: 2px;
+  border-radius: 4px;
+  background: var(--panel-3);
   padding: 1px 0;
 }
 
@@ -291,6 +292,5 @@ function context(p: Place): string | undefined {
   padding: var(--space-3);
   font-size: var(--text-sm);
   color: var(--ink-2);
-  font-style: italic;
 }
 </style>

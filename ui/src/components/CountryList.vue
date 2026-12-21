@@ -145,8 +145,12 @@ function pick(row: Row) {
 .countries {
   display: flex;
   flex-direction: column;
-  min-height: 120px;
+  min-height: 140px;
   flex: 1 1 0;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
 }
 
 .head {
@@ -154,23 +158,18 @@ function pick(row: Row) {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule);
+  padding: 0 var(--space-1);
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
   font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
 }
 
 .hint {
   font-size: var(--text-xs);
-  font-style: italic;
   color: var(--ink-2);
 }
 
@@ -213,7 +212,6 @@ function pick(row: Row) {
 .empty {
   padding: var(--space-3) var(--space-2);
   font-size: var(--text-sm);
-  font-style: italic;
   color: var(--ink-2);
 }
 
@@ -221,8 +219,8 @@ function pick(row: Row) {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
-  margin: 0 calc(var(--space-2) * -1);
-  padding: var(--space-1) 0;
+  margin: 0 calc(var(--space-1) * -1);
+  padding: 0;
   overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
@@ -235,7 +233,7 @@ function pick(row: Row) {
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  min-height: 34px;
+  min-height: 32px;
   padding: 0 var(--space-2);
   border: 0;
   border-radius: var(--radius-sm);
@@ -248,11 +246,11 @@ function pick(row: Row) {
 }
 
 .row:hover:not(:disabled) {
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .row:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -296,7 +294,7 @@ function pick(row: Row) {
   height: 7px;
   margin-right: var(--space-2);
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--ink-2);
   vertical-align: 1px;
 }
 

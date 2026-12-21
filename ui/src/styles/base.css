@@ -1,7 +1,8 @@
-@import '@fontsource-variable/source-serif-4/opsz.css';
-@import '@fontsource-variable/source-serif-4/opsz-italic.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+@import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource/young-serif/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/latin-600.css';
 @import './tokens.css';
 
 *,
@@ -20,15 +21,14 @@ body,
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.45;
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* In the Tauri window, Mica shows through the chrome; content areas paint their own paper. */
+/* In the Tauri window, Mica shows through the chrome; content areas paint their own background. */
 html.is-tauri,
 html.is-tauri body {
   background: transparent;
@@ -36,6 +36,7 @@ html.is-tauri body {
 
 body {
   overflow: hidden;
+  font-size: var(--text-md);
   user-select: none;
 }
 
@@ -61,30 +62,30 @@ button:disabled {
 }
 
 ::selection {
-  background: var(--balise);
-  color: var(--on-balise);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 .mono,
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
 }
 
 .num {
   font-variant-numeric: tabular-nums slashed-zero;
 }
 
-.place {
-  font-style: italic;
-}
-
+/* A small section label, in sentence case (Lasso's "Réglages", "Outils"). */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--ink-2);
 }
 
@@ -100,26 +101,36 @@ button:disabled {
   border: 0;
 }
 
+/* A filled panel with a soft edge. */
+.card {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 36px;
-  padding: 0 var(--space-4);
+  min-height: 34px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--rule-2);
   border-radius: var(--radius-sm);
-  background: var(--paper);
+  background: var(--panel-2);
   font-size: var(--text-md);
+  font-weight: 600;
+  white-space: nowrap;
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--surface);
   border-color: var(--ink-2);
+  background: var(--panel-3);
 }
 
 .btn:disabled {
@@ -127,34 +138,37 @@ button:disabled {
 }
 
 .btn-primary {
-  min-height: 44px;
-  border-color: var(--balise);
-  background: var(--balise);
-  color: var(--on-balise);
-  font-weight: 600;
+  min-height: 40px;
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--balise) 88%, var(--ink));
-  border-color: color-mix(in oklab, var(--balise) 88%, var(--ink));
+  border-color: color-mix(in oklab, var(--accent-fill) 88%, var(--ink));
+  background: color-mix(in oklab, var(--accent-fill) 88%, var(--ink));
 }
 
-/* The main action when not protected: ink, so orange keeps meaning "protected". */
-.btn-ink {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+.btn-danger {
+  border-color: var(--carmine);
+  background: var(--carmine);
+  color: var(--on-carmine);
 }
 
-.btn-ink:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--ink) 86%, var(--paper));
-  border-color: color-mix(in oklab, var(--ink) 86%, var(--paper));
+.btn-danger:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--carmine) 88%, var(--ink));
+  background: color-mix(in oklab, var(--carmine) 88%, var(--ink));
 }
 
+/* Text buttons with an icon (Lasso's "Coller", "Vider"). */
 .btn-quiet {
   border-color: transparent;
   background: transparent;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-soft);
 }
 
 .btn-icon {
@@ -165,18 +179,58 @@ button:disabled {
 
 .field {
   width: 100%;
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 var(--space-3);
-  /* ink-2, not a rule colour: a field's edge needs 3:1 (WCAG 1.4.11). */
-  border: 1px solid var(--ink-2);
+  /* ink-2 at half strength still gives a visible edge; the focus ring does the rest. */
+  border: 1px solid var(--rule-2);
   border-radius: var(--radius-sm);
-  background: var(--land);
+  background: var(--panel-2);
   user-select: text;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.field:hover {
+  border-color: var(--ink-2);
+}
+
+.field:focus-visible {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .field::placeholder {
   color: var(--ink-2);
-  font-style: italic;
+}
+
+/* A pill: a short status next to a value. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--panel-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill.ok {
+  color: var(--ok);
+}
+
+.pill.bad {
+  color: var(--carmine);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -190,10 +244,16 @@ button:disabled {
   }
 }
 
-/* Rainbow palette: the state word, once protected, in the colours of the
-   spectrum (more specific than the component's own colour). */
+/* Rainbow palette: the state word once protected and the main button in the
+   colours of the spectrum (more specific than the components' own colours). */
 html[data-palette='arcenciel'] .word.is-connected {
   background: var(--rainbow);
   background-clip: text;
   color: transparent;
+}
+
+html[data-palette='arcenciel'] .btn-primary {
+  border-color: transparent;
+  background: var(--rainbow-soft);
+  color: #18181b;
 }

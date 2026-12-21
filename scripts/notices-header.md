@@ -35,5 +35,5 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 
 - Country outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain), through [world-atlas](https://github.com/topojson/world-atlas) (ISC).
 - Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
-- Fonts: Source Serif 4 (Adobe) and IBM Plex Mono (IBM), under the SIL Open Font License 1.1, through Fontsource.
+- Fonts: Young Serif (The Young Serif Project Authors) and JetBrains Mono (JetBrains), under the SIL Open Font License 1.1, through Fontsource. The interface text uses Segoe UI, which ships with Windows and is not redistributed.
 - Icons: [Phosphor Icons](https://phosphoricons.com/) (MIT).

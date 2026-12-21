@@ -58,7 +58,7 @@ const pt: typeof fr = {
     virtualHint: 'O servidor fica em outro lugar, mas mostra um endereço deste país.',
   },
   place: {
-    search: 'País, cidade ou servidor (fr1282)…',
+    search: 'País, cidade ou servidor…',
     searchLabel: 'Procurar um lugar',
     empty: 'Nenhum lugar corresponde a “{query}”.',
     favorites: 'Favoritos',
@@ -195,6 +195,7 @@ const pt: typeof fr = {
     startMenuShortcut: 'Atalho no menu Iniciar',
     shortcutFailed: 'Não foi possível alterar o atalho.',
     app: 'App',
+    appearance: 'Aparência',
     autostart: 'Iniciar com o Windows',
     theme: 'Tema',
     palette: 'Cores',

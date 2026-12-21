@@ -58,7 +58,7 @@ const es: typeof fr = {
     virtualHint: 'El servidor está en otro lugar, pero muestra una dirección de este país.',
   },
   place: {
-    search: 'País, ciudad o servidor (fr1282)…',
+    search: 'País, ciudad o servidor…',
     searchLabel: 'Buscar un lugar',
     empty: 'Ningún lugar coincide con «{query}».',
     favorites: 'Favoritos',
@@ -195,6 +195,7 @@ const es: typeof fr = {
     startMenuShortcut: 'Acceso directo en el menú Inicio',
     shortcutFailed: 'No se pudo cambiar el acceso directo.',
     app: 'App',
+    appearance: 'Apariencia',
     autostart: 'Iniciar con Windows',
     theme: 'Tema',
     palette: 'Colores',

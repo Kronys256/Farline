@@ -45,9 +45,7 @@ watchEffect(() => {
 
 watchEffect(() => {
   const palette = isPalette(forcedPalette) ? forcedPalette : settings.settings.palette;
-  // The default palette is the plain tokens: no attribute.
-  if (palette === DEFAULT_PALETTE) delete document.documentElement.dataset.palette;
-  else document.documentElement.dataset.palette = palette;
+  document.documentElement.dataset.palette = isPalette(palette) ? palette : DEFAULT_PALETTE;
 });
 
 // The Mica backdrop and the window frame follow the chosen theme, not only Windows'.
@@ -122,7 +120,7 @@ onBeforeUnmount(() => {
   min-height: 0;
   overflow: auto;
   border-left: 1px solid var(--rule);
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .loading {
@@ -130,7 +128,6 @@ onBeforeUnmount(() => {
   place-items: center;
   margin: 0;
   color: var(--ink-2);
-  font-style: italic;
   background: var(--paper);
 }
 

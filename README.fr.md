@@ -32,7 +32,7 @@ L'app officielle NordVPN n'est pas nécessaire. Elle peut rester installée : Fa
 2. Si tu veux, vérifie-le avec le fichier `SHA256SUMS` de la même version :
 
    ```powershell
-   (Get-FileHash .\Farline_1.0.0_x64-setup.exe -Algorithm SHA256).Hash
+   (Get-FileHash .\Farline_0.9.0_x64-setup.exe -Algorithm SHA256).Hash
    ```
 
 3. Lance-le. Les binaires ne sont pas encore signés : Windows SmartScreen peut avertir d'un éditeur inconnu. Choisis **Informations complémentaires**, puis **Exécuter quand même**. Windows demande ensuite les droits administrateur, pour le service.

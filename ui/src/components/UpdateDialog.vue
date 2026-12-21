@@ -92,7 +92,7 @@ const progressText = computed(() => {
         <div class="releases">
           <section v-for="r in releases" :key="r.version" class="release">
             <h3 class="release-head">
-              <span class="num">{{ t('update.version', { version: r.version }) }}</span>
+              <span>{{ t('update.version', { version: r.version }) }}</span>
               <span v-if="releaseDate(r.date)" class="date">{{ releaseDate(r.date) }}</span>
             </h3>
             <template v-for="g in r.groups" :key="g.title">
@@ -165,10 +165,10 @@ const progressText = computed(() => {
   width: min(560px, calc(100vw - 2 * var(--space-5)));
   max-height: calc(100vh - var(--titlebar-height) - 2 * var(--space-5));
   border: 1px solid var(--rule-2);
-  border-radius: var(--radius-md);
-  background: var(--paper);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   box-shadow: var(--shadow);
   transform: translate(-50%, -50%);
 }
@@ -188,8 +188,9 @@ const progressText = computed(() => {
 
 .update .title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .update .sub {
@@ -214,8 +215,9 @@ const progressText = computed(() => {
   justify-content: space-between;
   gap: var(--space-3);
   margin: var(--space-4) 0 var(--space-2);
-  font-size: var(--text-md);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
 }
 
 .update .date {
@@ -226,11 +228,8 @@ const progressText = computed(() => {
 
 .update .group {
   margin: var(--space-3) 0 var(--space-1);
-  font-size: var(--text-xs);
-  font-family: var(--font-mono);
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--ink-2);
 }
 

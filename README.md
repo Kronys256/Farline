@@ -32,7 +32,7 @@ The official NordVPN app is not needed. It can stay installed: Farline only refu
 2. Optionally check it against `SHA256SUMS` from the same release:
 
    ```powershell
-   (Get-FileHash .\Farline_1.0.0_x64-setup.exe -Algorithm SHA256).Hash
+   (Get-FileHash .\Farline_0.9.0_x64-setup.exe -Algorithm SHA256).Hash
    ```
 
 3. Run it. The binaries are not signed yet, so Windows SmartScreen may warn about an unknown publisher: choose **More info**, then **Run anyway**. Windows then asks for administrator rights, for the service.

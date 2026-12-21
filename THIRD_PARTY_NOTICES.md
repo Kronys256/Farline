@@ -41,7 +41,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 
 - Country outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain), through [world-atlas](https://github.com/topojson/world-atlas) (ISC).
 - Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
-- Fonts: Source Serif 4 (Adobe) and IBM Plex Mono (IBM), under the SIL Open Font License 1.1, through Fontsource.
+- Fonts: Young Serif (The Young Serif Project Authors) and JetBrains Mono (JetBrains), under the SIL Open Font License 1.1, through Fontsource. The interface text uses Segoe UI, which ships with Windows and is not redistributed.
 - Icons: [Phosphor Icons](https://phosphoricons.com/) (MIT).
 
 ## Components
@@ -56,8 +56,8 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | @floating-ui/dom (npm package) | 1.8.1 | MIT | https://floating-ui.com |
 | @floating-ui/utils (npm package) | 0.2.13 | MIT | https://floating-ui.com |
 | @floating-ui/vue (npm package) | 2.0.2 | MIT | https://floating-ui.com/docs/vue |
-| @fontsource-variable/source-serif-4 (npm package) | 5.3.2 | OFL-1.1 | https://fontsource.org/fonts/source-serif-4 |
-| @fontsource/ibm-plex-mono (npm package) | 5.3.2 | OFL-1.1 | https://fontsource.org/fonts/ibm-plex-mono |
+| @fontsource/jetbrains-mono (npm package) | 5.3.1 | OFL-1.1 | https://fontsource.org/fonts/jetbrains-mono |
+| @fontsource/young-serif (npm package) | 5.3.1 | OFL-1.1 | https://fontsource.org/fonts/young-serif |
 | @internationalized/date (npm package) | 3.12.4 | Apache-2.0 | https://github.com/adobe/react-spectrum/tree/main#readme |
 | @internationalized/number (npm package) | 3.6.10 | Apache-2.0 | https://github.com/adobe/react-spectrum#readme |
 | @intlify/core-base (npm package) | 11.5.2 | MIT | https://github.com/intlify/vue-i18n/tree/master/packages/core-base#readme |
@@ -576,10 +576,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @fontsource-variable/source-serif-4 5.3.2
+### @fontsource/jetbrains-mono 5.3.1
 
 ```text
-Google Inc.
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -674,10 +674,10 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### @fontsource/ibm-plex-mono 5.3.2
+### @fontsource/young-serif 5.3.1
 
 ```text
-Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
+Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

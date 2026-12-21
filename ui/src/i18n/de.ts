@@ -58,7 +58,7 @@ const de: typeof fr = {
     virtualHint: 'Der Server steht woanders, zeigt aber eine Adresse aus diesem Land.',
   },
   place: {
-    search: 'Land, Stadt oder Server (fr1282)…',
+    search: 'Land, Stadt oder Server…',
     searchLabel: 'Einen Ort suchen',
     empty: 'Kein Ort passt zu „{query}“.',
     favorites: 'Favoriten',
@@ -196,6 +196,7 @@ const de: typeof fr = {
     startMenuShortcut: 'Verknüpfung im Startmenü',
     shortcutFailed: 'Die Verknüpfung konnte nicht geändert werden.',
     app: 'App',
+    appearance: 'Darstellung',
     autostart: 'Mit Windows starten',
     theme: 'Design',
     palette: 'Farben',

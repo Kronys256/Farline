@@ -29,9 +29,11 @@ const message = computed(() => {
   display: flex;
   gap: var(--space-3);
   align-items: flex-start;
+  margin: var(--space-3) var(--space-3) 0;
   padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--rule-2);
-  background: repeating-linear-gradient(135deg, var(--surface) 0 8px, var(--paper) 8px 16px);
+  border: 1px solid color-mix(in srgb, var(--carmine) 35%, var(--rule));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--carmine) 8%, var(--panel));
   font-size: var(--text-sm);
 }
 

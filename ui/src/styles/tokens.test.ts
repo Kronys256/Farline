@@ -39,17 +39,22 @@ const TEXT: [string, string][] = [
   ['ink-2', 'surface'],
   ['ink', 'land'],
   ['ink-2', 'land'],
+  ['ink', 'panel'], // cards
+  ['ink-2', 'panel'],
+  ['ink-2', 'panel-2'], // fields
   ['balise-text', 'paper'],
+  ['balise-text', 'panel'],
   ['carmine', 'paper'],
   ['carmine', 'surface'],
+  ['carmine', 'panel'],
+  ['ok', 'panel'],
   ['on-balise', 'balise'],
+  ['on-accent', 'accent-fill'], // the main button
   ['paper', 'ink'],
   ['on-carmine', 'carmine'],
 ];
 
 const GRAPHICS: [string, string][] = [
-  ['ink-2', 'land'], // field edges, switch and radio outlines
-  ['ink-2', 'paper'],
   ['balise', 'water'], // the course and the destination when connected
   ['balise', 'land'],
   ['carmine', 'water'],
@@ -61,19 +66,15 @@ const GRAPHICS: [string, string][] = [
 
 const PALETTES = [...css.matchAll(/\[data-palette='(\w+)'\]\[data-theme='light'\]/g)].map((m) => m[1] as string);
 
-const THEMES: [string, Record<string, string>][] = [
-  ['light', block(/:root,\s*\[data-theme='light'\]\s*\{/)],
-  ['dark', block(/^\[data-theme='dark'\]\s*\{/m)],
-  ...PALETTES.flatMap((p): [string, Record<string, string>][] =>
-    (['light', 'dark'] as const).map((t) => [
-      `${p} ${t}`,
-      block(new RegExp(`\\[data-palette='${p}'\\]\\[data-theme='${t}'\\]\\s*\\{`)),
-    ]),
-  ),
-];
+const THEMES: [string, Record<string, string>][] = PALETTES.flatMap((p): [string, Record<string, string>][] =>
+  (['light', 'dark'] as const).map((t) => [
+    `${p} ${t}`,
+    block(new RegExp(`\\[data-palette='${p}'\\]\\[data-theme='${t}'\\]\\s*\\{`)),
+  ]),
+);
 
-it('has the six palettes taken from Lasso', () => {
-  expect(PALETTES).toEqual(['clay', 'cosmique', 'arcade', 'controle', 'sauge', 'arcenciel']);
+it('has Clay, the palettes of Lasso and Chart', () => {
+  expect(PALETTES).toEqual(['clay', 'cosmique', 'arcade', 'controle', 'sauge', 'arcenciel', 'releve']);
 });
 
 describe.each(THEMES)('%s theme', (_, vars) => {

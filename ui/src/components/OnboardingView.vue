@@ -21,7 +21,7 @@ function submit() {
 
 <template>
   <main class="onboarding">
-    <div class="column">
+    <div class="column card">
       <p class="eyebrow">{{ t('onboarding.eyebrow') }}</p>
       <h1>{{ t('onboarding.title', { app }) }}</h1>
       <p class="intro">{{ t('onboarding.intro', { app }) }}</p>
@@ -73,7 +73,7 @@ function submit() {
               <PhWarning :size="16" weight="bold" aria-hidden="true" />
               {{ t(`error.${session.signInError.code}`, { app }) }}
             </p>
-            <button class="btn btn-ink submit" type="submit" :disabled="!canSubmit">
+            <button class="btn btn-primary submit" type="submit" :disabled="!canSubmit">
               {{ session.signingIn ? t('onboarding.checking') : t('onboarding.submit') }}
             </button>
           </form>
@@ -96,16 +96,17 @@ function submit() {
 }
 
 .column {
-  width: min(480px, 100%);
+  width: min(500px, 100%);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
 }
 
 h1 {
   margin: var(--space-2) 0 var(--space-3);
-  font-size: 2rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  font-variation-settings: 'opsz' 48;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 .intro {
@@ -139,9 +140,11 @@ h1 {
   place-items: center;
   width: 24px;
   height: 24px;
-  border: 1px solid var(--ink);
   border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--balise-text);
   font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .token label {
@@ -180,7 +183,7 @@ h1 {
 }
 
 .legal {
-  margin: var(--space-6) 0 0;
+  margin: var(--space-5) 0 0;
   font-size: var(--text-xs);
   color: var(--ink-2);
 }

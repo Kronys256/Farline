@@ -56,7 +56,7 @@ export default {
     virtualHint: 'Le serveur est ailleurs mais affiche une adresse de ce pays.',
   },
   place: {
-    search: 'Pays, ville ou serveur (fr1282)…',
+    search: 'Pays, ville ou serveur…',
     searchLabel: 'Chercher un lieu',
     empty: 'Aucun lieu ne correspond à « {query} ».',
     favorites: 'Favoris',
@@ -194,6 +194,7 @@ export default {
     startMenuShortcut: 'Raccourci dans le menu Démarrer',
     shortcutFailed: 'Impossible de modifier le raccourci.',
     app: 'Application',
+    appearance: 'Apparence',
     autostart: 'Lancer au démarrage de Windows',
     theme: 'Thème',
     palette: 'Couleurs',

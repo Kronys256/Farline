@@ -2,9 +2,9 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). The app shows these notes when it offers an update and after it is updated.
 
-## [1.0.0] - 2026-12-21
+## [0.9.0] - 2026-12-21
 
-First release.
+First public release, a preview before 1.0.
 
 > **Unofficial client, not affiliated with Nord Security. NordVPN is a trademark of Nord Security.**
 
@@ -18,7 +18,7 @@ First release.
 - Optional local network access (printers, NAS, casting) while connected, with DNS kept in the tunnel.
 - Nord DNS or custom public resolvers.
 - Hide virtual locations: never offered nor picked.
-- Light, dark or system mode, and seven colour palettes: Chart, Clay, Cosmic, Arcade, Control room, Sage and Rainbow.
+- A look in the spirit of Lasso: light, dark or system mode, and seven colour palettes: Clay (the default), Cosmic, Arcade, Control room, Sage, Rainbow and Chart.
 - English, French, German, Spanish, Italian and Brazilian Portuguese; the Windows display language by default, English otherwise.
 - Tray icon, start with Windows (in the notification area or not), connect when the app starts (quick connect or last place).
 - Windows notifications on connection changes while the window is hidden.

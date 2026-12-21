@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhX } from '@phosphor-icons/vue';
+import { PhMonitor, PhMoon, PhSun, PhX } from '@phosphor-icons/vue';
 import {
   DialogClose,
   DialogContent,
@@ -13,7 +13,7 @@ import {
   SwitchRoot,
   SwitchThumb,
 } from 'reka-ui';
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, ref, watch, type Component } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { LaunchConnection, LocalePreference, ShortcutKind, Shortcuts, ThemePreference } from '@/backend';
 import { useBackend } from '@/backend/instance';
@@ -77,10 +77,10 @@ async function signOut() {
   await session.signOut();
 }
 
-const themes: { value: ThemePreference; label: string }[] = [
-  { value: 'system', label: 'settings.themeSystem' },
-  { value: 'light', label: 'settings.themeLight' },
-  { value: 'dark', label: 'settings.themeDark' },
+const themes: { value: ThemePreference; label: string; icon: Component }[] = [
+  { value: 'system', label: 'settings.themeSystem', icon: PhMonitor },
+  { value: 'light', label: 'settings.themeLight', icon: PhSun },
+  { value: 'dark', label: 'settings.themeDark', icon: PhMoon },
 ];
 // Each language is named in itself, so anyone can find theirs.
 const languages = LANGUAGES;
@@ -138,11 +138,11 @@ watch(
 
         <div class="sheet-body">
           <section>
-            <h2 class="eyebrow">{{ t('settings.protection') }}</h2>
+            <h2 class="section-title">{{ t('settings.protection') }}</h2>
 
             <div class="setting">
               <div class="text">
-                <label for="kill-switch">{{ t('settings.killSwitch') }}</label>
+                <label for="kill-switch" class="label">{{ t('settings.killSwitch') }}</label>
                 <p class="hint">{{ t('settings.killSwitchHint') }}</p>
               </div>
               <SwitchRoot
@@ -157,7 +157,7 @@ watch(
 
             <div class="setting">
               <div class="text">
-                <label for="allow-lan">{{ t('settings.allowLan') }}</label>
+                <label for="allow-lan" class="label">{{ t('settings.allowLan') }}</label>
                 <p class="hint">{{ t('settings.allowLanHint') }}</p>
               </div>
               <SwitchRoot
@@ -171,7 +171,7 @@ watch(
             </div>
 
             <fieldset class="setting stacked">
-              <legend>{{ t('settings.dns') }}</legend>
+              <legend class="label">{{ t('settings.dns') }}</legend>
               <RadioGroupRoot v-model="dnsKind" class="radios" :aria-label="t('settings.dns')">
                 <label class="radio">
                   <RadioGroupItem value="nord" class="dot" />
@@ -205,10 +205,10 @@ watch(
           </section>
 
           <section>
-            <h2 class="eyebrow">{{ t('settings.servers') }}</h2>
+            <h2 class="section-title">{{ t('settings.servers') }}</h2>
             <div class="setting">
               <div class="text">
-                <label for="hide-virtual">{{ t('settings.hideVirtual') }}</label>
+                <label for="hide-virtual" class="label">{{ t('settings.hideVirtual') }}</label>
                 <p class="hint">{{ t('settings.hideVirtualHint') }}</p>
               </div>
               <SwitchRoot
@@ -223,9 +223,9 @@ watch(
           </section>
 
           <section>
-            <h2 class="eyebrow">{{ t('settings.app') }}</h2>
+            <h2 class="section-title">{{ t('settings.app') }}</h2>
             <div class="setting">
-              <label for="autostart">{{ t('settings.autostart') }}</label>
+              <label for="autostart" class="label">{{ t('settings.autostart') }}</label>
               <SwitchRoot
                 id="autostart"
                 class="switch"
@@ -248,7 +248,7 @@ watch(
             </div>
 
             <div class="setting">
-              <label for="launch">{{ t('settings.connectOnLaunch') }}</label>
+              <label for="launch" class="label">{{ t('settings.connectOnLaunch') }}</label>
               <select
                 id="launch"
                 class="field select"
@@ -261,7 +261,7 @@ watch(
 
             <div class="setting">
               <div class="text">
-                <label for="notifications">{{ t('settings.notifications') }}</label>
+                <label for="notifications" class="label">{{ t('settings.notifications') }}</label>
                 <p class="hint">{{ t('settings.notificationsHint') }}</p>
               </div>
               <SwitchRoot
@@ -276,7 +276,7 @@ watch(
 
             <div class="setting">
               <div class="text">
-                <label for="check-updates">{{ t('settings.checkUpdates') }}</label>
+                <label for="check-updates" class="label">{{ t('settings.checkUpdates') }}</label>
                 <p class="hint">{{ t('settings.checkUpdatesHint') }}</p>
               </div>
               <SwitchRoot
@@ -289,7 +289,7 @@ watch(
               </SwitchRoot>
             </div>
             <div class="setting sub">
-              <button class="btn btn-quiet check" type="button" :disabled="updates.checking" @click="updates.check(true)">
+              <button class="btn check" type="button" :disabled="updates.checking" @click="updates.check(true)">
                 {{ updates.checking ? t('settings.checking') : t('settings.checkNow') }}
               </button>
               <span v-if="updates.lastCheck" class="hint" role="status">
@@ -299,7 +299,7 @@ watch(
 
             <template v-if="shortcuts">
               <div class="setting">
-                <label for="desktop-shortcut">{{ t('settings.desktopShortcut') }}</label>
+                <label for="desktop-shortcut" class="label">{{ t('settings.desktopShortcut') }}</label>
                 <SwitchRoot
                   id="desktop-shortcut"
                   class="switch"
@@ -310,7 +310,7 @@ watch(
                 </SwitchRoot>
               </div>
               <div class="setting">
-                <label for="start-menu-shortcut">{{ t('settings.startMenuShortcut') }}</label>
+                <label for="start-menu-shortcut" class="label">{{ t('settings.startMenuShortcut') }}</label>
                 <SwitchRoot
                   id="start-menu-shortcut"
                   class="switch"
@@ -323,23 +323,12 @@ watch(
               <p v-if="shortcutError" class="error" role="alert">{{ t('settings.shortcutFailed') }}</p>
             </template>
 
-            <div class="setting">
-              <span id="theme-label">{{ t('settings.theme') }}</span>
-              <RadioGroupRoot
-                class="segments"
-                aria-labelledby="theme-label"
-                orientation="horizontal"
-                :model-value="s.theme"
-                @update:model-value="(v) => store.update({ theme: v as ThemePreference })"
-              >
-                <RadioGroupItem v-for="o in themes" :key="o.value" :value="o.value" class="segment">
-                  {{ t(o.label) }}
-                </RadioGroupItem>
-              </RadioGroupRoot>
-            </div>
+          </section>
 
+          <section>
+            <h2 class="section-title">{{ t('settings.appearance') }}</h2>
             <div class="setting">
-              <span id="palette-label">{{ t('settings.palette') }}</span>
+              <span id="palette-label" class="label">{{ t('settings.palette') }}</span>
               <RadioGroupRoot
                 class="swatches"
                 aria-labelledby="palette-label"
@@ -360,7 +349,29 @@ watch(
             </div>
 
             <div class="setting">
-              <label for="locale">{{ t('settings.language') }}</label>
+              <span id="theme-label" class="label">{{ t('settings.theme') }}</span>
+              <RadioGroupRoot
+                class="segments"
+                aria-labelledby="theme-label"
+                orientation="horizontal"
+                :model-value="s.theme"
+                @update:model-value="(v) => store.update({ theme: v as ThemePreference })"
+              >
+                <RadioGroupItem
+                  v-for="o in themes"
+                  :key="o.value"
+                  :value="o.value"
+                  class="segment"
+                  :aria-label="t(o.label)"
+                  :title="t(o.label)"
+                >
+                  <component :is="o.icon" :size="16" aria-hidden="true" />
+                </RadioGroupItem>
+              </RadioGroupRoot>
+            </div>
+
+            <div class="setting">
+              <label for="locale" class="label">{{ t('settings.language') }}</label>
               <select
                 id="locale"
                 class="field select"
@@ -374,16 +385,16 @@ watch(
           </section>
 
           <section>
-            <h2 class="eyebrow">{{ t('settings.account') }}</h2>
+            <h2 class="section-title">{{ t('settings.account') }}</h2>
             <p class="hint">{{ t('settings.signOutHint') }}</p>
             <p v-if="confirmSignOut" class="confirm">{{ t('settings.signOutConfirm') }}</p>
-            <button class="btn" :class="{ danger: confirmSignOut }" type="button" @click="signOut">
+            <button class="btn" :class="{ 'btn-danger': confirmSignOut }" type="button" @click="signOut">
               {{ t('settings.signOut') }}
             </button>
           </section>
 
           <section class="about">
-            <h2 class="eyebrow">{{ t('settings.about') }}</h2>
+            <h2 class="section-title">{{ t('settings.about') }}</h2>
             <p>
               <strong>{{ app }}</strong>
               <span class="num version">{{ t('settings.version', { version }) }}</span>
@@ -402,7 +413,7 @@ watch(
   position: fixed;
   inset: var(--titlebar-height) 0 0;
   z-index: 40;
-  background: rgb(15 20 28 / 0.28);
+  background: rgb(10 8 6 / 0.32);
   animation: fade var(--duration-base) var(--ease-out);
 }
 
@@ -414,11 +425,12 @@ watch(
   z-index: 41;
   display: flex;
   flex-direction: column;
-  width: min(400px, 100vw);
-  border-left: 1px solid var(--rule-2);
+  width: min(440px, 100vw);
+  border-left: 1px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
   box-shadow: var(--shadow);
   animation: slide-in var(--duration-base) var(--ease-out);
 }
@@ -449,8 +461,9 @@ watch(
 
 .sheet-title {
   margin: 0;
-  font-size: var(--text-xl);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
 }
 
 .sheet-body {
@@ -460,27 +473,29 @@ watch(
 }
 
 .sheet section {
-  padding: var(--space-4) 0;
+  padding: var(--space-3) 0 var(--space-2);
+}
+
+/* Lasso's section titles: serif, with a line under them. */
+.sheet .section-title {
+  margin: var(--space-2) 0 0;
+  padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--rule);
-}
-
-.sheet section:last-child {
-  border-bottom: 0;
-}
-
-.sheet h2 {
-  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
   font-weight: 400;
 }
 
+/* One row per setting: the name and its explanation, the control on the right. */
 .sheet .setting {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin: 0 0 var(--space-3);
-  padding: 0;
+  margin: 0;
+  padding: var(--space-3) 0;
   border: 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .sheet .setting.stacked {
@@ -489,13 +504,17 @@ watch(
 
 /* Depends on the setting above it. */
 .sheet .setting.sub {
-  margin-top: calc(-1 * var(--space-1));
+  justify-content: flex-start;
   padding-left: var(--space-4);
-  border-left: 1px solid var(--rule-2);
-  font-size: var(--text-sm);
+}
+
+.sheet .label {
+  font-weight: 600;
 }
 
 .sheet legend {
+  float: left;
+  width: 100%;
   margin-bottom: var(--space-2);
   padding: 0;
 }
@@ -505,7 +524,7 @@ watch(
 }
 
 .sheet .hint {
-  margin: var(--space-1) 0 0;
+  margin: 2px 0 0;
   font-size: var(--text-sm);
   color: var(--ink-2);
 }
@@ -515,21 +534,24 @@ watch(
   margin-top: 0;
 }
 
+/* Switch: a pill, the accent when on. */
 .sheet .switch {
   position: relative;
   flex: none;
   width: 40px;
   height: 22px;
   padding: 0;
-  border: 1px solid var(--ink-2);
-  border-radius: 11px;
-  background: var(--surface);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-pill);
+  background: var(--panel-3);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .sheet .switch[data-state='checked'] {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
 }
 
 .sheet .thumb {
@@ -544,18 +566,24 @@ watch(
 
 .sheet .thumb[data-state='checked'] {
   transform: translateX(18px);
-  background: var(--paper);
+  background: var(--on-accent);
+}
+
+html[data-palette='arcenciel'] .sheet .switch[data-state='checked'] {
+  border-color: transparent;
+  background: var(--rainbow);
 }
 
 .sheet .radios {
   display: grid;
-  gap: var(--space-2);
+  clear: both;
 }
 
 .sheet .radio {
   display: flex;
   gap: var(--space-3);
   align-items: flex-start;
+  padding: var(--space-2) 0;
   cursor: pointer;
 }
 
@@ -563,54 +591,54 @@ watch(
   flex: none;
   width: 18px;
   height: 18px;
-  margin-top: 2px;
+  margin-top: 1px;
   padding: 0;
   border: 1.5px solid var(--ink-2);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--panel-2);
 }
 
 .sheet .dot[data-state='checked'] {
-  border-color: var(--ink);
-  background: radial-gradient(var(--ink) 0 4px, transparent 4.5px);
+  border-color: var(--accent-fill);
+  background: radial-gradient(var(--accent-fill) 0 4px, transparent 4.5px);
 }
 
 .sheet .dns {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
 }
 
+/* Segmented control (Lasso's theme picker). */
 .sheet .segments {
   display: inline-flex;
-  border: 1px solid var(--rule-2);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--panel-2);
 }
 
 .sheet .segment {
-  min-height: 30px;
-  padding: 0 var(--space-3);
-  border: 0;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
-  font-size: var(--text-sm);
+  color: var(--ink-2);
 }
 
-.sheet .segment + .segment {
-  border-left: 1px solid var(--rule-2);
+.sheet .segment:hover {
+  color: var(--ink);
 }
 
 .sheet .segment[data-state='checked'] {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.sheet .select {
-  width: auto;
-  min-width: 11rem;
-  min-height: 30px;
-  padding: 0 var(--space-2);
-  font-size: var(--text-sm);
-  cursor: pointer;
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--balise-text);
 }
 
 .sheet .swatches {
@@ -621,8 +649,8 @@ watch(
 }
 
 .sheet .swatch {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 2px solid var(--paper);
   border-radius: 50%;
@@ -639,26 +667,22 @@ watch(
   box-shadow: 0 0 0 2px var(--ink);
 }
 
+.sheet .select {
+  width: auto;
+  min-width: 11rem;
+  cursor: pointer;
+}
+
 .sheet .btn.check {
-  margin-top: 0;
-  min-height: 28px;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  min-height: 30px;
+  font-size: var(--text-sm);
 }
 
 .sheet .confirm {
   margin: var(--space-3) 0 var(--space-2);
-  font-size: var(--text-sm);
 }
 
-.sheet .btn.danger {
-  border-color: var(--carmine);
-  background: var(--carmine);
-  color: var(--on-carmine);
-}
-
-.sheet .btn {
+.sheet section > .btn {
   margin-top: var(--space-3);
 }
 
@@ -669,12 +693,18 @@ watch(
 }
 
 .sheet .about p {
-  margin: 0 0 var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.sheet .about strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
 }
 
 .sheet .version {
   margin-left: var(--space-2);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   color: var(--ink-2);
 }
 </style>

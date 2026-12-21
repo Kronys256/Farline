@@ -18,7 +18,7 @@ const app = __BRAND__.name;
         <circle cx="8" cy="8" r="4.6" />
         <path d="M8 0.5v15M0.5 8h15" />
       </svg>
-      <span data-tauri-drag-region>{{ app }}</span>
+      <span class="name" data-tauri-drag-region>{{ app }}</span>
     </div>
 
     <div class="actions">
@@ -62,15 +62,18 @@ const app = __BRAND__.name;
   align-items: center;
   gap: var(--space-2);
   padding-left: var(--space-3);
-  font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1;
 }
 
 .mark {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.4;
+  stroke: var(--balise-text);
+  stroke-width: 1.6;
 }
 
 .actions {

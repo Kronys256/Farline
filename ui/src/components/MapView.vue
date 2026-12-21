@@ -227,9 +227,12 @@ function cross(c: CanvasRenderingContext2D, x: number, y: number, r: number) {
   c.lineTo(x, y + r);
 }
 
-function label(c: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, size = 12) {
+/** The interface font, for the labels drawn on the chart. */
+const UI_FONT = `'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif`;
+
+function label(c: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, size = 12, weight = 500) {
   if (!colors) return;
-  c.font = `italic ${size}px 'Source Serif 4 Variable', Georgia, serif`;
+  c.font = `${weight} ${size}px ${UI_FONT}`;
   c.lineJoin = 'round';
   c.lineWidth = 3.5;
   c.strokeStyle = colors.paper;
@@ -321,8 +324,8 @@ function draw(now: number) {
     return [sx - r, sy - r, sx + r, sy + r];
   });
   const taken: Box[] = [];
-  c.font = `600 9.5px 'Source Serif 4 Variable', Georgia, serif`;
-  c.letterSpacing = '1.4px';
+  c.font = `600 9.5px ${UI_FONT}`;
+  c.letterSpacing = '1.2px';
   c.textAlign = 'center';
   c.lineJoin = 'round';
   c.globalAlpha = 0.75;
@@ -375,7 +378,7 @@ function draw(now: number) {
   // place keeps its own label and the space around its marker.
   if (view.k >= 2.5) {
     if (place && placeScreen) {
-      c.font = `italic 14px 'Source Serif 4 Variable', Georgia, serif`;
+      c.font = `600 14px ${UI_FONT}`;
       const [px, py] = placeScreen;
       taken.push([px - 16, py - 28, px + 18 + c.measureText(place.name).width, py + 16]);
     }
@@ -383,7 +386,7 @@ function draw(now: number) {
       const [hx, hy] = toScreen(...chart.project(home.longitude, home.latitude));
       taken.push([hx - 6, hy - 6, hx + 6, hy + 6]);
     }
-    c.font = `italic 12px 'Source Serif 4 Variable', Georgia, serif`;
+    c.font = `500 12px ${UI_FONT}`;
     const sorted = [...visible].sort((a, b) => b.m.city.serverCount - a.m.city.serverCount);
     for (const { m, sx, sy } of sorted) {
       if (place && m.city.name === place.name) continue;
@@ -440,7 +443,7 @@ function draw(now: number) {
     const [px, py] = placeScreen;
     const color = state === 'connected' ? pal.balise : state === 'error' ? pal.carmine : pal.ink;
     target(c, px, py, color, true);
-    label(c, place.name, px + 14, py - 12, pal.ink, 14);
+    label(c, place.name, px + 14, py - 12, pal.ink, 14, 600);
   }
 
   if (hovered.value) {
@@ -457,7 +460,7 @@ function draw(now: number) {
       c.lineWidth = 1.5;
       c.strokeStyle = pal.ink;
       c.stroke();
-      label(c, m.city.name, sx + r + 7, sy + r + 12, pal.ink, 13);
+      label(c, m.city.name, sx + r + 7, sy + r + 12, pal.ink, 13, 600);
     }
   }
 
@@ -764,19 +767,22 @@ canvas:active {
   right: var(--space-3);
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--rule-2);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  box-shadow: var(--shadow);
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
 }
 
 .control {
-  border: 0;
-  border-radius: 0;
+  border-color: transparent;
+  background: transparent;
 }
 
-.control + .control {
-  border-top: 1px solid var(--rule);
+.control:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-soft);
 }
 
 .legend {
@@ -789,7 +795,7 @@ canvas:active {
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
   font-size: var(--text-xs);
   color: var(--ink);
   pointer-events: none;

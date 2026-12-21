@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PhShieldCheck, PhStar, PhWarning } from '@phosphor-icons/vue';
+import { PhPower, PhShieldCheck, PhStar, PhWarning } from '@phosphor-icons/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CountryList from '@/components/CountryList.vue';
@@ -90,11 +90,10 @@ const primaryLabel = computed(() => {
   }
 });
 
-const primaryClass = computed(() => {
-  if (state.value === 'connected' || state.value === 'disconnecting') return 'btn-primary';
-  if (state.value === 'disconnected' || state.value === 'error') return 'btn-ink';
-  return '';
-});
+/* The main button is filled when it starts something (connect, try again). */
+const primaryClass = computed(() =>
+  state.value === 'disconnected' || state.value === 'error' ? 'btn-primary' : '',
+);
 
 const disabled = computed(
   () => connection.busy && state.value !== 'connecting' || state.value === 'disconnecting' || !!connection.serviceError || (state.value === 'disconnected' && !!connection.report.conflict),
@@ -103,8 +102,9 @@ const disabled = computed(
 
 <template>
   <section class="status" :aria-label="t('status.label')" :data-state="state">
+    <div class="card state-card">
     <div class="head" aria-live="polite">
-      <p class="word" :class="`is-${state}`">{{ t(`state.${state}`) }}</p>
+      <p class="word display" :class="`is-${state}`">{{ t(`state.${state}`) }}</p>
 
       <p class="where">
         <template v-if="placeTitle">
@@ -135,6 +135,7 @@ const disabled = computed(
     </div>
 
     <button class="btn main" :class="primaryClass" type="button" :disabled="disabled" @click="primary">
+      <PhPower :size="18" aria-hidden="true" />
       {{ primaryLabel }}
     </button>
 
@@ -154,17 +155,20 @@ const disabled = computed(
         {{ t('status.unblock') }}
       </button>
     </div>
+    </div>
 
     <CountryList />
 
-    <dl class="readings">
+    <dl class="card readings">
       <div class="row">
-        <dt>{{ t('status.ip') }}</dt>
-        <dd class="num">
-          <template v-if="insights && !connection.insightsLoading">
-            {{ insights.ip }}
-            <span class="hint" :class="{ exposed: !insights.protected }">{{ insights.protected ? t('status.ipNord') : t('status.ipVisible') }}</span>
-          </template>
+        <dt>
+          {{ t('status.ip') }}
+          <span v-if="insights && !connection.insightsLoading" class="pill" :class="insights.protected ? 'ok' : 'bad'">
+            {{ insights.protected ? t('status.ipNord') : t('status.ipVisible') }}
+          </span>
+        </dt>
+        <dd>
+          <span v-if="insights && !connection.insightsLoading" class="num">{{ insights.ip }}</span>
           <span v-else-if="connection.insightsLoading" class="hint">{{ t('status.ipChecking') }}</span>
           <span v-else class="hint">{{ t('status.ipUnknown') }}</span>
         </dd>
@@ -172,20 +176,20 @@ const disabled = computed(
       <template v-if="state === 'connected'">
         <div class="row">
           <dt>{{ t('status.duration') }}</dt>
-          <dd class="num">{{ formatDuration(connection.elapsedMs) }}</dd>
+          <dd><span class="num">{{ formatDuration(connection.elapsedMs) }}</span></dd>
         </div>
         <div class="row">
           <dt>{{ t('status.down') }}</dt>
-          <dd class="num">
-            <span><span class="arrow" aria-hidden="true">↓</span>{{ formatRate(connection.rates.down, locale) }}</span>
-            <span class="hint">{{ formatBytes(connection.stats?.rxBytes ?? 0, locale) }}</span>
+          <dd>
+            <span class="hint num">{{ formatBytes(connection.stats?.rxBytes ?? 0, locale) }}</span>
+            <span class="num"><span class="arrow" aria-hidden="true">↓</span>{{ formatRate(connection.rates.down, locale) }}</span>
           </dd>
         </div>
         <div class="row">
           <dt>{{ t('status.up') }}</dt>
-          <dd class="num">
-            <span><span class="arrow" aria-hidden="true">↑</span>{{ formatRate(connection.rates.up, locale) }}</span>
-            <span class="hint">{{ formatBytes(connection.stats?.txBytes ?? 0, locale) }}</span>
+          <dd>
+            <span class="hint num">{{ formatBytes(connection.stats?.txBytes ?? 0, locale) }}</span>
+            <span class="num"><span class="arrow" aria-hidden="true">↑</span>{{ formatRate(connection.rates.up, locale) }}</span>
           </dd>
         </div>
       </template>
@@ -199,23 +203,27 @@ const disabled = computed(
   flex-direction: column;
   box-sizing: border-box;
   height: 100%;
-  gap: var(--space-4);
-  padding: var(--space-5);
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.state-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
 }
 
 .head {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 2px;
 }
 
 .word {
   margin: 0;
   font-size: var(--text-state);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  font-variation-settings: 'opsz' 60;
+  line-height: 1.1;
 }
 
 .word.is-connected {
@@ -233,37 +241,35 @@ const disabled = computed(
 }
 
 .where {
-  margin: var(--space-2) 0 0;
-  font-size: var(--text-xl);
-  line-height: 1.2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .towards {
   margin-right: 0.3em;
-  font-size: var(--text-lg);
+  font-weight: 400;
   color: var(--ink-2);
 }
 
 .country {
+  font-weight: 400;
   color: var(--ink-2);
-  font-size: var(--text-lg);
 }
 
 .star {
   width: 28px;
   min-height: 28px;
   margin-left: var(--space-1);
-  vertical-align: -3px;
   color: var(--ink-2);
 }
 
 .star[aria-pressed='true'] {
-  color: var(--ink);
-}
-
-.switch {
-  width: 100%;
-  margin-top: calc(var(--space-2) * -1);
+  color: var(--balise-text);
 }
 
 .meta {
@@ -275,18 +281,26 @@ const disabled = computed(
   color: var(--ink-2);
 }
 
+.meta.num {
+  font-size: var(--text-xs);
+}
+
 .tag {
-  padding: 0 var(--space-1);
-  border: 1px solid var(--rule-2);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-serif);
-  font-style: italic;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--panel-3);
+  font-family: var(--font-ui);
+  font-weight: 600;
 }
 
 .main {
   width: 100%;
-  min-height: 44px;
+  min-height: 42px;
   font-size: var(--text-lg);
+}
+
+.switch {
+  width: 100%;
 }
 
 .error {
@@ -304,9 +318,9 @@ const disabled = computed(
 
 .blocked {
   padding: var(--space-3);
-  border: 1px solid var(--rule-2);
-  border-radius: var(--radius-sm);
-  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--surface) 6px 7px);
+  border: 1px solid color-mix(in srgb, var(--carmine) 35%, var(--rule));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--carmine) 8%, var(--panel));
   font-size: var(--text-sm);
 }
 
@@ -330,42 +344,46 @@ const disabled = computed(
   min-height: 28px;
   margin-top: var(--space-2);
   padding: 0;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.link:hover:not(:disabled) {
+  background: none;
+}
+
+/* Readings: the name on the left (with its status), the value on the right. */
 .readings {
   display: grid;
   gap: var(--space-2);
   margin: 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
+  padding: var(--space-3) var(--space-4);
 }
 
 .row {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  align-items: baseline;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
+  min-height: 24px;
 }
 
 dt {
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
   color: var(--ink-2);
-  font-family: var(--font-mono);
 }
 
-/* Value, then its note: on one line when it fits, otherwise the note goes
-   under the value, aligned with it. */
 dd {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px var(--space-2);
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--text-md);
+  text-align: right;
 }
 
 .hint {
@@ -373,13 +391,8 @@ dd {
   color: var(--ink-2);
 }
 
-.hint.exposed {
-  color: var(--carmine);
-}
-
 .arrow {
-  display: inline-block;
-  width: 1.1em;
+  margin-right: 2px;
   color: var(--ink-2);
 }
 </style>

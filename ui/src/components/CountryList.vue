@@ -176,7 +176,8 @@ function pick(row: Row) {
 
 .filter {
   position: relative;
-  margin-top: var(--space-2);
+  /* Room below for the focus ring (2 px + 2 px offset), so it never runs over the first row. */
+  margin: var(--space-2) 0 var(--space-3);
 }
 
 .lens {

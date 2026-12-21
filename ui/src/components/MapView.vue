@@ -545,11 +545,20 @@ function onClick(e: MouseEvent) {
   if (m) ui.select(`city:${m.city.id}`, false);
 }
 
-/** Double click on a city while connected: move there, like « Passer par ». */
+/**
+ * Double click on a city: connect there when disconnected, or move there when
+ * connected (like « Passer par »). Nothing while a change is under way, the
+ * service is unreachable or the official app holds the connection.
+ */
 function onDoubleClick(e: MouseEvent) {
   const m = cityAt(e);
-  if (!m || connection.state !== 'connected' || connection.busy) return;
-  if (m.city.id === connection.destination?.place?.city?.id) return;
+  if (!m || connection.busy || connection.serviceError) return;
+  const state = connection.state;
+  if (state === 'connected') {
+    if (m.city.id === connection.destination?.place?.city?.id) return;
+  } else if (state !== 'disconnected' || connection.report.conflict) {
+    return;
+  }
   const key: PlaceKey = `city:${m.city.id}`;
   ui.select(key, false);
   void connection.connect(key);

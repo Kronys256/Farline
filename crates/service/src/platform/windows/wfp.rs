@@ -7,6 +7,10 @@
 //!   everything is blocked except loopback, DHCP, this executable (API lookups
 //!   of the manager) and UDP to the WireGuard endpoint of the chosen server
 //!   (the tunnel handshake, sent by a kernel socket of WireGuardNT);
+//! - [`GuardMode::Tunnel`] while connected with the kill switch: the same, plus
+//!   all traffic of the tunnel adapter. WireGuard's own rules apply on top (DNS
+//!   only to the configured servers); if the tunnel process dies, this session
+//!   keeps blocking with no gap;
 //! - [`GuardMode::BlockIpv6`] while connected without kill switch: NordLynx has
 //!   no IPv6, so IPv6 must not leak outside the tunnel.
 //!
@@ -16,23 +20,26 @@
 use std::net::Ipv4Addr;
 use std::sync::Mutex;
 
+use tracing::warn;
 use windows::Win32::Foundation::HANDLE;
+use windows::Win32::NetworkManagement::IpHelper::ConvertInterfaceAliasToLuid;
+use windows::Win32::NetworkManagement::Ndis::NET_LUID_LH;
 use windows::Win32::NetworkManagement::WindowsFilteringPlatform::{
     FWP_ACTION_BLOCK, FWP_ACTION_PERMIT, FWP_ACTION_TYPE, FWP_BYTE_BLOB, FWP_BYTE_BLOB_TYPE,
     FWP_CONDITION_FLAG_IS_LOOPBACK, FWP_CONDITION_VALUE0, FWP_CONDITION_VALUE0_0, FWP_MATCH_EQUAL,
-    FWP_MATCH_FLAGS_ALL_SET, FWP_UINT8, FWP_UINT16, FWP_UINT32, FWP_VALUE0, FWP_VALUE0_0,
-    FWPM_ACTION0, FWPM_ACTION0_0, FWPM_CONDITION_ALE_APP_ID, FWPM_CONDITION_FLAGS,
-    FWPM_CONDITION_IP_LOCAL_PORT, FWPM_CONDITION_IP_PROTOCOL, FWPM_CONDITION_IP_REMOTE_ADDRESS,
-    FWPM_CONDITION_IP_REMOTE_PORT, FWPM_DISPLAY_DATA0, FWPM_FILTER_CONDITION0, FWPM_FILTER0,
-    FWPM_LAYER_ALE_AUTH_CONNECT_V4, FWPM_LAYER_ALE_AUTH_CONNECT_V6,
-    FWPM_LAYER_ALE_AUTH_RECV_ACCEPT_V4, FWPM_LAYER_ALE_AUTH_RECV_ACCEPT_V6,
-    FWPM_SESSION_FLAG_DYNAMIC, FWPM_SESSION0, FWPM_SUBLAYER0, FwpmEngineClose0, FwpmEngineOpen0,
-    FwpmFilterAdd0, FwpmFreeMemory0, FwpmGetAppIdFromFileName0, FwpmSubLayerAdd0,
-    FwpmTransactionAbort0, FwpmTransactionBegin0, FwpmTransactionCommit0,
+    FWP_MATCH_FLAGS_ALL_SET, FWP_UINT8, FWP_UINT16, FWP_UINT32, FWP_UINT64, FWP_VALUE0,
+    FWP_VALUE0_0, FWPM_ACTION0, FWPM_ACTION0_0, FWPM_CONDITION_ALE_APP_ID, FWPM_CONDITION_FLAGS,
+    FWPM_CONDITION_IP_LOCAL_INTERFACE, FWPM_CONDITION_IP_LOCAL_PORT, FWPM_CONDITION_IP_PROTOCOL,
+    FWPM_CONDITION_IP_REMOTE_ADDRESS, FWPM_CONDITION_IP_REMOTE_PORT, FWPM_DISPLAY_DATA0,
+    FWPM_FILTER_CONDITION0, FWPM_FILTER0, FWPM_LAYER_ALE_AUTH_CONNECT_V4,
+    FWPM_LAYER_ALE_AUTH_CONNECT_V6, FWPM_LAYER_ALE_AUTH_RECV_ACCEPT_V4,
+    FWPM_LAYER_ALE_AUTH_RECV_ACCEPT_V6, FWPM_SESSION_FLAG_DYNAMIC, FWPM_SESSION0, FWPM_SUBLAYER0,
+    FwpmEngineClose0, FwpmEngineOpen0, FwpmFilterAdd0, FwpmFreeMemory0, FwpmGetAppIdFromFileName0,
+    FwpmSubLayerAdd0, FwpmTransactionAbort0, FwpmTransactionBegin0, FwpmTransactionCommit0,
 };
-use windows::core::{GUID, PCWSTR, PWSTR};
+use windows::core::{GUID, HSTRING, PCWSTR, PWSTR};
 
-use super::wide;
+use super::{paths, wide};
 use crate::backend::{BackendError, GuardMode};
 
 const RPC_C_AUTHN_WINNT: u32 = 10;
@@ -57,7 +64,15 @@ impl Drop for Session {
 
 #[derive(Default)]
 pub struct Guard {
-    current: Mutex<Option<(GuardMode, Option<Ipv4Addr>, Session)>>,
+    current: Mutex<Option<Applied>>,
+}
+
+/// What the current session enforces.
+struct Applied {
+    mode: GuardMode,
+    peer: Option<Ipv4Addr>,
+    tunnel_luid: Option<u64>,
+    _session: Session,
 }
 
 impl std::fmt::Debug for Guard {
@@ -82,13 +97,19 @@ impl Guard {
             .current
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let peer = if mode == GuardMode::BlockAll {
-            peer
+        let blocking = matches!(mode, GuardMode::BlockAll | GuardMode::Tunnel);
+        let peer = if blocking { peer } else { None };
+        let tunnel_luid = if mode == GuardMode::Tunnel {
+            let luid = tunnel_luid();
+            if luid.is_none() {
+                warn!("tunnel adapter not found: blocking its traffic too");
+            }
+            luid
         } else {
             None
         };
         let unchanged = match current.as_ref() {
-            Some((m, p, _)) => *m == mode && *p == peer,
+            Some(a) => a.mode == mode && a.peer == peer && a.tunnel_luid == tunnel_luid,
             None => mode == GuardMode::Off,
         };
         if unchanged {
@@ -96,12 +117,27 @@ impl Guard {
         }
         let next = match mode {
             GuardMode::Off => None,
-            mode => Some((mode, peer, open_session(mode, peer)?)),
+            mode => Some(Applied {
+                mode,
+                peer,
+                tunnel_luid,
+                _session: open_session(mode, peer, tunnel_luid)?,
+            }),
         };
         // Dropping the previous value closes its session.
         *current = next;
         Ok(())
     }
+}
+
+/// LUID of the tunnel adapter, which changes when the tunnel is restarted.
+fn tunnel_luid() -> Option<u64> {
+    let mut luid = NET_LUID_LH::default();
+    // SAFETY: valid alias string and output pointer.
+    let rc =
+        unsafe { ConvertInterfaceAliasToLuid(&HSTRING::from(paths::TUNNEL_NAME), &raw mut luid) };
+    // SAFETY: `Value` is the whole 64-bit LUID.
+    (rc.is_ok()).then_some(unsafe { luid.Value })
 }
 
 /// Holds the memory that FWPM structures point into while they are added.
@@ -246,12 +282,32 @@ impl Builder {
         )
     }
 
+    fn permit_interface(&self, layer: GUID, luid: u64) -> Result<(), BackendError> {
+        let mut luid = luid;
+        let mut c = [FWPM_FILTER_CONDITION0 {
+            fieldKey: FWPM_CONDITION_IP_LOCAL_INTERFACE,
+            matchType: FWP_MATCH_EQUAL,
+            conditionValue: FWP_CONDITION_VALUE0 {
+                r#type: FWP_UINT64,
+                Anonymous: FWP_CONDITION_VALUE0_0 {
+                    uint64: &raw mut luid,
+                },
+            },
+        }];
+        self.add(layer, FWP_ACTION_PERMIT, 12, &mut c)
+    }
+
     fn block_all(&self, layer: GUID) -> Result<(), BackendError> {
         self.add(layer, FWP_ACTION_BLOCK, 0, &mut [])
     }
 }
 
-fn open_session(mode: GuardMode, peer: Option<Ipv4Addr>) -> Result<Session, BackendError> {
+#[allow(clippy::too_many_lines)]
+fn open_session(
+    mode: GuardMode,
+    peer: Option<Ipv4Addr>,
+    tunnel_luid: Option<u64>,
+) -> Result<Session, BackendError> {
     let session_name = wide("KroVPN guard");
     let session = FWPM_SESSION0 {
         displayData: FWPM_DISPLAY_DATA0 {
@@ -321,7 +377,8 @@ fn open_session(mode: GuardMode, peer: Option<Ipv4Addr>) -> Result<Session, Back
             FWPM_LAYER_ALE_AUTH_CONNECT_V6,
             FWPM_LAYER_ALE_AUTH_RECV_ACCEPT_V6,
         ];
-        if mode == GuardMode::BlockAll {
+        let blocking = matches!(mode, GuardMode::BlockAll | GuardMode::Tunnel);
+        if blocking {
             if let Some(peer) = peer {
                 builder.permit_peer(peer)?;
             }
@@ -329,13 +386,19 @@ fn open_session(mode: GuardMode, peer: Option<Ipv4Addr>) -> Result<Session, Back
                 builder.permit_app(layer)?;
                 builder.permit_loopback(layer)?;
                 builder.permit_dhcp(layer, 68, 67)?;
+                if let Some(luid) = tunnel_luid {
+                    builder.permit_interface(layer, luid)?;
+                }
                 builder.block_all(layer)?;
             }
         }
         for layer in v6 {
-            if mode == GuardMode::BlockAll {
+            if blocking {
                 builder.permit_app(layer)?;
                 builder.permit_dhcp(layer, 546, 547)?;
+                if let Some(luid) = tunnel_luid {
+                    builder.permit_interface(layer, luid)?;
+                }
             }
             builder.permit_loopback(layer)?;
             builder.block_all(layer)?;

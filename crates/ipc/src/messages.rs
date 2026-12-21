@@ -64,7 +64,11 @@ impl Default for ConnectOptions {
 
 /// Messages sent by the service.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(tag = "type", rename_all = "camelCase")]
+#[serde(
+    tag = "type",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
 pub enum ServerMessage {
     HelloAck {
         protocol: u32,
@@ -72,6 +76,8 @@ pub enum ServerMessage {
     },
     Response {
         id: u64,
+        /// `{"ok": ...}` or `{"error": {"code": ..., "message": ...}}`.
+        #[serde(with = "outcome")]
         result: Result<Response, IpcError>,
     },
     Event {
@@ -195,5 +201,43 @@ impl IpcError {
             code,
             message: message.into(),
         }
+    }
+}
+
+/// Serializes `Result` as `{"ok": value}` / `{"error": value}` instead of
+/// serde's default `{"Ok": ...}` / `{"Err": ...}`.
+mod outcome {
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+    use super::{IpcError, Response};
+
+    #[derive(Serialize, Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    enum Outcome<T, E> {
+        Ok(T),
+        Error(E),
+    }
+
+    #[allow(clippy::ref_option, clippy::trivially_copy_pass_by_ref)]
+    pub fn serialize<S: Serializer>(
+        result: &Result<Response, IpcError>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        match result {
+            Ok(v) => Outcome::<&Response, &IpcError>::Ok(v),
+            Err(e) => Outcome::Error(e),
+        }
+        .serialize(serializer)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(
+        deserializer: D,
+    ) -> Result<Result<Response, IpcError>, D::Error> {
+        Ok(
+            match Outcome::<Response, IpcError>::deserialize(deserializer)? {
+                Outcome::Ok(v) => Ok(v),
+                Outcome::Error(e) => Err(e),
+            },
+        )
     }
 }

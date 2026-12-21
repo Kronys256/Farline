@@ -188,9 +188,9 @@ async fn connects_after_handshake_with_kill_switch() {
     let conf = backend.conf.lock().unwrap().clone().unwrap();
     assert!(conf.contains("AllowedIPs = 0.0.0.0/0, ::/0"));
     assert!(conf.contains(&format!("Endpoint = {STATION}:51820")));
-    // Guard while starting, released once WireGuard's own rules are active.
+    // Everything blocked while starting, then only the tunnel let through.
     let guards = backend.guards.lock().unwrap().clone();
-    assert_eq!(guards, vec![GuardMode::BlockAll, GuardMode::Off]);
+    assert_eq!(guards, vec![GuardMode::BlockAll, GuardMode::Tunnel]);
     assert!(backend.load_state().is_some());
 
     let mut seen = Vec::new();
@@ -347,10 +347,10 @@ async fn crashed_tunnel_is_blocked_then_restarted() {
     assert_eq!(backend.last_guard(), Some(GuardMode::BlockAll));
     assert_eq!(backend.starts.load(Ordering::SeqCst), 2);
 
-    // Next tick: fresh handshake, back to connected, guard released.
+    // Next tick: fresh handshake, back to connected through the new adapter.
     manager.tick().await;
     assert_eq!(manager.status().state, TunnelState::Connected);
-    assert_eq!(backend.last_guard(), Some(GuardMode::Off));
+    assert_eq!(backend.last_guard(), Some(GuardMode::Tunnel));
 }
 
 #[tokio::test]
@@ -385,6 +385,7 @@ async fn init_adopts_running_tunnel_and_resumes_protection() {
     backend.running.store(true, Ordering::SeqCst);
     manager.init().await;
     assert_eq!(manager.status().state, TunnelState::Connected);
+    assert_eq!(backend.last_guard(), Some(GuardMode::Tunnel));
 
     // Dead tunnel with kill switch: traffic stays blocked while reconnecting.
     let (backend, manager) = setup(ok_directory());

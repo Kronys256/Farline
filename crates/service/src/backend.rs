@@ -28,6 +28,10 @@ pub enum GuardMode {
     /// Block all traffic except loopback, DHCP/NDP and the service binary
     /// (handshake and API). Used during transitions and after a tunnel crash.
     BlockAll,
+    /// [`GuardMode::BlockAll`], plus everything that goes through the tunnel
+    /// adapter. Kept while connected with the kill switch, so that a crash of
+    /// the tunnel process (whose own rules vanish with it) leaves no gap.
+    Tunnel,
     /// Block IPv6 outside loopback. Used while connected without kill switch.
     BlockIpv6,
 }

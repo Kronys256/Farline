@@ -160,3 +160,35 @@ async fn clean_eof_and_truncated_frame() {
     drop(a);
     assert!(read_frame::<_, ClientMessage>(&mut b).await.is_err());
 }
+
+#[test]
+fn server_messages_use_camel_case_and_ok_error_results() {
+    let ack = serde_json::to_value(ServerMessage::HelloAck {
+        protocol: PROTOCOL_VERSION,
+        service_version: "0.1.0".into(),
+    })
+    .unwrap();
+    assert_eq!(
+        ack,
+        serde_json::json!({"type": "helloAck", "protocol": 1, "serviceVersion": "0.1.0"})
+    );
+    let ok = serde_json::to_value(ServerMessage::Response {
+        id: 3,
+        result: Ok(Response::Accepted),
+    })
+    .unwrap();
+    assert_eq!(
+        ok,
+        serde_json::json!({"type": "response", "id": 3, "result": {"ok": {"kind": "accepted"}}})
+    );
+    let err = ServerMessage::Response {
+        id: 4,
+        result: Err(IpcError::new(ErrorCode::Busy, "busy")),
+    };
+    let json = serde_json::to_value(&err).unwrap();
+    assert_eq!(
+        json,
+        serde_json::json!({"type": "response", "id": 4, "result": {"error": {"code": "busy", "message": "busy"}}})
+    );
+    assert_eq!(serde_json::from_value::<ServerMessage>(json).unwrap(), err);
+}

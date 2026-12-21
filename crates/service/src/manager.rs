@@ -227,7 +227,7 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
                     inner.handshake_baseline = SystemTime::UNIX_EPOCH;
                 }
                 self.guard(if state.kill_switch {
-                    GuardMode::Off
+                    GuardMode::Tunnel
                 } else {
                     GuardMode::BlockIpv6
                 });
@@ -378,10 +378,11 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
             kill_switch,
         };
         self.blocking(move |b| b.save_state(Some(&persisted))).await;
-        // The tunnel service installs its own blocking rules before reporting
-        // running; the manager guard is no longer needed with the kill switch.
+        // The adapter exists once the tunnel service reports running: with the
+        // kill switch, let the tunnel through but keep blocking everything
+        // else, so that a crash of the tunnel process leaves no gap.
         self.guard(if kill_switch {
-            GuardMode::Off
+            GuardMode::Tunnel
         } else {
             GuardMode::BlockIpv6
         });
@@ -501,7 +502,8 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
                 info!("tunnel is back");
                 self.inner().restarts = 0;
                 if kill_switch {
-                    self.guard(GuardMode::Off);
+                    // The restarted adapter may have a new identity.
+                    self.guard(GuardMode::Tunnel);
                 }
                 self.set_state(|r| {
                     r.state = TunnelState::Connected;

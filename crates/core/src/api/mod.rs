@@ -9,6 +9,8 @@ pub mod raw;
 use std::fmt::Write as _;
 use std::time::Duration;
 
+use std::net::{IpAddr, SocketAddr};
+
 use reqwest::StatusCode;
 use serde::de::DeserializeOwned;
 use zeroize::Zeroize;
@@ -130,6 +132,21 @@ impl ApiClient {
 
     /// Uses another base URL (tests point it at a local mock server).
     pub fn with_base_url(base_url: impl Into<String>) -> Result<Self, ApiError> {
+        Self::build(base_url, None)
+    }
+
+    /// Connects to these addresses for `host` instead of resolving it. The
+    /// certificate is still checked against `host`.
+    pub fn with_addresses(host: &str, ips: &[IpAddr]) -> Result<Self, ApiError> {
+        // Port 0: reqwest keeps the one of the URL.
+        let addresses: Vec<SocketAddr> = ips.iter().map(|ip| SocketAddr::new(*ip, 0)).collect();
+        Self::build(DEFAULT_BASE_URL, Some((host, &addresses)))
+    }
+
+    fn build(
+        base_url: impl Into<String>,
+        resolved: Option<(&str, &[SocketAddr])>,
+    ) -> Result<Self, ApiError> {
         let builder = reqwest::Client::builder()
             .user_agent(user_agent())
             .connect_timeout(Duration::from_secs(10))
@@ -141,6 +158,10 @@ impl ApiClient {
             .https_only(true);
         #[cfg(feature = "in-process-dns")]
         let builder = builder.hickory_dns(true);
+        let builder = match resolved {
+            Some((host, addresses)) => builder.resolve_to_addrs(host, addresses),
+            None => builder,
+        };
         let http = builder.build().map_err(|source| ApiError::Network {
             endpoint: "client",
             source,

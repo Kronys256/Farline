@@ -26,6 +26,9 @@ tracing-subscriber.workspace = true
 tracing-appender = "0.2"
 zeroize.workspace = true
 
+[target.'cfg(target_os = "linux")'.dependencies]
+sd-notify = "0.5"
+
 [target.'cfg(windows)'.dependencies]
 windows-service = "0.8"
 windows = { version = "0.101", features = [

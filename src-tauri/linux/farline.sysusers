@@ -1,0 +1,3 @@
+# The group of the daemon, with no member: its firewall rule lets it reach the
+# NordVPN API while everything else is blocked.
+g farline -

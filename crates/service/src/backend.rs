@@ -2,6 +2,7 @@
 //! connection logic is platform independent and testable with fakes.
 
 use std::future::Future;
+use std::net::{Ipv4Addr, Ipv6Addr};
 use std::time::SystemTime;
 
 use app_core::model::Server;
@@ -46,6 +47,23 @@ pub struct GuardExtras {
     /// multicast ranges), DNS excepted.
     pub lan: bool,
 }
+
+/// The local network: private (RFC 1918), link-local, multicast and the
+/// limited broadcast address.
+pub const LAN_V4: [(Ipv4Addr, u8); 6] = [
+    (Ipv4Addr::new(10, 0, 0, 0), 8),
+    (Ipv4Addr::new(172, 16, 0, 0), 12),
+    (Ipv4Addr::new(192, 168, 0, 0), 16),
+    (Ipv4Addr::new(169, 254, 0, 0), 16),
+    (Ipv4Addr::new(224, 0, 0, 0), 4),
+    (Ipv4Addr::BROADCAST, 32),
+];
+/// Link-local, unique local and multicast.
+pub const LAN_V6: [(Ipv6Addr, u8); 3] = [
+    (Ipv6Addr::new(0xfe80, 0, 0, 0, 0, 0, 0, 0), 10),
+    (Ipv6Addr::new(0xfc00, 0, 0, 0, 0, 0, 0, 0), 7),
+    (Ipv6Addr::new(0xff00, 0, 0, 0, 0, 0, 0, 0), 8),
+];
 
 /// Raw counters read from the WireGuard adapter.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -103,15 +121,39 @@ const LOOKUP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(8);
 #[derive(Debug, Default)]
 pub struct NordDirectory;
 
+/// A client for one lookup.
+#[cfg(windows)]
+#[allow(clippy::unused_async)]
+async fn api_client() -> Result<ApiClient, ApiError> {
+    ApiClient::new()
+}
+
+/// A client for one lookup. The API's name is resolved here, straight from the
+/// upstream DNS servers: the firewall guard lets this process out, but not a
+/// local stub such as systemd-resolved, which would answer nothing while
+/// everything else is blocked.
+#[cfg(target_os = "linux")]
+async fn api_client() -> Result<ApiClient, ApiError> {
+    let host = app_core::api::DEFAULT_BASE_URL.trim_start_matches("https://");
+    match crate::platform::linux::dns::resolve_upstream(host).await {
+        Ok(ips) => ApiClient::with_addresses(host, &ips),
+        Err(error) => {
+            tracing::warn!(%error, "upstream DNS failed: trying the system resolver");
+            ApiClient::new()
+        }
+    }
+}
+
 impl ServerDirectory for NordDirectory {
     /// One retry after a network failure: during a switch the route to the
     /// API changes with the exit server, and a first attempt may fail.
     async fn lookup(&self, id: u64) -> Result<Option<Server>, ApiError> {
+        #[cfg(windows)]
         diagnose_dns().await;
         let mut attempt = 1;
         loop {
             let started = std::time::Instant::now();
-            let result = match ApiClient::new() {
+            let result = match api_client().await {
                 Ok(api) => match tokio::time::timeout(LOOKUP_TIMEOUT, api.server_by_id(id)).await {
                     Ok(result) => result,
                     Err(_) => Err(ApiError::Http {
@@ -149,6 +191,7 @@ impl ServerDirectory for NordDirectory {
 
 /// Logs which DNS servers a fresh resolver sees and how long resolving the API
 /// takes with them: the first thing to read when a lookup fails.
+#[cfg(windows)]
 async fn diagnose_dns() {
     let started = std::time::Instant::now();
     let resolver = match hickory_resolver::Resolver::builder_tokio()

@@ -34,6 +34,9 @@ enum SvcCommand {
         /// Split routes instead of /0 (disables WireGuard's built-in kill switch).
         #[arg(long)]
         no_kill_switch: bool,
+        /// Keep the local network reachable (DNS excepted).
+        #[arg(long)]
+        allow_lan: bool,
         /// Custom DNS server (repeat up to twice). Defaults to NordVPN DNS.
         #[arg(long = "dns")]
         dns: Vec<IpAddr>,
@@ -85,6 +88,7 @@ pub async fn run(api: &ApiClient, args: SvcArgs) -> Result<(), BoxError> {
         SvcCommand::Connect {
             choice,
             no_kill_switch,
+            allow_lan,
             dns,
         } => {
             let token = token_from_env()?;
@@ -103,7 +107,7 @@ pub async fn run(api: &ApiClient, args: SvcArgs) -> Result<(), BoxError> {
                 private_key,
                 options: ConnectOptions {
                     kill_switch: !no_kill_switch,
-                    allow_lan: false,
+                    allow_lan,
                     dns: if dns.is_empty() {
                         DnsChoice::Nord
                     } else {

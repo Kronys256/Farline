@@ -1,0 +1,48 @@
+# Privileged daemon of Farline: WireGuard tunnel, routes, DNS and firewall.
+# The interface never runs as root; it talks to the daemon over a Unix socket.
+[Unit]
+Description=Farline manager (WireGuard tunnel and firewall)
+Documentation=https://github.com/Kronys256/Farline
+# nftables.service flushes every table when it starts. NetworkManager comes
+# after us, so that a kill switch left on blocks before the network is up.
+After=nftables.service systemd-resolved.service dbus.socket
+Before=NetworkManager.service
+
+[Service]
+Type=notify
+# A group of its own: the firewall recognises the daemon by it.
+Group=farline
+ExecStart=/usr/libexec/farline/farline-service daemon
+Restart=always
+RestartSec=1
+RuntimeDirectory=farline
+RuntimeDirectoryMode=0755
+StateDirectory=farline
+StateDirectoryMode=0700
+UMask=0077
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+# /etc/resolv.conf, on systems without systemd-resolved.
+ReadWritePaths=/etc
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

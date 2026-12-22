@@ -24,7 +24,7 @@
 //! Being dynamic, the session is removed by Windows if the manager dies: no
 //! rule can be left behind (and nothing remains after uninstall).
 
-use std::net::{Ipv4Addr, Ipv6Addr};
+use std::net::Ipv4Addr;
 use std::sync::Mutex;
 
 use tracing::warn;
@@ -48,29 +48,12 @@ use windows::Win32::NetworkManagement::WindowsFilteringPlatform::{
 use windows::core::{GUID, HSTRING, PCWSTR, PWSTR};
 
 use super::{paths, wide};
-use crate::backend::{BackendError, GuardExtras, GuardMode};
+use crate::backend::{BackendError, GuardExtras, GuardMode, LAN_V4, LAN_V6};
 
 const RPC_C_AUTHN_WINNT: u32 = 10;
 const IPPROTO_TCP: u8 = 6;
 const IPPROTO_UDP: u8 = 17;
 const DNS_PORT: u16 = 53;
-
-/// The local network: private (RFC 1918), link-local, multicast and the
-/// limited broadcast address.
-const LAN_V4: [(Ipv4Addr, u8); 6] = [
-    (Ipv4Addr::new(10, 0, 0, 0), 8),
-    (Ipv4Addr::new(172, 16, 0, 0), 12),
-    (Ipv4Addr::new(192, 168, 0, 0), 16),
-    (Ipv4Addr::new(169, 254, 0, 0), 16),
-    (Ipv4Addr::new(224, 0, 0, 0), 4),
-    (Ipv4Addr::BROADCAST, 32),
-];
-/// Link-local, unique local and multicast.
-const LAN_V6: [(Ipv6Addr, u8); 3] = [
-    (Ipv6Addr::new(0xfe80, 0, 0, 0, 0, 0, 0, 0), 10),
-    (Ipv6Addr::new(0xfc00, 0, 0, 0, 0, 0, 0, 0), 7),
-    (Ipv6Addr::new(0xff00, 0, 0, 0, 0, 0, 0, 0), 8),
-];
 const WIREGUARD_PORT: u16 = app_core::conf::WIREGUARD_PORT;
 
 /// An open dynamic WFP session holding our filters.

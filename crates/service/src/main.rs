@@ -1,5 +1,8 @@
 //! The service executable (its file name comes from `brand.json`).
 //!
+//! Linux: `daemon` (started by systemd) and `uninstall` (clean-up, run by the
+//! package). Windows:
+//!
 //! - `/manager`: run as the manager service (started by the SCM);
 //! - `/service <conf>`: run a WireGuard tunnel service through `tunnel.dll`
 //!   (started by the SCM, created by the manager);
@@ -46,8 +49,30 @@ fn main() -> ExitCode {
     }
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "linux")]
 fn main() -> ExitCode {
-    eprintln!("{} currently supports Windows only", app_brand::SERVICE_EXE);
+    use app_service::platform::linux::daemon;
+
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let result = match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
+        ["daemon"] => daemon::run(),
+        ["uninstall"] => daemon::uninstall(),
+        _ => {
+            eprintln!("usage: {} daemon | uninstall", app_brand::LINUX_SERVICE_BIN);
+            return ExitCode::from(2);
+        }
+    };
+    match result {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(not(any(windows, target_os = "linux")))]
+fn main() -> ExitCode {
+    eprintln!("{} supports Windows and Linux only", app_brand::NAME);
     ExitCode::FAILURE
 }

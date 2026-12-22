@@ -26,6 +26,7 @@ struct FakeBackend {
     peer_answers: AtomicBool,
     conflict: AtomicBool,
     fail_start: AtomicBool,
+    fail_guard: AtomicBool,
     starts: AtomicU32,
     guards: Mutex<Vec<GuardMode>>,
     lan: Mutex<Vec<bool>>,
@@ -47,6 +48,9 @@ impl TunnelBackend for FakeBackend {
             .then_some(Conflict::OfficialAppConnected)
     }
     fn set_guard(&self, mode: GuardMode, extras: GuardExtras) -> Result<(), BackendError> {
+        if self.fail_guard.load(Ordering::SeqCst) && mode != GuardMode::Off {
+            return Err(BackendError::new("firewall unavailable"));
+        }
         self.guards.lock().unwrap().push(mode);
         self.lan.lock().unwrap().push(extras.lan);
         Ok(())
@@ -634,4 +638,79 @@ async fn named_pipe_end_to_end() {
     drop(client);
     stop_tx.send(()).unwrap();
     server.await.unwrap().unwrap();
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn unix_socket_end_to_end() {
+    use app_ipc::client::{ClientError, ManagerClient, ServerCheck};
+    use app_service::platform::linux::socket;
+
+    let dir = std::env::temp_dir().join(format!("{}-test-{}", app_brand::ID, std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("manager.sock").to_str().unwrap().to_owned();
+    let (backend, manager) = setup(ok_directory());
+    backend.peer_answers.store(true, Ordering::SeqCst);
+    let (ready_tx, ready_rx) = tokio::sync::oneshot::channel::<()>();
+    let (stop_tx, stop_rx) = tokio::sync::oneshot::channel::<()>();
+    let server = {
+        let path = path.clone();
+        tokio::spawn(async move {
+            let ready = || ready_tx.send(()).unwrap();
+            socket::serve_on(&path, manager, ready, async {
+                let _ = stop_rx.await;
+            })
+            .await
+        })
+    };
+    ready_rx.await.unwrap();
+
+    let mut client = ManagerClient::connect_at(&path, "test", ServerCheck::Unverified)
+        .await
+        .unwrap();
+    client.request(Request::Subscribe).await.unwrap();
+    client
+        .request(Request::Connect(request(true)))
+        .await
+        .unwrap();
+    loop {
+        if let Event::State(s) = client.next_event().await.unwrap()
+            && s.state == TunnelState::Connected
+        {
+            break;
+        }
+    }
+
+    // A second manager does not take the socket of a running one.
+    let (_, second) = setup(ok_directory());
+    assert!(
+        socket::serve_on(&path, second, || {}, std::future::ready(()))
+            .await
+            .is_err()
+    );
+    // In production the client only talks to the service's own socket.
+    let err = ManagerClient::connect_at(&path, "test", ServerCheck::Service).await;
+    assert!(err.is_err(), "{err:?}");
+
+    drop(client);
+    stop_tx.send(()).unwrap();
+    server.await.unwrap().unwrap();
+    assert!(matches!(
+        ManagerClient::connect_at(&path, "test", ServerCheck::Unverified).await,
+        Err(ClientError::ServiceNotRunning)
+    ));
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[tokio::test]
+async fn a_kill_switch_that_cannot_be_enforced_fails_the_connection() {
+    let (backend, manager) = setup(ok_directory());
+    backend.peer_answers.store(true, Ordering::SeqCst);
+    backend.fail_guard.store(true, Ordering::SeqCst);
+
+    manager.connect(request(true)).await.unwrap();
+    let report = wait_for(&manager, TunnelState::Error).await;
+
+    assert_eq!(report.error.unwrap().code, ErrorCode::TunnelFailed);
+    assert_eq!(backend.starts.load(Ordering::SeqCst), 0);
 }

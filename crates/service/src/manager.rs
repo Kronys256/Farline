@@ -213,14 +213,30 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
 
     /// Applies a firewall guard. While everything is blocked, the endpoint of
     /// the current server stays reachable so that the tunnel can handshake.
-    fn guard(&self, mode: GuardMode) {
+    /// Returns whether the rules are in place.
+    fn guard(&self, mode: GuardMode) -> bool {
         let extras = GuardExtras {
             peer: self.status().server.map(|s| s.endpoint),
             lan: self.inner().allow_lan,
         };
         if let Err(e) = self.0.backend.set_guard(mode, extras) {
             warn!(?mode, error = %e, "could not apply firewall guard");
+            return false;
         }
+        true
+    }
+
+    /// The kill switch was asked for and cannot be enforced: rather than run
+    /// unprotected, the connection fails.
+    async fn fail_unguarded(&self, was_protected: bool) {
+        self.fail_after_touching(
+            was_protected,
+            IpcError::new(
+                ErrorCode::TunnelFailed,
+                "the firewall rules of the kill switch could not be applied",
+            ),
+        )
+        .await;
     }
 
     /// Restores state after a manager restart: adopts a running tunnel, or
@@ -367,7 +383,10 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
             inner.restarts = 0;
         }
         if kill_switch {
-            self.guard(GuardMode::BlockAll);
+            if !self.guard(GuardMode::BlockAll) {
+                self.fail_unguarded(was_protected).await;
+                return;
+            }
             self.set_state(|r| r.traffic_blocked = true);
         }
         let started = self
@@ -397,11 +416,15 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
         // The adapter exists once the tunnel service reports running: with the
         // kill switch, let the tunnel through but keep blocking everything
         // else, so that a crash of the tunnel process leaves no gap.
-        self.guard(if kill_switch {
+        let guarded = self.guard(if kill_switch {
             GuardMode::Tunnel
         } else {
             GuardMode::BlockIpv6
         });
+        if kill_switch && !guarded {
+            self.fail_unguarded(was_protected).await;
+            return;
+        }
 
         // Wait for a real handshake.
         let deadline = tokio::time::Instant::now() + self.0.timeouts.handshake;

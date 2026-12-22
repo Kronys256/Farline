@@ -1,4 +1,6 @@
-//! Operating system backends. Only Windows for now; a Linux backend will
-//! implement the same [`crate::backend::TunnelBackend`] trait.
+//! Operating system backends, each implementing [`crate::backend::TunnelBackend`].
 
+#[cfg(target_os = "linux")]
+pub mod linux;
+#[cfg(windows)]
 pub mod windows;

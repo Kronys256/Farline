@@ -25,11 +25,24 @@ Farline has two parts: the interface, which runs as the signed-in user and never
 | Supply chain | WireGuard is built from a pinned tag and commit; WireGuardNT is checked against a pinned SHA-256. Rust and JavaScript dependencies are locked. |
 | Secrets in logs | Keys and tokens use types whose debug output is masked; the tunnel configuration is written encrypted (DPAPI) and deleted on disconnect. |
 
-Out of scope: malware already running as administrator or SYSTEM, and physical access to an unlocked PC.
+### On Linux
+
+The same parts, with these differences:
+
+| Threat | What Farline does |
+|---|---|
+| The service itself | One root daemon, limited by systemd: network administration is its only capability, home directories are hidden, system files are read-only except `/etc` (for `resolv.conf`). |
+| A fake service | The socket is in `/run/farline`, which only root can write to. The interface checks that, and that the process serving it is root, before it sends the private key. |
+| Another local user or service | Any local account can reach the socket, with the same limits as on Windows. The token is in the keyring of the user's session. |
+| A crash of the daemon | The nftables rules stay: nothing opens until it is back. |
+| The key at rest | While connected, the tunnel configuration is in `/var/lib/farline`, readable by root only, not encrypted. It is deleted on disconnect. |
+| Rules of the firewall guard | While everything is blocked, only the daemon (told apart by a group of its own, `farline`) and the encrypted packets to the chosen server get out. |
+
+Out of scope: malware already running as administrator, SYSTEM or root, and physical access to an unlocked PC.
 
 ## Known limits
 
-- If the manager service itself crashes, its firewall guard is gone until Windows restarts it (a few seconds). WireGuard's own kill switch stays in place as long as the tunnel runs, except with **local network access** on: WireGuard's rules would block the local network, so they are not used and the service's guard is then the only kill switch.
+- On Windows, if the manager service itself crashes, its firewall guard is gone until Windows restarts it (a few seconds). WireGuard's own kill switch stays in place as long as the tunnel runs, except with **local network access** on: WireGuard's rules would block the local network, so they are not used and the service's guard is then the only kill switch.
 - With local network access on, devices of the local network can reach the PC and the PC can reach them (DNS excepted: name lookups outside the tunnel stay blocked). Leave it off on networks you do not trust.
 - There is no blocking at boot before the service starts (no "lockdown mode" yet).
 - The binaries are not code-signed yet.

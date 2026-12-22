@@ -86,7 +86,9 @@ $LiteralFiles = @(
     'crates/service/Cargo.toml'     # [[bin]] name of the service executable
     'src-tauri/tauri.conf.json'     # productName, identifier, window title
     'src-tauri/tauri.windows.conf.json'  # window title, service executable
-    'src-tauri/tauri.linux.conf.json'
+    'src-tauri/tauri.linux.conf.json'    # paths of the packages
+    'src-tauri/linux/manager.service', 'src-tauri/linux/sysusers.conf'
+    'src-tauri/linux/postinst.sh', 'src-tauri/linux/prerm.sh'
     'src-tauri/Cargo.toml'
     'src-tauri/windows/hooks.nsh'    # service executable, Run value
     'README.md', 'README.fr.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD_PARTY_NOTICES.md'

@@ -141,7 +141,7 @@ test('linux offers the download page instead of installing', async ({ page }) =>
 
 test('what is new after an update', async ({ page }) => {
   await open(page, 'connected', 'light', 'fr', '&seen=0.9.0');
-  const dialog = page.getByRole('dialog', { name: /Farline 1\.0\.1/ });
+  const dialog = page.getByRole('dialog', { name: /Farline 1\.1\.0/ });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Version 1.0.0')).toBeVisible();
   await settle(page);

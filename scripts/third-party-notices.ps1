@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     - Rust: every crate linked into the interface (app-desktop) and the service
-      (app-service) for x86_64-pc-windows-msvc, development dependencies left
-      out, read from `cargo metadata`.
+      (app-service), on Windows or Linux, development dependencies left out,
+      read from `cargo metadata`.
     - Interface: every production package of ui/ (`pnpm licenses list --prod`).
     - Each component is listed with its version and licence; licence and notice
       files found in the package are reproduced once per distinct text.
@@ -25,7 +25,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $Brand = & (Join-Path $PSScriptRoot 'brand.ps1')
 
 # ---- Rust ---------------------------------------------------------------------
-$meta = cargo metadata --format-version 1 --locked --filter-platform x86_64-pc-windows-msvc --manifest-path (Join-Path $root 'Cargo.toml') | ConvertFrom-Json
+$meta = cargo metadata --format-version 1 --locked --filter-platform x86_64-pc-windows-msvc --filter-platform x86_64-unknown-linux-gnu --manifest-path (Join-Path $root 'Cargo.toml') | ConvertFrom-Json
 $byId = @{}
 foreach ($p in $meta.packages) { $byId[$p.id] = $p }
 $nodes = @{}

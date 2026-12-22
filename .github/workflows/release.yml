@@ -1,6 +1,7 @@
 name: Release
 
-# Pushing a tag vX.Y.Z builds the installer and creates a DRAFT release with it,
+# Pushing a tag vX.Y.Z builds the Windows installer and the Linux packages, and
+# creates a DRAFT release with them,
 # its SHA256SUMS, its updater signature and latest.json (what installed apps
 # read through releases/latest/download/latest.json). Nothing is public, and no
 # app is offered the update, until someone publishes the draft. A version with
@@ -10,10 +11,10 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build:
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -60,21 +61,71 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         run: pnpm tauri build --config src-tauri/tauri.release.conf.json
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: |
+            target/release/bundle/nsis/*-setup.exe
+            target/release/bundle/nsis/*-setup.exe.sig
+          if-no-files-found: error
+
+  # The oldest supported distribution, for its glibc.
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: System libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+      - run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tests
+        run: cargo test --workspace --locked
+      - name: Build the packages
+        run: pnpm tauri build
+      # Dependencies resolve and scripts run on another family of distributions.
+      - name: The .rpm installs on Fedora
+        run: docker run --rm -v "$PWD/target/release/bundle/rpm:/rpm:ro" fedora:latest sh -c 'dnf install -y -q /rpm/*.rpm && getent group farline && test -x /usr/libexec/farline/farline-service && dnf remove -y -q farline'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/rpm/*.rpm
+          if-no-files-found: error
+
+  release:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+
       - name: Checksums
         shell: pwsh
         run: |
-          $dir = 'target/release/bundle/nsis'
-          $setup = Get-ChildItem $dir -Filter '*-setup.exe' | Select-Object -First 1
-          if (-not $setup) { throw "No installer in $dir" }
-          $sig = Get-Item "$($setup.FullName).sig"
+          "VERSION=$($env:GITHUB_REF_NAME.TrimStart('v'))" >> $env:GITHUB_ENV
           $out = New-Item -ItemType Directory -Force dist-release
-          Copy-Item $setup.FullName $out
+          Get-ChildItem artifacts -Recurse -File | Copy-Item -Destination $out
+          $setup = @(Get-ChildItem $out -Filter '*-setup.exe')
+          if ($setup.Count -ne 1) { throw "Expected one installer, found $($setup.Count)" }
+          "SETUP_NAME=$($setup[0].Name)" >> $env:GITHUB_ENV
           Push-Location $out
-          Get-ChildItem -File | ForEach-Object { "$((Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" } | Set-Content -Encoding ascii SHA256SUMS
+          $sums = Get-ChildItem -File -Exclude '*.sig' | Sort-Object Name | ForEach-Object { "$((Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Name)" }
+          $sums | Set-Content -Encoding ascii SHA256SUMS
           Get-Content SHA256SUMS
           Pop-Location
-          Copy-Item $sig.FullName $out
-          "SETUP_NAME=$($setup.Name)" >> $env:GITHUB_ENV
 
       - name: Release notes
         shell: pwsh

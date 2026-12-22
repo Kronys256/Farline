@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). The app shows these notes when it offers an update and after it is updated.
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- Linux version: `.deb` (Ubuntu, Debian, Mint) and `.rpm` (Fedora, openSUSE) packages, x64, with the same features. The background service is a systemd daemon using the kernel's WireGuard and an nftables firewall guard that holds even if the daemon crashes. The access token is kept in the system keyring. New versions are announced in the app, with a link to download the package.
+
+### Changed
+
+- A connection with the kill switch on now fails if the firewall rules cannot be applied, instead of going on without them.
+
 ## [1.0.1] - 2026-12-22
 
 ### Changed

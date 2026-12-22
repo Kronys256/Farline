@@ -1,5 +1,7 @@
 ## Shipped beside the application
 
+On Windows only (on Linux, WireGuard is part of the kernel):
+
 | File | What it is | Licence |
 |---|---|---|
 | `tunnel.dll` | The WireGuard tunnel service, built unmodified from [wireguard-windows](https://git.zx2c4.com/wireguard-windows/) v1.1.1 (`embeddable-dll-service`). It contains wireguard-windows, wireguard-go and the Go standard library. | MIT (wireguard-windows, wireguard-go), BSD-3-Clause (Go) |
@@ -35,5 +37,5 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 
 - Country outlines: [Natural Earth](https://www.naturalearthdata.com/) (public domain), through [world-atlas](https://github.com/topojson/world-atlas) (ISC).
 - Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
-- Fonts: Young Serif (The Young Serif Project Authors) and JetBrains Mono (JetBrains), under the SIL Open Font License 1.1, through Fontsource. The interface text uses Segoe UI, which ships with Windows and is not redistributed.
-- Icons: [Phosphor Icons](https://phosphoricons.com/) (MIT).
+- Fonts: Young Serif (The Young Serif Project Authors) and JetBrains Mono (JetBrains), under the SIL Open Font License 1.1, through Fontsource. The interface text uses a font of the system (Segoe UI on Windows), not redistributed.
+- Icons: [Lucide](https://lucide.dev/) (ISC).

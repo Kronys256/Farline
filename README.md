@@ -6,6 +6,8 @@ A lightweight, open-source Windows client that connects to NordVPN servers over 
 
 [Français](README.fr.md)
 
+For Windows and Linux.
+
 ## What it does
 
 - Connects in one click to the best server NordVPN recommends at that moment: anywhere, in a country, in a city, or a specific server (`fr1282`).
@@ -13,26 +15,26 @@ A lightweight, open-source Windows client that connects to NordVPN servers over 
 - Kill switch on by default: nothing leaves the PC outside the tunnel, IPv6 included, even while switching servers or after a tunnel crash.
 - DNS through Nord, or one or two public resolvers of your choice.
 - Optional local network access (printers, NAS, casting) while connected, with DNS kept in the tunnel.
-- Connect when the app starts (quick connect or last place), Windows notifications, hide virtual locations, desktop and Start menu shortcuts that can be changed at any time.
+- Connect when the app starts (quick connect or last place), notifications, hide virtual locations, desktop and Start menu shortcuts that can be changed at any time.
 - Favourites, recent places, a P2P filter, start with Windows (in the notification area or not), tray icon, light, dark or system theme, in English, French, German, Spanish, Italian and Brazilian Portuguese (the Windows language by default).
-- Automatic updates: the app offers each new release with its changes, verifies its signature, and shows what changed once updated. It can be turned off.
+- Updates: the app offers each new release with its changes and shows what changed once updated. On Windows it installs it itself, after verifying its signature; on Linux it links to the package. It can be turned off.
 - No telemetry. Network calls go to the NordVPN API (server list, recommendations, your WireGuard key, your public IP) and, unless you turn update checks off, to GitHub (`latest.json` of this repository's releases, then the installer).
 
 ## Requirements
 
-- Windows 10 or 11, x64. Developed and tested on Windows 11.
+- Windows 10 or 11, x64, or an x64 Linux with systemd, kernel 5.6 or later and glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 and later.
 - An active NordVPN subscription and an **access token**, created in Nord Account under NordVPN > [Access tokens](https://my.nordaccount.com/dashboard/nordvpn/access-tokens/). The app opens that page for you.
 - Administrator rights once, to install the background service.
 
 The official NordVPN app is not needed. It can stay installed: Farline only refuses to connect while the official app is connected, and never touches it.
 
-## Install
+## Install on Windows
 
 1. Download `Farline_<version>_x64-setup.exe` from the [latest release](https://github.com/Kronys256/Farline/releases/latest).
 2. Optionally check it against `SHA256SUMS` from the same release:
 
    ```powershell
-   (Get-FileHash .\Farline_1.0.1_x64-setup.exe -Algorithm SHA256).Hash
+   (Get-FileHash .\Farline_1.1.0_x64-setup.exe -Algorithm SHA256).Hash
    ```
 
 3. Run it. The binaries are not signed yet, so Windows SmartScreen may warn about an unknown publisher: choose **More info**, then **Run anyway**. Windows then asks for administrator rights, for the service.
@@ -40,9 +42,26 @@ The official NordVPN app is not needed. It can stay installed: Farline only refu
 
 The token is kept in the Windows Credential Manager, for your Windows account only. **Settings > Forget the token** erases it from the PC. It stays valid at Nord until you revoke it in Nord Account.
 
+## Install on Linux
+
+Download the package from the [latest release](https://github.com/Kronys256/Farline/releases/latest), then:
+
+```bash
+sudo apt install ./Farline_1.1.0_amd64.deb        # Ubuntu, Debian, Mint
+sudo dnf install ./Farline-1.1.0-1.x86_64.rpm     # Fedora
+```
+
+The service starts by itself. Updating is the same command with the new package; a connection that is up survives it.
+
+- The token is kept in the system keyring (GNOME Keyring or KWallet), which must be installed and unlocked.
+- On GNOME, the tray icon needs the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/) (already there on Ubuntu). Without it, start the app again to bring its window back.
+- With the kill switch on, containers and virtual machines go through the tunnel. Reaching them from the PC needs **Local network access**.
+
 ## Uninstall
 
-Windows Settings > Apps > Farline > Uninstall. This removes the service, the network adapter, the firewall rules and the service's data. To also erase the token, use **Forget the token** first, or delete the `farline/nord-access-token` entry in the Credential Manager (Windows credentials).
+**Linux**: `sudo apt remove farline` or `sudo dnf remove farline`. This removes the tunnel, the firewall rules, the DNS settings and the service's data. Use **Forget the token** first to erase it from the keyring.
+
+**Windows**: Windows Settings > Apps > Farline > Uninstall. This removes the service, the network adapter, the firewall rules and the service's data. To also erase the token, use **Forget the token** first, or delete the `farline/nord-access-token` entry in the Credential Manager (Windows credentials).
 
 ## How it works
 
@@ -52,11 +71,13 @@ Windows Settings > Apps > Farline > Uninstall. This removes the service, the net
 | `farline-service.exe` | LocalSystem | The manager service. Checks with NordVPN that the server you asked for is a real one, writes the WireGuard configuration (encrypted with DPAPI), starts the tunnel, holds the firewall guard and reports the state. |
 | `tunnel.dll`, `wireguard.dll` | LocalSystem | The official WireGuard tunnel service and WireGuardNT driver, unmodified. |
 
+On Linux, the interface is `/usr/bin/farline` and the service one root daemon, `farline.service`, limited by systemd to network administration. WireGuard is in the kernel; the daemon sets the routes, the DNS (systemd-resolved, or `/etc/resolv.conf` without it) and an nftables table, `inet farline`. The interface reaches it through a Unix socket.
+
 The interface cannot make the service connect to anything but a NordVPN server: the service looks the server up itself and rejects any address or key that does not match. More in [docs/ipc.md](docs/ipc.md) and [SECURITY.md](SECURITY.md).
 
 ## Limitations
 
-- Windows x64 only for now. A Linux version is possible later: most of the code is not tied to Windows.
+- x64 only. No Flatpak or AppImage: the service needs a system package.
 - IPv4 only: NordLynx servers have no IPv6, so IPv6 is blocked while connected.
 - No obfuscated, Double VPN, Onion or dedicated IP servers.
 - Unsigned binaries (see Install).
@@ -71,6 +92,8 @@ Prerequisites: Rust (the version in `rust-toolchain.toml`), Node.js 24, pnpm, Vi
 pnpm install
 pnpm tauri build          # installer in target\release\bundle\nsis\
 ```
+
+On Linux, the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/#linux) replace Visual Studio, and nothing else is needed: `pnpm install`, then `pnpm tauri build` (packages in `target/release/bundle/`). `sudo scripts/test-linux-net.sh` tests the service against a WireGuard server in isolated network namespaces.
 
 For development:
 

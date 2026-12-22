@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
 
 permissions:
@@ -75,3 +75,8 @@ jobs:
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Rust tests
         run: cargo test --workspace --locked
+      # A real tunnel and firewall, against a WireGuard server in namespaces.
+      - name: Network tests
+        run: |
+          sudo apt-get install -y -qq wireguard-tools
+          sudo -E env "PATH=$PATH" scripts/test-linux-net.sh

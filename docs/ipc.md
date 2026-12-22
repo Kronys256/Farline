@@ -12,7 +12,8 @@ script.
 
 | | |
 |---|---|
-| Pipe | `\\.\pipe\farline-manager` |
+| Pipe (Windows) | `\\.\pipe\farline-manager` |
+| Socket (Linux) | `/run/farline/manager.sock` |
 | Server | `farline-service.exe /manager`, service `FarlineManager` |
 | Pipe flags | `FILE_FLAG_FIRST_PIPE_INSTANCE`, `PIPE_REJECT_REMOTE_CLIENTS`, byte mode |
 | Security descriptor | `D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;OW)(A;;0x0012019B;;;IU)` |
@@ -54,7 +55,7 @@ error. Read buffers are zeroized because `connect` frames carry a private key.
 ### Client messages
 
 ```jsonc
-{"type": "hello", "protocol": 1, "client": "farline-ui 1.0.1"}
+{"type": "hello", "protocol": 1, "client": "farline-ui 1.1.0"}
 
 {"type": "request", "id": 7, "request": {
   "command": "connect",
@@ -79,7 +80,7 @@ for a port, a configuration or a file path.
 ### Service messages
 
 ```jsonc
-{"type": "helloAck", "protocol": 1, "serviceVersion": "1.0.1"}
+{"type": "helloAck", "protocol": 1, "serviceVersion": "1.1.0"}
 
 {"type": "response", "id": 7, "result": {"ok": {"kind": "accepted"}}}
 {"type": "response", "id": 9, "result": {"ok": {"kind": "status", "value": { /* StatusReport */ }}}}
@@ -168,3 +169,14 @@ Being dynamic, the session vanishes if the manager itself stops. The SCM then
 restarts the manager within seconds, and it restores the guard from
 `%ProgramData%\Farline\state.json`. A persistent, boot-time block is planned for
 a later version.
+
+## On Linux
+
+The protocol is the same, over a Unix socket. The daemon runs as root, started
+by systemd, which creates `/run/farline` for it: owned by root and writable by
+root only, so nobody else can put a socket there. Any local user may connect
+(mode 0666), like any interactive user on Windows.
+
+Before sending anything, a client checks that the directory belongs to root and
+that nobody else can write to it, that the socket is a socket owned by root,
+and that the process serving it runs as root (`SO_PEERCRED`).

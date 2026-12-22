@@ -264,18 +264,19 @@ mod imp {
         }
     }
 
-    pub fn create_link(link: &Path, target: &Path, id: &str, name: &str) -> Result<()> {
-        let entry = format!(
-            "[Desktop Entry]
-Type=Application
-Name={name}
-Exec=\"{}\"
-Icon={id}
-Terminal=false
-Categories=Network;
-",
-            target.display()
-        );
+    pub fn create_link(link: &Path, target: &Path, _id: &str, name: &str) -> Result<()> {
+        // The icon is the one the package installs, named after the program.
+        let entry = [
+            "[Desktop Entry]".to_owned(),
+            "Type=Application".to_owned(),
+            format!("Name={name}"),
+            format!("Exec=\"{}\"", target.display()),
+            format!("Icon={}", app_brand::ID),
+            "Terminal=false".to_owned(),
+            "Categories=Network;".to_owned(),
+            String::new(),
+        ]
+        .join("\n");
         let mut file = std::fs::File::create(link).map_err(|e| e.to_string())?;
         file.write_all(entry.as_bytes())
             .map_err(|e| e.to_string())?;

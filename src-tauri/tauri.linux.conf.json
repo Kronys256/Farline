@@ -4,6 +4,46 @@
     "targets": [
       "deb",
       "rpm"
-    ]
+    ],
+    "linux": {
+      "deb": {
+        "section": "net",
+        "depends": [
+          "nftables",
+          "iproute2",
+          "wireguard-tools"
+        ],
+        "recommends": [
+          "gnome-keyring | kwalletmanager"
+        ],
+        "files": {
+          "/usr/libexec/farline/farline-service": "../target/release/farline-service",
+          "/usr/lib/systemd/system/farline.service": "linux/manager.service",
+          "/usr/lib/sysusers.d/farline.conf": "linux/sysusers.conf",
+          "/usr/share/doc/farline/LICENSE": "../LICENSE",
+          "/usr/share/doc/farline/THIRD_PARTY_NOTICES.md": "../THIRD_PARTY_NOTICES.md"
+        },
+        "postInstallScript": "linux/postinst.sh",
+        "preRemoveScript": "linux/prerm.sh",
+        "postRemoveScript": "linux/postrm.sh"
+      },
+      "rpm": {
+        "depends": [
+          "nftables",
+          "iproute",
+          "wireguard-tools"
+        ],
+        "files": {
+          "/usr/libexec/farline/farline-service": "../target/release/farline-service",
+          "/usr/lib/systemd/system/farline.service": "linux/manager.service",
+          "/usr/lib/sysusers.d/farline.conf": "linux/sysusers.conf",
+          "/usr/share/doc/farline/LICENSE": "../LICENSE",
+          "/usr/share/doc/farline/THIRD_PARTY_NOTICES.md": "../THIRD_PARTY_NOTICES.md"
+        },
+        "postInstallScript": "linux/postinst.sh",
+        "preRemoveScript": "linux/prerm.sh",
+        "postRemoveScript": "linux/postrm.sh"
+      }
+    }
   }
 }

@@ -71,7 +71,20 @@ The script writes details to `%TEMP%\farline-leak-test`.
 - [ ] "Start with Windows" plus "Start in the notification area": after signing in again, only the tray icon appears. "When the app starts: Quick connect" connects once the service answers.
 - [ ] "Hide virtual locations": virtual cities disappear from the chart, the list and the search, and a country connection never picks a virtual server.
 
-## 5. Uninstall leaves no trace (admin)
+## 5. Linux
+
+`sudo scripts/test-linux-net.sh` first (no account needed, service stopped). Then install the package and connect from the app, or with `devcli svc connect --country France`.
+
+- [ ] `sudo scripts/leak-test.sh --crash` passes with the kill switch.
+- [ ] `sudo scripts/leak-test.sh --no-kill-switch` passes without it.
+- [ ] `sudo scripts/leak-test.sh --lan <router address>` passes with local network access on.
+- [ ] Reboot while connected with the kill switch on: the connection comes back, and nothing gets out before it does.
+- [ ] `sudo systemctl restart farline` while connected: the tunnel survives.
+- [ ] Installing the same package again while connected: the tunnel survives.
+- [ ] The interface runs as the user (`ps -o user= -C farline`), the token survives a restart of the app, and the tray icon follows the state.
+- [ ] After `sudo apt remove farline`: `ip link show farline0`, `sudo nft list table inet farline`, `ls /var/lib/farline` and `systemctl status farline` all find nothing, and names still resolve.
+
+## 6. Uninstall on Windows leaves no trace (admin)
 
 Uninstall Farline from Windows Settings > Apps.
 

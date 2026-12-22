@@ -32,9 +32,14 @@ $src = Join-Path $cache 'wireguard-windows'
 New-Item -ItemType Directory -Force $cache | Out-Null
 
 if (-not (Test-Path (Join-Path $src '.git'))) {
-    Write-Host "[+] Cloning wireguard-windows $Tag"
-    git -c advice.detachedHead=false clone --quiet --depth 1 --branch $Tag $Repo $src
-    if ($LASTEXITCODE -ne 0) { throw 'git clone failed' }
+    # Not `git clone`: it refuses a directory that is not empty, and the release
+    # workflow restores the cached toolchains (.deps) there first.
+    Write-Host "[+] Fetching wireguard-windows $Tag"
+    git init --quiet $src
+    git -C $src fetch --quiet --depth 1 $Repo "refs/tags/$Tag"
+    if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }
+    git -C $src -c advice.detachedHead=false checkout --quiet FETCH_HEAD
+    if ($LASTEXITCODE -ne 0) { throw 'git checkout failed' }
 }
 $head = (git -C $src rev-parse HEAD).Trim()
 if ($head -ne $Commit) {

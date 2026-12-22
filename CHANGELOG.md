@@ -12,6 +12,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 - A connection with the kill switch on now fails if the firewall rules cannot be applied, instead of going on without them.
 
+### Fixed
+
+- With the kill switch on, a restart of the background service while connected cut the connection: its firewall blocked the tunnel itself.
+
 ## [1.0.1] - 2026-12-22
 
 ### Changed

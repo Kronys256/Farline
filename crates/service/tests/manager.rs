@@ -30,6 +30,7 @@ struct FakeBackend {
     starts: AtomicU32,
     guards: Mutex<Vec<GuardMode>>,
     lan: Mutex<Vec<bool>>,
+    peers: Mutex<Vec<Option<Ipv4Addr>>>,
     conf: Mutex<Option<String>>,
     state: Mutex<Option<PersistedState>>,
     started_at: Mutex<Option<SystemTime>>,
@@ -53,6 +54,7 @@ impl TunnelBackend for FakeBackend {
         }
         self.guards.lock().unwrap().push(mode);
         self.lan.lock().unwrap().push(extras.lan);
+        self.peers.lock().unwrap().push(extras.peer);
         Ok(())
     }
     fn start_tunnel(&self, conf: &Secret<String>) -> Result<(), BackendError> {
@@ -448,6 +450,8 @@ async fn init_adopts_running_tunnel_and_resumes_protection() {
     manager.init().await;
     assert_eq!(manager.status().state, TunnelState::Connected);
     assert_eq!(backend.last_guard(), Some(GuardMode::Tunnel));
+    // Without the server's address, the guard would block the tunnel itself.
+    assert_eq!(*backend.peers.lock().unwrap(), vec![Some(STATION)]);
 
     // Dead tunnel with kill switch: traffic stays blocked while reconnecting.
     let (backend, manager) = setup(ok_directory());

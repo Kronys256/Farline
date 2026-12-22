@@ -53,7 +53,7 @@ sleep 1
 for i in 1 2 3; do getent ahostsv4 "leak-$RANDOM-$i.example.com" >/dev/null; done
 expect 0 "names resolve" getent ahostsv4 example.com
 sleep 1; kill "$TCPDUMP" 2>/dev/null; wait "$TCPDUMP" 2>/dev/null
-if [ -s "$CAPTURE" ]; then fail "DNS queries on $OUT:"; head -5 "$CAPTURE"; else pass "no DNS query on $OUT"; fi
+if grep -q . "$CAPTURE"; then fail "DNS queries on $OUT:"; head -5 "$CAPTURE"; else pass "no DNS query on $OUT"; fi
 rm -f "$CAPTURE"
 
 echo "== IPv6"

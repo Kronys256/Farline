@@ -123,8 +123,14 @@ pub async fn run(api: &ApiClient, args: SvcArgs) -> Result<(), BoxError> {
 
 async fn wait_until_settled(client: &mut ManagerClient) -> Result<(), BoxError> {
     let settle = async {
+        // The first states may still be those of the previous connection.
+        let mut started = false;
         loop {
             if let Event::State(s) = client.next_event().await? {
+                started |= s.state == TunnelState::Connecting;
+                if !started {
+                    continue;
+                }
                 print_status(&s);
                 match s.state {
                     TunnelState::Connected => return Ok(()),

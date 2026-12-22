@@ -253,16 +253,17 @@ impl<B: TunnelBackend, D: ServerDirectory> Manager<B, D> {
                     inner.allow_lan = state.allow_lan;
                     inner.handshake_baseline = SystemTime::UNIX_EPOCH;
                 }
-                self.guard(if state.kill_switch {
-                    GuardMode::Tunnel
-                } else {
-                    GuardMode::BlockIpv6
-                });
+                // The server first: the guard lets its address through.
                 self.set_state(|r| {
                     r.state = TunnelState::Connected;
                     r.server = Some(state.server);
                     r.traffic_blocked = state.kill_switch;
                     r.error = None;
+                });
+                self.guard(if state.kill_switch {
+                    GuardMode::Tunnel
+                } else {
+                    GuardMode::BlockIpv6
                 });
             }
             Some(state) if state.kill_switch => {

@@ -16,6 +16,9 @@ thiserror.workspace = true
 tokio = { workspace = true, features = ["io-util"] }
 zeroize.workspace = true
 
+[target.'cfg(unix)'.dependencies]
+tokio = { workspace = true, features = ["io-util", "net", "rt"] }
+
 [target.'cfg(windows)'.dependencies]
 tokio = { workspace = true, features = ["io-util", "net", "time"] }
 windows = { version = "0.101", features = ["Win32_Foundation", "Win32_System_Pipes", "Win32_System_Services"] }

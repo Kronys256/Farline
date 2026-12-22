@@ -235,6 +235,8 @@ export interface Backend {
   checkUpdate(): Promise<UpdateInfo | null>;
   /** Downloads and starts the installer of the update found last; the app then restarts. */
   installUpdate(onProgress: (p: UpdateProgress) => void): Promise<void>;
+  /** Opens the page of the latest release, where the app cannot update itself (Linux). */
+  openReleasePage(): Promise<void>;
 
   /** Opens the Nord Account page where access tokens are created. */
   openTokenPage(): Promise<void>;
@@ -251,6 +253,8 @@ export interface Backend {
 export interface UpdateInfo {
   version: string;
   currentVersion: string;
+  /** `false` where the user installs the package by hand (Linux). */
+  installable: boolean;
   /** CHANGELOG.md of the release (every version). */
   notes?: string | null;
   date?: string | null;
@@ -259,7 +263,11 @@ export interface UpdateInfo {
 export type UpdateProgress = { kind: 'downloading'; done: number; total?: number | null } | { kind: 'installing' };
 
 export type ShortcutKind = 'desktop' | 'startMenu';
-export type Shortcuts = Record<ShortcutKind, boolean>;
+/** `startMenu` is `null` where the menu entry is not the user's (Linux: the package's). */
+export interface Shortcuts {
+  desktop: boolean;
+  startMenu: boolean | null;
+}
 
 export const TOKEN_PAGE_URL = 'https://my.nordaccount.com/dashboard/nordvpn/access-tokens/';
 

@@ -5,7 +5,7 @@
 //! output goes to a file (`--out`) or `--reveal` is given explicitly.
 
 mod fixtures;
-#[cfg(windows)]
+#[cfg(any(windows, unix))]
 mod svc;
 
 use std::net::IpAddr;
@@ -48,8 +48,8 @@ enum Command {
         #[arg(long, default_value = "tests/fixtures/api")]
         out: PathBuf,
     },
-    /// Drive the manager service through its named pipe.
-    #[cfg(windows)]
+    /// Drive the manager service (named pipe on Windows, Unix socket on Linux).
+    #[cfg(any(windows, unix))]
     Svc(svc::SvcArgs),
 }
 
@@ -139,7 +139,7 @@ async fn run(command: Command) -> Result<(), BoxError> {
             Ok(())
         }
         Command::CaptureFixtures { out } => fixtures::capture(&out).await,
-        #[cfg(windows)]
+        #[cfg(any(windows, unix))]
         Command::Svc(args) => svc::run(&api, args).await,
     }
 }

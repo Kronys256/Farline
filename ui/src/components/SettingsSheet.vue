@@ -20,12 +20,13 @@ import { useBackend } from '@/backend/instance';
 import { LANGUAGES } from '@/i18n';
 import { parseDnsList } from '@/lib/dns';
 import { PALETTES, type PaletteId } from '@/lib/palettes';
+import { platformKey } from '@/lib/platform';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useUi } from '@/stores/ui';
 import { useUpdates } from '@/stores/updates';
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 const ui = useUi();
 const store = useSettings();
 const session = useSession();
@@ -225,7 +226,7 @@ watch(
           <section>
             <h2 class="section-title">{{ t('settings.app') }}</h2>
             <div class="setting">
-              <label for="autostart" class="label">{{ t('settings.autostart') }}</label>
+              <label for="autostart" class="label">{{ t(platformKey('settings.autostart', te)) }}</label>
               <SwitchRoot
                 id="autostart"
                 class="switch"
@@ -309,12 +310,12 @@ watch(
                   <SwitchThumb class="thumb" />
                 </SwitchRoot>
               </div>
-              <div class="setting">
+              <div v-if="shortcuts.startMenu !== null" class="setting">
                 <label for="start-menu-shortcut" class="label">{{ t('settings.startMenuShortcut') }}</label>
                 <SwitchRoot
                   id="start-menu-shortcut"
                   class="switch"
-                  :model-value="shortcuts.startMenu"
+                  :model-value="shortcuts.startMenu ?? false"
                   @update:model-value="(v: boolean) => setShortcut('startMenu', v)"
                 >
                   <SwitchThumb class="thumb" />

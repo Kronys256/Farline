@@ -15,7 +15,7 @@ use crate::{BoxError, ServerChoice, select_server, token_from_env};
 
 #[derive(Args)]
 pub struct SvcArgs {
-    /// Skip the check that the pipe is served by the manager service.
+    /// Skip the check that the endpoint is served by the manager service.
     /// Only for a manager started with `<service exe> console`.
     #[arg(long, global = true)]
     unverified: bool,
@@ -46,7 +46,7 @@ enum SvcCommand {
 
 pub async fn run(api: &ApiClient, args: SvcArgs) -> Result<(), BoxError> {
     let check = if args.unverified {
-        eprintln!("warning: the pipe server is not verified");
+        eprintln!("warning: the manager endpoint is not verified");
         ServerCheck::Unverified
     } else {
         ServerCheck::Service

@@ -21,6 +21,7 @@ import {
 } from './types';
 
 import type { Scenario } from './scenarios';
+import { platform } from '@/lib/platform';
 
 export interface MockOptions {
   scenario?: Scenario;
@@ -51,7 +52,7 @@ export function createMockBackend(options: MockOptions = {}): Backend {
 
   let hasToken = scenario !== 'onboarding';
   let settings: Settings = defaultSettings();
-  const shortcuts: Shortcuts = { desktop: true, startMenu: true };
+  const shortcuts: Shortcuts = { desktop: true, startMenu: platform === 'windows' ? true : null };
   // As if a previous session had seen the user unprotected in Lyon.
   if (scenario !== 'onboarding') settings.lastHome = { latitude: 45.8, longitude: 4.9 };
   settings.lastSeenVersion = options.lastSeen ?? __VERSION__;
@@ -258,7 +259,7 @@ export function createMockBackend(options: MockOptions = {}): Backend {
 - A sample fix.
 
 ${__CHANGELOG__}`;
-      return { version: mockUpdate, currentVersion: __VERSION__, notes, date: null };
+      return { version: mockUpdate, currentVersion: __VERSION__, notes, date: null, installable: platform === 'windows' };
     },
     async installUpdate(onProgress) {
       const total = 10_400_000;
@@ -278,6 +279,7 @@ ${__CHANGELOG__}`;
       shortcuts[kind] = enabled;
       return { ...shortcuts };
     },
+    async openReleasePage() {},
     async openTokenPage() {
       // The mock never opens anything.
     },

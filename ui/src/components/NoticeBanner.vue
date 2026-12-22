@@ -2,15 +2,17 @@
 import { CircleAlert } from '@lucide/vue';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { platformKey } from '@/lib/platform';
 import { useConnection } from '@/stores/connection';
 
 /* One line above the map when something outside the app prevents connecting. */
-const { t } = useI18n();
+const { t, te } = useI18n();
+const service = __BRAND__.id;
 const connection = useConnection();
 const app = __BRAND__.name;
 
 const message = computed(() => {
-  if (connection.serviceError) return t(`error.${connection.serviceError.code}`, { app });
+  if (connection.serviceError) return t(platformKey(`error.${connection.serviceError.code}`, te), { app, service });
   const conflict = connection.report.conflict;
   if (conflict) return t(`conflict.${conflict}`, { app });
   return '';

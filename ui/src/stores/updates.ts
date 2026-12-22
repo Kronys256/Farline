@@ -66,6 +66,16 @@ export const useUpdates = defineStore('updates', () => {
 
   async function install() {
     if (installing.value) return;
+    if (available.value && !available.value.installable) {
+      failed.value = false;
+      try {
+        await useBackend().openReleasePage();
+        putOff();
+      } catch {
+        failed.value = true;
+      }
+      return;
+    }
     installing.value = true;
     failed.value = false;
     try {

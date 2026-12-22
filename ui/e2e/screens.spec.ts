@@ -130,6 +130,15 @@ test('update installs with its progress', async ({ page }) => {
   await page.screenshot({ path: 'e2e/screens/light-update-progress.png' });
 });
 
+test('linux offers the download page instead of installing', async ({ page }) => {
+  await open(page, 'connected', 'dark', 'fr', '&update=9.0.0&platform=linux');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Télécharger' })).toBeVisible({ timeout: 15_000 });
+  await expect(dialog.getByText('.deb ou .rpm')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Télécharger' }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test('what is new after an update', async ({ page }) => {
   await open(page, 'connected', 'light', 'fr', '&seen=0.9.0');
   const dialog = page.getByRole('dialog', { name: /Farline 1\.0\.1/ });

@@ -1,6 +1,8 @@
-//! Windows shell integration, for the signed-in user only (the app is never
-//! elevated): the app's identity (`AppUserModelID`), its desktop and Start
-//! menu shortcuts, and its registration as a notification sender.
+//! Desktop integration, for the signed-in user only (the app is never
+//! elevated): its desktop and Start menu shortcuts, and on Windows its
+//! identity (`AppUserModelID`) and its registration as a notification sender.
+//! On Linux the package installs the menu entry; only the desktop shortcut
+//! (a `.desktop` file) is the user's to add or remove.
 //!
 //! The identity is the bundle identifier, the one the installer gives its own
 //! shortcuts: a pinned shortcut and the running window then share one taskbar
@@ -25,7 +27,8 @@ pub enum ShortcutKind {
 #[serde(rename_all = "camelCase")]
 pub struct Shortcuts {
     pub desktop: bool,
-    pub start_menu: bool,
+    /// `None` where the menu entry is not the user's (Linux: the package's).
+    pub start_menu: Option<bool>,
 }
 
 /// Names the app and its shortcuts.
@@ -41,14 +44,15 @@ impl Identity {
     fn link(&self, kind: ShortcutKind) -> AppResult<PathBuf> {
         let dir = imp::folder(kind)
             .ok_or_else(|| AppError::new("internal", "shortcut folder not found"))?;
-        Ok(dir.join(format!("{}.lnk", self.name)))
+        Ok(dir.join(format!("{}.{}", self.name, imp::LINK_EXTENSION)))
     }
 
     pub fn shortcuts(&self) -> Shortcuts {
         let exists = |kind| self.link(kind).is_ok_and(|p| p.is_file());
         Shortcuts {
             desktop: exists(ShortcutKind::Desktop),
-            start_menu: exists(ShortcutKind::StartMenu),
+            start_menu: imp::folder(ShortcutKind::StartMenu)
+                .map(|_| exists(ShortcutKind::StartMenu)),
         }
     }
 
@@ -58,7 +62,7 @@ impl Identity {
         if enabled {
             let target = std::env::current_exe()
                 .map_err(|e| AppError::new("internal", format!("current exe: {e}")))?;
-            imp::create_link(&link, &target, &self.id)
+            imp::create_link(&link, &target, &self.id, &self.name)
                 .map_err(|e| AppError::new("internal", format!("shortcut: {e}")))
         } else {
             match std::fs::remove_file(&link) {
@@ -111,6 +115,8 @@ mod imp {
 
     use super::ShortcutKind;
 
+    pub const LINK_EXTENSION: &str = "lnk";
+
     pub fn folder(kind: ShortcutKind) -> Option<PathBuf> {
         let id = match kind {
             ShortcutKind::Desktop => &FOLDERID_Desktop,
@@ -150,7 +156,12 @@ mod imp {
         })
     }
 
-    pub fn create_link(link: &Path, target: &Path, id: &str) -> windows::core::Result<()> {
+    pub fn create_link(
+        link: &Path,
+        target: &Path,
+        id: &str,
+        _name: &str,
+    ) -> windows::core::Result<()> {
         with_com(|| {
             // SAFETY: COM is initialized on this thread; every string outlives its call.
             unsafe {
@@ -214,21 +225,72 @@ mod imp {
 
 #[cfg(not(windows))]
 mod imp {
+    use std::io::Write as _;
+    use std::os::unix::fs::PermissionsExt as _;
     use std::path::{Path, PathBuf};
 
     use super::ShortcutKind;
 
     type Result<T> = std::result::Result<T, String>;
 
-    pub fn folder(_: ShortcutKind) -> Option<PathBuf> {
-        None
+    pub const LINK_EXTENSION: &str = "desktop";
+
+    /// The user's desktop folder (`XDG_DESKTOP_DIR`), as `xdg-user-dirs` sets it.
+    fn desktop_dir() -> Option<PathBuf> {
+        let home = PathBuf::from(std::env::var_os("HOME")?);
+        let config =
+            std::env::var_os("XDG_CONFIG_HOME").map_or_else(|| home.join(".config"), PathBuf::from);
+        let from_file = std::fs::read_to_string(config.join("user-dirs.dirs"))
+            .ok()
+            .and_then(|text| {
+                text.lines().find_map(|line| {
+                    let value = line.trim().strip_prefix("XDG_DESKTOP_DIR=")?;
+                    let value = value.trim_matches('"');
+                    let value = value.strip_prefix("$HOME").map_or_else(
+                        || PathBuf::from(value),
+                        |rest| home.join(rest.trim_start_matches('/')),
+                    );
+                    Some(value)
+                })
+            });
+        Some(from_file.unwrap_or_else(|| home.join("Desktop")))
     }
+
+    pub fn folder(kind: ShortcutKind) -> Option<PathBuf> {
+        match kind {
+            ShortcutKind::Desktop => desktop_dir().filter(|d| d.is_dir()),
+            // Installed with the package, in /usr/share/applications.
+            ShortcutKind::StartMenu => None,
+        }
+    }
+
+    pub fn create_link(link: &Path, target: &Path, id: &str, name: &str) -> Result<()> {
+        let entry = format!(
+            "[Desktop Entry]
+Type=Application
+Name={name}
+Exec=\"{}\"
+Icon={id}
+Terminal=false
+Categories=Network;
+",
+            target.display()
+        );
+        let mut file = std::fs::File::create(link).map_err(|e| e.to_string())?;
+        file.write_all(entry.as_bytes())
+            .map_err(|e| e.to_string())?;
+        // Desktops only start launchers that are executable.
+        std::fs::set_permissions(link, std::fs::Permissions::from_mode(0o755))
+            .map_err(|e| e.to_string())
+    }
+
+    // Same signatures as on Windows, where these can fail.
+    #[allow(clippy::unnecessary_wraps)]
     pub fn set_process_id(_: &str) -> Result<()> {
         Ok(())
     }
-    pub fn create_link(_: &Path, _: &Path, _: &str) -> Result<()> {
-        Err("not supported".into())
-    }
+
+    #[allow(clippy::unnecessary_wraps)]
     pub fn register_aumid(_: &str, _: &str, _: Option<&Path>) -> Result<()> {
         Ok(())
     }

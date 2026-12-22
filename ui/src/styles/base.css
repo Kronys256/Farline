@@ -28,9 +28,9 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-/* In the Tauri window, Mica shows through the chrome; content areas paint their own background. */
-html.is-tauri,
-html.is-tauri body {
+/* In the Windows app, Mica shows through the chrome; content areas paint their own background. */
+html.is-tauri.is-windows,
+html.is-tauri.is-windows body {
   background: transparent;
 }
 

@@ -88,6 +88,7 @@ const de: typeof fr = {
   error: {
     serviceNotRunning:
       'Der {app}-Dienst läuft nicht. Starte ihn über die Windows-Dienste oder installiere {app} neu.',
+    serviceNotRunningLinux: 'Der {app}-Dienst läuft nicht. Führe „sudo systemctl start {service}“ in einem Terminal aus oder installiere {app} neu.',
     untrustedService:
       'Ein unbekanntes Programm gibt sich als {app}-Dienst aus. Sicherheitshalber wurde nichts gesendet.',
     tokenRejected: 'Nord hat dieses Token abgelehnt. Prüfe, ob es vollständig und nicht abgelaufen ist.',
@@ -113,6 +114,7 @@ const de: typeof fr = {
     title: 'Verbinde {app} mit deinem Nord-Konto',
     intro:
       '{app} nutzt ein Zugriffstoken deines NordVPN-Kontos. Es bleibt auf diesem PC in der Windows-Anmeldeinformationsverwaltung und geht nur an api.nordvpn.com.',
+    introLinux: '{app} nutzt ein Zugriffstoken deines NordVPN-Kontos. Es bleibt auf diesem PC im Schlüsselbund des Systems (GNOME Keyring oder KWallet) und geht nur an api.nordvpn.com.',
     step1: 'Öffne die Seite „Access tokens“ in Nord Account.',
     step1Button: 'Nord Account öffnen',
     step2: 'Erzeuge ein neues Token und kopiere es.',
@@ -143,6 +145,8 @@ const de: typeof fr = {
     downloadingUnknown: 'Wird heruntergeladen…',
     installing: 'Wird installiert…',
     note: 'Windows fragt nach Administratorrechten, wie bei der ersten Installation. Die VPN-Verbindung wird während der Installation getrennt.',
+    noteLinux: 'Lade das .deb- oder .rpm-Paket dieser Version herunter und installiere es wie beim ersten Mal. Die VPN-Verbindung wird während der Installation getrennt.',
+    download: 'Herunterladen',
     failed: 'Das Update konnte nicht installiert werden. Versuche es später erneut.',
     newsEyebrow: 'Neuigkeiten',
     newsTitle: '{app} {version}',
@@ -198,6 +202,7 @@ const de: typeof fr = {
     app: 'App',
     appearance: 'Darstellung',
     autostart: 'Mit Windows starten',
+    autostartLinux: 'Bei der Anmeldung starten',
     theme: 'Design',
     palette: 'Farben',
     themeSystem: 'System',

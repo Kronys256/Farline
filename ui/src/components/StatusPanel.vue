@@ -4,13 +4,14 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import CountryList from '@/components/CountryList.vue';
 import { formatBytes, formatDuration, formatPercent, formatRate } from '@/lib/format';
+import { platformKey } from '@/lib/platform';
 import { shortName } from '@/lib/search';
 import { useCatalog } from '@/stores/catalog';
 import { useConnection } from '@/stores/connection';
 import { useSettings } from '@/stores/settings';
 import { useUi } from '@/stores/ui';
 
-const { t, locale } = useI18n();
+const { t, te, locale } = useI18n();
 const app = __BRAND__.name;
 const catalog = useCatalog();
 const connection = useConnection();
@@ -62,7 +63,7 @@ const switchTo = computed(() => {
 const insights = computed(() => connection.insights);
 const errorText = computed(() => {
   const e = connection.actionError ?? connection.report.error;
-  return e ? t(`error.${e.code}`, { app }) : '';
+  return e ? t(platformKey(`error.${e.code}`, te), { app, service: __BRAND__.id }) : '';
 });
 
 function primary() {

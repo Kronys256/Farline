@@ -113,7 +113,7 @@ const progressText = computed(() => {
 
         <footer class="foot">
           <template v-if="mode === 'offer'">
-            <p class="note">{{ t('update.note') }}</p>
+            <p class="note">{{ t(updates.available?.installable ? 'update.note' : 'update.noteLinux') }}</p>
             <div v-if="updates.progress" class="progress" role="status">
               <div
                 class="bar"
@@ -133,7 +133,7 @@ const progressText = computed(() => {
                 {{ t('update.later') }}
               </button>
               <button class="btn btn-primary" type="button" :disabled="updates.installing" @click="updates.install()">
-                {{ t('update.install') }}
+                {{ t(updates.available?.installable ? 'update.install' : 'update.download') }}
               </button>
             </div>
           </template>

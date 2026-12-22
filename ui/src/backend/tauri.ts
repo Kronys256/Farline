@@ -59,6 +59,7 @@ export function createTauriBackend(): Backend {
       channel.onmessage = onProgress;
       await call('install_update', { onProgress: channel });
     },
+    openReleasePage: () => call('open_release_page'),
     shortcuts: () => call('shortcuts'),
     setShortcut: (kind, enabled) => call('set_shortcut', { kind, enabled }),
     openTokenPage: () => call('open_token_page'),

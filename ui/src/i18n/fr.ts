@@ -86,6 +86,7 @@ export default {
   error: {
     serviceNotRunning:
       'Le service {app} ne tourne pas. Relance-le depuis les services Windows, ou réinstalle {app}.',
+    serviceNotRunningLinux: 'Le service {app} ne tourne pas. Lance « sudo systemctl start {service} » dans un terminal, ou réinstalle {app}.',
     untrustedService:
       'Un programme inconnu se fait passer pour le service {app}. Par sécurité, rien n’a été envoyé.',
     tokenRejected: 'Nord refuse ce jeton. Vérifie qu’il est complet et qu’il n’a pas expiré.',
@@ -111,6 +112,7 @@ export default {
     title: 'Relie {app} à ton compte Nord',
     intro:
       '{app} utilise un jeton d’accès de ton compte NordVPN. Il reste sur ce PC, dans le Gestionnaire d’identifiants de Windows, et ne part que vers api.nordvpn.com.',
+    introLinux: '{app} utilise un jeton d’accès de ton compte NordVPN. Il reste sur ce PC, dans le trousseau du système (GNOME Keyring ou KWallet), et ne part que vers api.nordvpn.com.',
     step1: 'Ouvre la page des jetons d’accès de Nord Account.',
     step1Button: 'Ouvrir Nord Account',
     step2: 'Génère un nouveau jeton, puis copie-le.',
@@ -141,6 +143,8 @@ export default {
     downloadingUnknown: 'Téléchargement…',
     installing: 'Installation…',
     note: 'Windows va demander l’autorisation administrateur, comme à la première installation. La connexion VPN est coupée le temps de l’installation.',
+    noteLinux: 'Télécharge le paquet .deb ou .rpm de cette version et installe-le comme la première fois. La connexion VPN est coupée le temps de l’installation.',
+    download: 'Télécharger',
     failed: 'La mise à jour n’a pas pu être installée. Réessaie plus tard.',
     newsEyebrow: 'Quoi de neuf',
     newsTitle: '{app} {version}',
@@ -196,6 +200,7 @@ export default {
     app: 'Application',
     appearance: 'Apparence',
     autostart: 'Lancer au démarrage de Windows',
+    autostartLinux: 'Lancer à l’ouverture de session',
     theme: 'Thème',
     palette: 'Couleurs',
     themeSystem: 'Système',

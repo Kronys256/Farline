@@ -133,6 +133,7 @@ pub fn run() {
             commands::set_shortcut,
             update::check_update,
             update::install_update,
+            update::open_release_page,
         ])
         .run(context)
         .expect("error while running the app");

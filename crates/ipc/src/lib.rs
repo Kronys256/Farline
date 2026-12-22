@@ -9,10 +9,10 @@
 //! - `connect` carries keys and an endpoint, never a raw configuration or a file
 //!   path. Unknown fields are rejected.
 //!
-//! Messages and framing are transport agnostic. On Windows, [`client`] opens the
-//! manager's named pipe; a Unix socket can be used on Linux later.
+//! Messages and framing are transport agnostic: [`client`] opens the
+//! manager's named pipe on Windows and its Unix socket on Linux.
 
-#[cfg(windows)]
+#[cfg(any(windows, unix))]
 pub mod client;
 pub mod codec;
 pub mod messages;

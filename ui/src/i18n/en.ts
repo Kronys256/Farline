@@ -86,6 +86,7 @@ const en: typeof fr = {
   },
   error: {
     serviceNotRunning: 'The {app} service is not running. Start it from Windows Services, or reinstall {app}.',
+    serviceNotRunningLinux: 'The {app} service is not running. Run “sudo systemctl start {service}” in a terminal, or reinstall {app}.',
     untrustedService: 'An unknown program is posing as the {app} service. Nothing was sent, to be safe.',
     tokenRejected: 'Nord refused this token. Check that it is complete and has not expired.',
     tokenMissing: 'No token saved.',
@@ -110,6 +111,7 @@ const en: typeof fr = {
     title: 'Link {app} to your Nord account',
     intro:
       '{app} uses an access token from your NordVPN account. It stays on this PC, in Windows Credential Manager, and only goes to api.nordvpn.com.',
+    introLinux: '{app} uses an access token from your NordVPN account. It stays on this PC, in the system keyring (GNOME Keyring or KWallet), and only goes to api.nordvpn.com.',
     step1: 'Open the access tokens page of Nord Account.',
     step1Button: 'Open Nord Account',
     step2: 'Generate a new token, then copy it.',
@@ -140,6 +142,8 @@ const en: typeof fr = {
     downloadingUnknown: 'Downloading…',
     installing: 'Installing…',
     note: 'Windows will ask for administrator rights, as for the first install. The VPN connection is cut while it installs.',
+    noteLinux: 'Download this version’s .deb or .rpm package and install it as the first time. The VPN connection is cut while it installs.',
+    download: 'Download',
     failed: 'The update could not be installed. Try again later.',
     newsEyebrow: 'What’s new',
     newsTitle: '{app} {version}',
@@ -194,6 +198,7 @@ const en: typeof fr = {
     app: 'App',
     appearance: 'Appearance',
     autostart: 'Start with Windows',
+    autostartLinux: 'Start when I sign in',
     theme: 'Theme',
     palette: 'Colors',
     themeSystem: 'System',

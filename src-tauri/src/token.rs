@@ -1,6 +1,8 @@
-//! The NordVPN access token, kept in the Windows Credential Manager of the
-//! current user (a generic credential, readable only by that user's session).
-//! It never goes to disk in clear text, to the logs or to the web view.
+//! The NordVPN access token, kept in the user's own credential store: the
+//! Windows Credential Manager (a generic credential of that user's session),
+//! or on Linux the desktop keyring through the Secret Service API (GNOME
+//! Keyring, `KWallet`). It never goes to disk in clear text, to the logs or to
+//! the web view.
 
 use app_core::AccessToken;
 use zeroize::Zeroizing;
@@ -96,23 +98,74 @@ mod imp {
     }
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "linux")]
 mod imp {
-    //! Linux and macOS stores come with v2.
+    //! Secret Service through `oo7`, whose API is async only. Each call runs
+    //! on a thread of its own with a small runtime: callers may themselves be
+    //! on a runtime thread, where blocking on another future would panic.
     use zeroize::Zeroizing;
 
     use super::TokenStoreError;
 
-    pub fn write(_: &str, _: &[u8]) -> Result<(), TokenStoreError> {
-        Err(TokenStoreError::Os(
-            "no credential store on this platform yet".into(),
-        ))
+    fn os(e: &oo7::Error) -> TokenStoreError {
+        TokenStoreError::Os(e.to_string())
     }
-    pub fn read(_: &str) -> Result<Option<Zeroizing<Vec<u8>>>, TokenStoreError> {
-        Ok(None)
+
+    fn run<T: Send>(
+        f: impl AsyncFnOnce(oo7::Keyring) -> Result<T, TokenStoreError> + Send,
+    ) -> Result<T, TokenStoreError> {
+        std::thread::scope(|s| {
+            s.spawn(|| {
+                let rt = tokio::runtime::Builder::new_current_thread()
+                    .enable_all()
+                    .build()
+                    .map_err(|e| TokenStoreError::Os(e.to_string()))?;
+                rt.block_on(async {
+                    let keyring = oo7::Keyring::new().await.map_err(|e| os(&e))?;
+                    f(keyring).await
+                })
+            })
+            .join()
+            .unwrap_or_else(|_| Err(TokenStoreError::Os("keyring thread panicked".into())))
+        })
     }
-    pub fn delete(_: &str) -> Result<(), TokenStoreError> {
-        Ok(())
+
+    fn attributes(target: &str) -> [(&'static str, &str); 2] {
+        [("application", app_brand::ID), ("target", target)]
+    }
+
+    pub fn write(target: &str, secret: &[u8]) -> Result<(), TokenStoreError> {
+        let label = format!("{} — NordVPN access token", app_brand::NAME);
+        let secret = Zeroizing::new(secret.to_vec());
+        run(async |keyring| {
+            keyring
+                .create_item(&label, &attributes(target), secret.to_vec(), true)
+                .await
+                .map_err(|e| os(&e))
+        })
+    }
+
+    pub fn read(target: &str) -> Result<Option<Zeroizing<Vec<u8>>>, TokenStoreError> {
+        run(async |keyring| {
+            let items = keyring
+                .search_items(&attributes(target))
+                .await
+                .map_err(|e| os(&e))?;
+            let Some(item) = items.first() else {
+                return Ok(None);
+            };
+            let secret = item.secret().await.map_err(|e| os(&e))?;
+            Ok(Some(Zeroizing::new(secret.as_bytes().to_vec())))
+        })
+    }
+
+    pub fn delete(target: &str) -> Result<(), TokenStoreError> {
+        run(async |keyring| {
+            keyring
+                .delete(&attributes(target))
+                .await
+                .map_err(|e| os(&e))
+        })
     }
 }
 

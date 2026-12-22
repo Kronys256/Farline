@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import { platformKey } from '@/lib/platform';
 import { ExternalLink, Eye, EyeOff, TriangleAlert } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBackend } from '@/backend/instance';
 import { useSession } from '@/stores/session';
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 const session = useSession();
 const app = __BRAND__.name;
+const service = __BRAND__.id;
 
 const token = ref('');
 const reveal = ref(false);
@@ -24,7 +26,7 @@ function submit() {
     <div class="column card">
       <p class="eyebrow">{{ t('onboarding.eyebrow') }}</p>
       <h1>{{ t('onboarding.title', { app }) }}</h1>
-      <p class="intro">{{ t('onboarding.intro', { app }) }}</p>
+      <p class="intro">{{ t(platformKey('onboarding.intro', te), { app }) }}</p>
 
       <ol class="steps">
         <li>
@@ -71,7 +73,7 @@ function submit() {
             </div>
             <p v-if="session.signInError" id="token-error" class="error" role="alert">
               <TriangleAlert :size="16" :stroke-width="2.2" aria-hidden="true" />
-              {{ t(`error.${session.signInError.code}`, { app }) }}
+              {{ t(platformKey(`error.${session.signInError.code}`, te), { app, service }) }}
             </p>
             <button class="btn btn-primary submit" type="submit" :disabled="!canSubmit">
               {{ session.signingIn ? t('onboarding.checking') : t('onboarding.submit') }}

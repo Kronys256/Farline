@@ -43,13 +43,82 @@
 }
 
 /*
- * Palettes (setting "Colours"): Clay (the default), Cosmic, Arcade, Control
- * room, Sage and Rainbow come from Lasso; Chart is Farline's first look. Each
- * keeps Lasso's surfaces and accent; the chart colours (water, land, cities,
+ * Palettes (setting "Colours"): Chart (Relevé, the default) is Farline's own;
+ * Clay, Cosmic, Arcade, Control room, Sage and Rainbow come from Lasso. Each
+ * keeps its surfaces and accent; the chart colours (water, land, cities,
  * course) are derived from them, then nudged until every pair passes.
  */
 
 :root,
+[data-palette='releve'][data-theme='light'] {
+  color-scheme: light;
+  --paper: #f5f1e6;
+  --surface: #ede7d8;
+  --panel: #fbf8f1;
+  --panel-2: #fffdf8;
+  --panel-3: #e8e1d0;
+  --ink: #1f2b3d;
+  --ink-2: #566170;
+  --rule: #ddd4c1;
+  --rule-2: #bdb29a;
+  --water: #e0e4dd;
+  --land: #f9f6ed;
+  --coast: #3a4658;
+  --border: #9e9a8d;
+  --graticule: #c7ccc9;
+  --city: #1f6f8b;
+  --city-edge: #f5f1e6;
+  --balise: #c4501a;
+  --on-balise: #ffffff;
+  --balise-text: #ba4c18;
+  --accent-fill: #c4501a;
+  --on-accent: #ffffff;
+  --carmine: #b3262f;
+  --on-carmine: #ffffff;
+  --ok: #2f7a45;
+  --focus: #1f2b3d;
+  --accent-soft: rgb(196 80 26 / 0.13);
+  --accent-line: rgb(196 80 26 / 0.5);
+  --chrome: rgb(237 231 216 / 0.72);
+  --shadow: 0 12px 32px -12px rgb(31 43 61 / 0.3), 0 0 0 1px rgb(31 43 61 / 0.04);
+  --shadow-sm: 0 6px 16px -8px rgb(31 43 61 / 0.3);
+}
+
+[data-theme='dark']:not([data-palette]),
+[data-palette='releve'][data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #18212c;
+  --surface: #1b2531;
+  --panel: #1f2a37;
+  --panel-2: #253242;
+  --panel-3: #2b3846;
+  --ink: #e9e4d8;
+  --ink-2: #a3acb8;
+  --rule: #2b3644;
+  --rule-2: #435163;
+  --water: #151e28;
+  --land: #222f3d;
+  --coast: #c4cad3;
+  --border: #606c7c;
+  --graticule: #2f3842;
+  --city: #6bb3cf;
+  --city-edge: #18212c;
+  --balise: #f0893c;
+  --on-balise: #18212c;
+  --balise-text: #f0893c;
+  --accent-fill: #f0893c;
+  --on-accent: #18212c;
+  --carmine: #f07a72;
+  --on-carmine: #18212c;
+  --ok: #7cc492;
+  --focus: #e9e4d8;
+  --accent-soft: rgb(240 137 60 / 0.17);
+  --accent-line: rgb(240 137 60 / 0.5);
+  --chrome: rgb(27 37 49 / 0.72);
+  --shadow: 0 14px 36px -14px rgb(0 0 0 / 0.7);
+  --shadow-sm: 0 8px 20px -10px rgb(0 0 0 / 0.6);
+}
+
 [data-palette='clay'][data-theme='light'] {
   color-scheme: light;
   --paper: #f7eee6;
@@ -84,7 +153,6 @@
   --shadow-sm: 0 6px 16px -8px rgb(43 33 28 / 0.3);
 }
 
-[data-theme='dark']:not([data-palette]),
 [data-palette='clay'][data-theme='dark'] {
   color-scheme: dark;
   --paper: #1c1612;
@@ -455,74 +523,6 @@
   --accent-soft: rgb(165 180 252 / 0.17);
   --accent-line: rgb(165 180 252 / 0.5);
   --chrome: rgb(24 24 27 / 0.72);
-  --shadow: 0 14px 36px -14px rgb(0 0 0 / 0.7);
-  --shadow-sm: 0 8px 20px -10px rgb(0 0 0 / 0.6);
-}
-
-[data-palette='releve'][data-theme='light'] {
-  color-scheme: light;
-  --paper: #f5f1e6;
-  --surface: #ede7d8;
-  --panel: #fbf8f1;
-  --panel-2: #fffdf8;
-  --panel-3: #e8e1d0;
-  --ink: #1f2b3d;
-  --ink-2: #566170;
-  --rule: #ddd4c1;
-  --rule-2: #bdb29a;
-  --water: #e0e4dd;
-  --land: #f9f6ed;
-  --coast: #3a4658;
-  --border: #9e9a8d;
-  --graticule: #c7ccc9;
-  --city: #1f6f8b;
-  --city-edge: #f5f1e6;
-  --balise: #c4501a;
-  --on-balise: #ffffff;
-  --balise-text: #ba4c18;
-  --accent-fill: #c4501a;
-  --on-accent: #ffffff;
-  --carmine: #b3262f;
-  --on-carmine: #ffffff;
-  --ok: #2f7a45;
-  --focus: #1f2b3d;
-  --accent-soft: rgb(196 80 26 / 0.13);
-  --accent-line: rgb(196 80 26 / 0.5);
-  --chrome: rgb(237 231 216 / 0.72);
-  --shadow: 0 12px 32px -12px rgb(31 43 61 / 0.3), 0 0 0 1px rgb(31 43 61 / 0.04);
-  --shadow-sm: 0 6px 16px -8px rgb(31 43 61 / 0.3);
-}
-
-[data-palette='releve'][data-theme='dark'] {
-  color-scheme: dark;
-  --paper: #18212c;
-  --surface: #1b2531;
-  --panel: #1f2a37;
-  --panel-2: #253242;
-  --panel-3: #2b3846;
-  --ink: #e9e4d8;
-  --ink-2: #a3acb8;
-  --rule: #2b3644;
-  --rule-2: #435163;
-  --water: #151e28;
-  --land: #222f3d;
-  --coast: #c4cad3;
-  --border: #606c7c;
-  --graticule: #2f3842;
-  --city: #6bb3cf;
-  --city-edge: #18212c;
-  --balise: #f0893c;
-  --on-balise: #18212c;
-  --balise-text: #f0893c;
-  --accent-fill: #f0893c;
-  --on-accent: #18212c;
-  --carmine: #f07a72;
-  --on-carmine: #18212c;
-  --ok: #7cc492;
-  --focus: #e9e4d8;
-  --accent-soft: rgb(240 137 60 / 0.17);
-  --accent-line: rgb(240 137 60 / 0.5);
-  --chrome: rgb(27 37 49 / 0.72);
   --shadow: 0 14px 36px -14px rgb(0 0 0 / 0.7);
   --shadow-sm: 0 8px 20px -10px rgb(0 0 0 / 0.6);
 }

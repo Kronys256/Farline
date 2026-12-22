@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). The app shows these notes when it offers an update and after it is updated.
 
+## [Unreleased]
+
+### Changed
+
+- Chart (Relevé), Farline's own palette, is the default again, and comes first among the colours.
+
 ## [1.0.0] - 2026-12-22
 
 First release.

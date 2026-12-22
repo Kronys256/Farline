@@ -14,13 +14,13 @@ const MAX_PLACES: usize = 64;
 
 /// The colour palettes (`ui/src/lib/palettes.ts`).
 pub const PALETTES: [&str; 7] = [
+    "releve",
     "clay",
     "cosmique",
     "arcade",
     "controle",
     "sauge",
     "arcenciel",
-    "releve",
 ];
 
 /// The interface languages (`ui/src/i18n/index.ts`), besides `system`.
@@ -77,7 +77,7 @@ impl Default for Settings {
             check_updates: true,
             last_seen_version: None,
             theme: "system".into(),
-            palette: "clay".into(),
+            palette: "releve".into(),
             locale: "system".into(),
             favorites: Vec::new(),
             recents: Vec::new(),

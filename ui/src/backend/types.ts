@@ -192,7 +192,7 @@ export const defaultSettings = (): Settings => ({
   checkUpdates: true,
   lastSeenVersion: null,
   theme: 'system',
-  palette: 'clay',
+  palette: 'releve',
   locale: 'system',
   favorites: [],
   recents: [],

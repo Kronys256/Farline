@@ -71,8 +71,8 @@ const THEMES: [string, Record<string, string>][] = PALETTES.flatMap((p): [string
   ]),
 );
 
-it('has Clay, the palettes of Lasso and Chart', () => {
-  expect(PALETTES).toEqual(['clay', 'cosmique', 'arcade', 'controle', 'sauge', 'arcenciel', 'releve']);
+it('has Chart and the palettes of Lasso', () => {
+  expect(PALETTES).toEqual(['releve', 'clay', 'cosmique', 'arcade', 'controle', 'sauge', 'arcenciel']);
 });
 
 describe.each(THEMES)('%s theme', (_, vars) => {

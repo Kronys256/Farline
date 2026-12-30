@@ -3,12 +3,14 @@
  * `AppError` objects; anything else is wrapped as `internal`.
  */
 import { Channel, invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import {
   isAppError,
   type AppError,
   type Backend,
   type StatusReport,
+  type TokenWatch,
   type TunnelStats,
   type UpdateProgress,
 } from './types';
@@ -31,8 +33,10 @@ async function call<T>(command: string, args?: Record<string, unknown>): Promise
 export function createTauriBackend(): Backend {
   const win = getCurrentWindow();
   return {
-    hasToken: () => call('has_token'),
-    signIn: (token) => call('sign_in', { token }),
+    account: () => call('account'),
+    signIn: (token, keepKey) => call('sign_in', { token, keepKey }),
+    signInCopied: (keepKey) => call('sign_in_copied', { keepKey }),
+    setKeyKept: (keep) => call('set_key_kept', { keep }),
     signOut: () => call('sign_out'),
     catalog: () => call('catalog'),
     insights: () => call('ip_insights'),
@@ -62,7 +66,21 @@ export function createTauriBackend(): Backend {
     openReleasePage: () => call('open_release_page'),
     shortcuts: () => call('shortcuts'),
     setShortcut: (kind, enabled) => call('set_shortcut', { kind, enabled }),
-    openTokenPage: () => call('open_token_page'),
+    async openTokenPage(onWatch) {
+      const channel = new Channel<TokenWatch>();
+      channel.onmessage = onWatch;
+      await call('open_token_page', { channel });
+    },
+    stopTokenWatch: () => call('stop_token_watch'),
+    setCountryNames: (names) => call('set_country_names', { names }),
+    async listen(events) {
+      // Names in src-tauri/src/tray.rs.
+      const stops = await Promise.all([
+        listen('settings-changed', () => events.onSettingsChanged()),
+        listen('open-settings', () => events.onOpenSettings()),
+      ]);
+      return () => stops.forEach((stop) => stop());
+    },
     window: {
       minimize: () => win.minimize(),
       toggleMaximize: () => win.toggleMaximize(),

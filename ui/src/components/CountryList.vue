@@ -5,10 +5,10 @@
  * connect), or moves there when already connected.
  */
 import { Search, X } from '@lucide/vue';
-import { computed, nextTick, ref, watch, watchEffect } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { PlaceKey } from '@/backend';
-import { flagUrl } from '@/lib/flags';
+import { useFlags } from '@/lib/flags';
 import { normalize } from '@/lib/search';
 import { useCatalog } from '@/stores/catalog';
 import { useConnection } from '@/stores/connection';
@@ -50,15 +50,7 @@ const shown = computed(() => {
   return rows.value.filter((r) => normalize(r.label).includes(q) || r.code.toLowerCase() === q);
 });
 
-const flags = ref<Record<string, string>>({});
-watchEffect(() => {
-  for (const row of rows.value) {
-    if (row.code in flags.value) continue;
-    void flagUrl(row.code).then((url) => {
-      if (url) flags.value = { ...flags.value, [row.code]: url };
-    });
-  }
-});
+const flags = useFlags(() => rows.value.map((r) => r.code));
 
 /** Country of the current (or requested) connection. */
 const currentKey = computed(() => {
@@ -81,16 +73,8 @@ watch(
   { immediate: true },
 );
 
-const locked = computed(
-  () =>
-    connection.busy ||
-    !!connection.serviceError ||
-    connection.state === 'disconnecting' ||
-    (connection.state === 'disconnected' && !!connection.report.conflict),
-);
-
 function pick(row: Row) {
-  if (locked.value) return;
+  if (connection.locked) return;
   ui.select(row.key);
   if (row.key === currentKey.value && connection.isActive) return;
   void connection.connect(row.key);
@@ -125,7 +109,7 @@ function pick(row: Row) {
           class="row"
           type="button"
           :class="{ current: row.key === currentKey, protected: row.key === currentKey && connection.state === 'connected', dim: connection.p2pOnly && !row.p2p }"
-          :disabled="locked || (connection.p2pOnly && !row.p2p)"
+          :disabled="connection.locked || (connection.p2pOnly && !row.p2p)"
           :aria-current="row.key === currentKey ? 'location' : undefined"
           :title="t('countries.connect', { country: row.label })"
           @click="pick(row)"

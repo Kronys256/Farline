@@ -15,6 +15,7 @@
 !define APP_SERVICE_EXE "farline-service.exe"
 !define APP_RUN_VALUE "Farline"
 !define APP_TOKEN_CREDENTIAL "farline/nord-access-token"
+!define APP_KEY_CREDENTIAL "farline/wireguard-key"
 
 Var AppServiceExit
 Var AppStartMenuBox
@@ -146,10 +147,12 @@ Var AppStartMenuBox
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
-  ; "Delete the application data" ticked: also erase the access token from the
+  ; "Delete the application data" ticked: also erase the access token and the key from the
   ; Credential Manager (the uninstaller runs for the same Windows user).
   ${If} $DeleteAppDataCheckboxState = 1
     nsExec::ExecToLog 'cmdkey.exe /delete:${APP_TOKEN_CREDENTIAL}'
+    Pop $AppServiceExit
+    nsExec::ExecToLog 'cmdkey.exe /delete:${APP_KEY_CREDENTIAL}'
     Pop $AppServiceExit
   ${EndIf}
 !macroend

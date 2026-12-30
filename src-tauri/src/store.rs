@@ -2,6 +2,7 @@
 //! (`%APPDATA%\<identifier>\settings.json`) and a one-hour cache of the server
 //! catalog (`%LOCALAPPDATA%\<identifier>\catalog.json`). No secret goes here.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -9,8 +10,15 @@ use app_core::catalog::Catalog;
 use app_core::conf::{DnsChoice, validate_dns};
 use serde::{Deserialize, Serialize};
 
+use crate::vpn::Target;
+
 pub const CATALOG_TTL: Duration = Duration::from_secs(3600);
 const MAX_PLACES: usize = 64;
+/// Same as `MAX_RECENTS` in `ui/src/stores/settings.ts`.
+const MAX_RECENTS: usize = 8;
+
+/// Country names by ISO code, in the language of the window.
+pub type CountryNames = BTreeMap<String, String>;
 
 /// The colour palettes (`ui/src/lib/palettes.ts`).
 pub const PALETTES: [&str; 7] = [
@@ -47,6 +55,8 @@ pub struct Settings {
     pub start_minimized: bool,
     /// `off`, `quick` (least busy server nearby) or `last` (most recent place).
     pub connect_on_launch: String,
+    /// Where quick connect goes; `None` for the fastest server.
+    pub preferred: Option<String>,
     /// Windows notifications on connection changes.
     pub notifications: bool,
     /// Never pick or offer servers in a virtual location.
@@ -72,6 +82,7 @@ impl Default for Settings {
             autostart: false,
             start_minimized: true,
             connect_on_launch: "off".into(),
+            preferred: None,
             notifications: true,
             hide_virtual: false,
             check_updates: true,
@@ -105,6 +116,14 @@ fn is_place_key(key: &str) -> bool {
 }
 
 impl Settings {
+    /// Where quick connect goes.
+    pub fn quick_target(&self) -> Target {
+        self.preferred
+            .as_deref()
+            .and_then(Target::from_place_key)
+            .unwrap_or(Target::Quick { p2p: false })
+    }
+
     /// The options of a connection made by the app itself (tray, launch).
     pub fn connect_options(&self) -> app_ipc::ConnectOptions {
         app_ipc::ConnectOptions {
@@ -138,6 +157,9 @@ impl Settings {
         if !matches!(self.connect_on_launch.as_str(), "off" | "quick" | "last") {
             return Err(SettingsError::Invalid("connectOnLaunch"));
         }
+        if self.preferred.as_deref().is_some_and(|k| !is_place_key(k)) {
+            return Err(SettingsError::Invalid("preferred"));
+        }
         for list in [&self.favorites, &self.recents] {
             if list.len() > MAX_PLACES || !list.iter().all(|k| is_place_key(k)) {
                 return Err(SettingsError::Invalid("places"));
@@ -154,8 +176,9 @@ impl Settings {
 
 #[derive(Debug, Clone)]
 pub struct Store {
-    settings_file: PathBuf,
-    catalog_file: PathBuf,
+    settings: PathBuf,
+    catalog: PathBuf,
+    names: PathBuf,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -184,14 +207,15 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 impl Store {
     pub fn new(config_dir: &Path, cache_dir: &Path) -> Self {
         Self {
-            settings_file: config_dir.join("settings.json"),
-            catalog_file: cache_dir.join("catalog.json"),
+            settings: config_dir.join("settings.json"),
+            catalog: cache_dir.join("catalog.json"),
+            names: cache_dir.join("countries.json"),
         }
     }
 
     /// Missing or unreadable settings fall back to the defaults.
     pub fn load_settings(&self) -> Settings {
-        std::fs::read(&self.settings_file)
+        std::fs::read(&self.settings)
             .ok()
             .and_then(|b| serde_json::from_slice::<Settings>(&b).ok())
             .filter(|s| s.validate().is_ok())
@@ -200,12 +224,37 @@ impl Store {
 
     pub fn save_settings(&self, settings: &Settings) -> std::io::Result<()> {
         let bytes = serde_json::to_vec_pretty(settings).map_err(std::io::Error::other)?;
-        write_atomic(&self.settings_file, &bytes)
+        write_atomic(&self.settings, &bytes)
+    }
+
+    /// Puts a place first in the recent ones, for a connection made without
+    /// the window.
+    pub fn push_recent(&self, key: &str) -> std::io::Result<()> {
+        let mut settings = self.load_settings();
+        settings.recents.retain(|k| k != key);
+        settings.recents.insert(0, key.to_owned());
+        settings.recents.truncate(MAX_RECENTS);
+        self.save_settings(&settings)
+    }
+
+    /// Kept on disk: a notification at start comes before the window is ready.
+    pub fn save_country_names(&self, names: &CountryNames) -> std::io::Result<()> {
+        write_atomic(
+            &self.names,
+            &serde_json::to_vec(names).map_err(std::io::Error::other)?,
+        )
+    }
+
+    pub fn load_country_names(&self) -> CountryNames {
+        std::fs::read(&self.names)
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default()
     }
 
     /// The cached catalog and its age, if any.
     pub fn load_catalog(&self) -> Option<(Catalog, Duration)> {
-        let bytes = std::fs::read(&self.catalog_file).ok()?;
+        let bytes = std::fs::read(&self.catalog).ok()?;
         let cached: CachedCatalog = serde_json::from_slice(&bytes).ok()?;
         let age = Duration::from_secs(now_s().saturating_sub(cached.fetched_unix_s));
         Some((cached.catalog, age))
@@ -217,15 +266,16 @@ impl Store {
             catalog: catalog.clone(),
         };
         write_atomic(
-            &self.catalog_file,
+            &self.catalog,
             &serde_json::to_vec(&cached).map_err(std::io::Error::other)?,
         )
     }
 
     /// Erases everything the app wrote (sign out).
     pub fn clear(&self) {
-        let _ = std::fs::remove_file(&self.settings_file);
-        let _ = std::fs::remove_file(&self.catalog_file);
+        let _ = std::fs::remove_file(&self.settings);
+        let _ = std::fs::remove_file(&self.catalog);
+        let _ = std::fs::remove_file(&self.names);
     }
 }
 
@@ -280,6 +330,32 @@ mod tests {
             ..Settings::default()
         };
         assert!(s.validate().is_err());
+    }
+
+    #[test]
+    fn preferred_place() {
+        let mut s = Settings::default();
+        assert!(matches!(s.quick_target(), Target::Quick { .. }));
+        s.preferred = Some("city:2".into());
+        assert!(s.validate().is_ok());
+        assert!(matches!(s.quick_target(), Target::City { city_id: 2, .. }));
+        s.preferred = Some("planet:2".into());
+        assert!(s.validate().is_err());
+    }
+
+    #[test]
+    fn recents_from_outside_the_window() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::new(dir.path(), dir.path());
+        for id in 1..=9 {
+            store.push_recent(&format!("country:{id}")).unwrap();
+        }
+        store.push_recent("country:5").unwrap();
+        let recents = store.load_settings().recents;
+        assert_eq!(recents.len(), MAX_RECENTS);
+        assert_eq!(recents[0], "country:5");
+        assert_eq!(recents[1], "country:9");
+        assert_eq!(recents.iter().filter(|k| *k == "country:5").count(), 1);
     }
 
     #[test]

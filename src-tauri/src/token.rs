@@ -1,10 +1,10 @@
-//! The NordVPN access token, kept in the user's own credential store: the
-//! Windows Credential Manager (a generic credential of that user's session),
-//! or on Linux the desktop keyring through the Secret Service API (GNOME
-//! Keyring, `KWallet`). It never goes to disk in clear text, to the logs or to
-//! the web view.
+//! The NordVPN access token and, if the user chose to stay signed in, their
+//! WireGuard key, kept in the user's own credential store: the Windows Credential Manager (generic credentials of that user's session), or on Linux
+//! the desktop keyring through the Secret Service API (GNOME Keyring,
+//! `KWallet`). They never go to disk in clear text, to the logs or back to the
+//! web view.
 
-use app_core::AccessToken;
+use app_core::{AccessToken, PrivateKey, WgKey};
 use zeroize::Zeroizing;
 
 #[derive(Debug, thiserror::Error)]
@@ -15,9 +15,32 @@ pub enum TokenStoreError {
     Corrupt,
 }
 
-/// Name of the generic credential, for example `farline/nord-access-token`.
-fn target() -> String {
-    format!("{}/nord-access-token", app_brand::ID)
+#[derive(Debug, Clone, Copy)]
+enum Item {
+    Token,
+    Key,
+}
+
+impl Item {
+    /// Name of the generic credential, for example `farline/nord-access-token`.
+    /// The uninstaller (`windows/hooks.nsh`) erases the same names.
+    fn target(self) -> String {
+        let name = match self {
+            Self::Token => "nord-access-token",
+            Self::Key => "wireguard-key",
+        };
+        format!("{}/{name}", app_brand::ID)
+    }
+
+    /// What a keyring browser shows.
+    #[cfg_attr(windows, allow(dead_code))]
+    fn label(self) -> String {
+        let what = match self {
+            Self::Token => "NordVPN access token",
+            Self::Key => "WireGuard key",
+        };
+        format!("{} — {what}", app_brand::NAME)
+    }
 }
 
 #[cfg(windows)]
@@ -38,7 +61,7 @@ mod imp {
         TokenStoreError::Os(e.message())
     }
 
-    pub fn write(target: &str, secret: &[u8]) -> Result<(), TokenStoreError> {
+    pub fn write(target: &str, _label: &str, secret: &[u8]) -> Result<(), TokenStoreError> {
         let mut name: Vec<u16> = target.encode_utf16().chain(Some(0)).collect();
         let mut user: Vec<u16> = "token".encode_utf16().chain(Some(0)).collect();
         let mut blob = Zeroizing::new(secret.to_vec());
@@ -134,12 +157,11 @@ mod imp {
         [("application", app_brand::ID), ("target", target)]
     }
 
-    pub fn write(target: &str, secret: &[u8]) -> Result<(), TokenStoreError> {
-        let label = format!("{} — NordVPN access token", app_brand::NAME);
+    pub fn write(target: &str, label: &str, secret: &[u8]) -> Result<(), TokenStoreError> {
         let secret = Zeroizing::new(secret.to_vec());
         run(async |keyring| {
             keyring
-                .create_item(&label, &attributes(target), secret.to_vec(), true)
+                .create_item(label, &attributes(target), secret.to_vec(), true)
                 .await
                 .map_err(|e| os(&e))
         })
@@ -169,25 +191,60 @@ mod imp {
     }
 }
 
+fn write(item: Item, secret: &[u8]) -> Result<(), TokenStoreError> {
+    imp::write(&item.target(), &item.label(), secret)
+}
+
+fn read(item: Item) -> Result<Option<Zeroizing<String>>, TokenStoreError> {
+    let Some(bytes) = imp::read(&item.target())? else {
+        return Ok(None);
+    };
+    let text = std::str::from_utf8(&bytes).map_err(|_| TokenStoreError::Corrupt)?;
+    Ok(Some(Zeroizing::new(text.to_owned())))
+}
+
 pub fn store(token: &AccessToken) -> Result<(), TokenStoreError> {
-    imp::write(&target(), token.expose().as_bytes())
+    write(Item::Token, token.expose().as_bytes())
 }
 
 pub fn load() -> Result<Option<AccessToken>, TokenStoreError> {
-    let Some(bytes) = imp::read(&target())? else {
+    let Some(text) = read(Item::Token)? else {
         return Ok(None);
     };
-    let text =
-        Zeroizing::new(String::from_utf8(bytes.to_vec()).map_err(|_| TokenStoreError::Corrupt)?);
     AccessToken::parse(&text)
         .map(Some)
         .map_err(|_| TokenStoreError::Corrupt)
 }
 
 pub fn exists() -> bool {
-    matches!(imp::read(&target()), Ok(Some(_)))
+    matches!(imp::read(&Item::Token.target()), Ok(Some(_)))
 }
 
-pub fn delete() -> Result<(), TokenStoreError> {
-    imp::delete(&target())
+pub fn store_key(key: &PrivateKey) -> Result<(), TokenStoreError> {
+    let text = Zeroizing::new(key.expose().to_base64());
+    write(Item::Key, text.as_bytes())
+}
+
+pub fn load_key() -> Result<Option<PrivateKey>, TokenStoreError> {
+    let Some(text) = read(Item::Key)? else {
+        return Ok(None);
+    };
+    WgKey::from_base64(&text)
+        .map(|k| Some(PrivateKey::new(k)))
+        .map_err(|_| TokenStoreError::Corrupt)
+}
+
+pub fn key_exists() -> bool {
+    matches!(imp::read(&Item::Key.target()), Ok(Some(_)))
+}
+
+pub fn delete_key() -> Result<(), TokenStoreError> {
+    imp::delete(&Item::Key.target())
+}
+
+/// Erases both, even if one of them fails.
+pub fn delete_all() -> Result<(), TokenStoreError> {
+    let key = delete_key();
+    imp::delete(&Item::Token.target())?;
+    key
 }

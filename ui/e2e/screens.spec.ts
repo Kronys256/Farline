@@ -86,6 +86,62 @@ test('onboarding rejects a bad token, then accepts a good one', async ({ page })
   await expect(page.getByRole('region', { name: 'État de la connexion' })).toBeVisible();
 });
 
+test('a copied token signs in by itself', async ({ page }) => {
+  await open(page, 'onboarding', 'light', 'fr', '&copy');
+  await page.getByRole('radio', { name: /Le jeton seul/ }).check();
+  await page.getByRole('button', { name: 'Ouvrir Nord Account' }).click();
+  await expect(page.getByText('En attente du jeton copié')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'État de la connexion' })).toBeVisible({ timeout: 5000 });
+  await page.getByRole('button', { name: 'Réglages' }).click();
+  await expect(page.getByRole('switch', { name: 'Rester connecté' })).not.toBeChecked();
+});
+
+test('the token is renewed from the settings, or not', async ({ page }) => {
+  await open(page, 'connected', 'dark');
+  const renew = async () => {
+    await page.getByRole('button', { name: 'Réglages' }).click();
+    await page.getByRole('switch', { name: 'Rester connecté' }).scrollIntoViewIfNeeded();
+    await settle(page);
+    await page.screenshot({ path: 'e2e/screens/dark-settings-account.png' });
+    await page.getByRole('button', { name: 'Renouveler le jeton' }).click();
+    await expect(page.getByRole('heading', { name: 'Renouvelle ton jeton' })).toBeVisible();
+  };
+  const status = page.getByRole('region', { name: 'État de la connexion' });
+  await renew();
+  await settle(page);
+  await page.screenshot({ path: 'e2e/screens/dark-renew.png' });
+  await page.getByRole('button', { name: 'Retour' }).click();
+  await expect(status.getByText('Protégé')).toBeVisible();
+  await renew();
+  await page.getByLabel('Jeton d’accès').fill('0123456789abcdef0123456789abcdef');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(status.getByText('Protégé')).toBeVisible();
+});
+
+test('a recent place connects in one click', async ({ page }) => {
+  await open(page, 'connected', 'light');
+  const recents = page.getByRole('region', { name: 'Récents' });
+  await expect(recents.locator('[aria-current]')).toContainText('Marseille');
+  await recents.getByRole('button', { name: /Pays-Bas/ }).click();
+  const status = page.getByRole('region', { name: 'État de la connexion' });
+  await expect(status.getByText('Protégé')).toBeVisible({ timeout: 5000 });
+  await expect(recents.locator('[aria-current]')).toContainText('Pays-Bas');
+});
+
+test('quick connect goes to the preferred place', async ({ page }) => {
+  await open(page, 'disconnected', 'light');
+  await page.getByRole('button', { name: 'Réglages' }).click();
+  await page.getByLabel('Lieu préféré').selectOption({ label: 'Suisse' });
+  await settle(page);
+  await page.screenshot({ path: 'e2e/screens/light-settings-preferred.png' });
+  await page.getByRole('button', { name: 'Fermer les réglages' }).click();
+  const status = page.getByRole('region', { name: 'État de la connexion' });
+  await expect(status.getByText('Vers Suisse')).toBeVisible();
+  await status.getByRole('button', { name: 'Se connecter' }).click();
+  await expect(status.getByText('Protégé')).toBeVisible({ timeout: 5000 });
+  await expect(status.locator('.where')).toContainText('Suisse');
+});
+
 test('no network request leaves the page', async ({ page, baseURL }) => {
   const outside: string[] = [];
   const origin = new URL(baseURL ?? '').origin;
@@ -112,8 +168,8 @@ for (const palette of PALETTES) {
 
 for (const theme of THEMES) {
   test(`${theme} update offer`, async ({ page }) => {
-    await open(page, 'connected', theme, 'fr', '&update=1.1.0');
-    const dialog = page.getByRole('dialog', { name: 'La version 1.1.0 est disponible' });
+    await open(page, 'connected', theme, 'fr', '&update=9.1.0');
+    const dialog = page.getByRole('dialog', { name: 'La version 9.1.0 est disponible' });
     // The check runs once the app has started: give a loaded machine some time.
     await expect(dialog).toBeVisible({ timeout: 15_000 });
     await expect(dialog.getByText('A sample fix.')).toBeVisible();
@@ -123,7 +179,7 @@ for (const theme of THEMES) {
 }
 
 test('update installs with its progress', async ({ page }) => {
-  await open(page, 'connected', 'light', 'fr', '&update=1.1.0');
+  await open(page, 'connected', 'light', 'fr', '&update=9.1.0');
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Installer et redémarrer' }).click();
   await expect(dialog.getByRole('progressbar')).toBeVisible();
@@ -141,7 +197,7 @@ test('linux offers the download page instead of installing', async ({ page }) =>
 
 test('what is new after an update', async ({ page }) => {
   await open(page, 'connected', 'light', 'fr', '&seen=0.9.0');
-  const dialog = page.getByRole('dialog', { name: /Farline 1\.1\.0/ });
+  const dialog = page.getByRole('dialog', { name: /Farline 1\.2\.0/ });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText('Version 1.0.0')).toBeVisible();
   await settle(page);

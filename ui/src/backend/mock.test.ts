@@ -49,10 +49,12 @@ describe('mock backend', () => {
 
   it('rejects obviously wrong tokens', async () => {
     const backend = createMockBackend({ scenario: 'onboarding', speed: 0 });
-    await expect(backend.signIn('short')).rejects.toMatchObject({ code: 'tokenRejected' });
-    await expect(backend.signIn('a'.repeat(20) + ':x')).rejects.toMatchObject({ code: 'tokenRejected' });
-    await backend.signIn('abcdef0123456789abcdef0123456789');
-    expect(await backend.hasToken()).toBe(true);
+    await expect(backend.signIn('short', true)).rejects.toMatchObject({ code: 'tokenRejected' });
+    await expect(backend.signIn('a'.repeat(20) + ':x', true)).rejects.toMatchObject({ code: 'tokenRejected' });
+    await backend.signIn('abcdef0123456789abcdef0123456789', true);
+    expect(await backend.account()).toEqual({ signedIn: true, keyKept: true });
+    await backend.setKeyKept(false);
+    expect(await backend.account()).toEqual({ signedIn: true, keyKept: false });
   });
 
   it('refuses to connect when the official app is connected', async () => {

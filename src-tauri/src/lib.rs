@@ -1,10 +1,12 @@
 //! The desktop app. It runs as the signed-in user, never elevated: everything
 //! that needs privileges goes through the manager service.
 
+mod clipboard;
 mod commands;
 mod error;
 mod monitor;
 mod notify;
+mod places;
 mod shell;
 mod store;
 mod token;
@@ -31,6 +33,18 @@ fn init_logging() {
         .with_env_filter(filter)
         .with_target(false)
         .try_init();
+}
+
+/// Windows shows the icon of a notification from a file: written once.
+fn notification_icon(dir: &std::path::Path) -> std::path::PathBuf {
+    let icon = dir.join("notification.png");
+    if std::fs::read(&icon).ok().as_deref() != Some(NOTIFICATION_ICON)
+        && let Err(e) =
+            std::fs::create_dir_all(dir).and_then(|()| std::fs::write(&icon, NOTIFICATION_ICON))
+    {
+        tracing::info!("notification icon not written: {e}");
+    }
+    icon
 }
 
 /// Starts the app and blocks until it exits.
@@ -71,6 +85,7 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(update::Pending::default())
+        .manage(clipboard::Watcher::default())
         .setup(move |app| {
             let handle = app.handle().clone();
             let store =
@@ -80,25 +95,20 @@ pub fn run() {
             let vpn = Arc::new(vpn::Vpn::new(api, store.clone()));
             app.manage(vpn.clone());
             app.manage(store);
-            let icon = app.path().app_local_data_dir()?.join("notification.png");
-            if std::fs::read(&icon).ok().as_deref() != Some(NOTIFICATION_ICON) {
-                let written = icon
-                    .parent()
-                    .map_or(Ok(()), std::fs::create_dir_all)
-                    .and_then(|()| std::fs::write(&icon, NOTIFICATION_ICON));
-                if let Err(e) = written {
-                    tracing::info!("notification icon not written: {e}");
-                }
-            }
+            let icon = notification_icon(&app.path().app_local_data_dir()?);
             identity.register_notifications(icon.is_file().then_some(icon.as_path()));
             app.manage(identity.clone());
             let monitor = Arc::new(monitor::Monitor::default());
             app.manage(monitor.clone());
-            tray::build(&handle, &settings)?;
-            tauri::async_runtime::spawn(async move { monitor.run(handle).await });
+            tray::build(&handle)?;
+            let monitored = handle.clone();
+            tauri::async_runtime::spawn(async move { monitor.run(monitored).await });
             if let Some(target) = vpn::launch_target(&settings) {
-                let options = settings.connect_options();
-                tauri::async_runtime::spawn(vpn.connect_on_launch(target, options));
+                tauri::async_runtime::spawn(vpn.connect_on_launch(
+                    handle,
+                    target,
+                    settings.clone(),
+                ));
             }
             if !(autostarted && settings.start_minimized) {
                 tray::show_main(app.handle());
@@ -116,8 +126,10 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
-            commands::has_token,
+            commands::account,
             commands::sign_in,
+            commands::sign_in_copied,
+            commands::set_key_kept,
             commands::sign_out,
             commands::catalog,
             commands::ip_insights,
@@ -128,7 +140,9 @@ pub fn run() {
             commands::unsubscribe,
             commands::load_settings,
             commands::save_settings,
+            commands::set_country_names,
             commands::open_token_page,
+            commands::stop_token_watch,
             commands::shortcuts,
             commands::set_shortcut,
             update::check_update,

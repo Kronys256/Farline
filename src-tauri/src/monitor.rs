@@ -3,15 +3,15 @@
 //! when the service restarts.
 
 use std::collections::HashMap;
-use std::sync::Mutex;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use app_ipc::client::{ClientError, ManagerClient, ServerCheck};
 use app_ipc::{Event, Request, Response, StatusReport, TunnelStats};
 use serde::Serialize;
-use tauri::AppHandle;
 use tauri::ipc::Channel;
+use tauri::{AppHandle, Manager as _};
 
 use crate::error::AppError;
 
@@ -55,6 +55,8 @@ pub struct Monitor {
     channels: Mutex<HashMap<u32, Channel<StreamEvent>>>,
     next_id: AtomicU32,
     last: Mutex<Last>,
+    /// The service has reported its state since the app started.
+    reported: AtomicBool,
 }
 
 impl std::fmt::Debug for Monitor {
@@ -69,6 +71,7 @@ impl Default for Monitor {
             channels: Mutex::new(HashMap::new()),
             next_id: AtomicU32::new(1),
             last: Mutex::new(Last::Unknown),
+            reported: AtomicBool::new(false),
         }
     }
 }
@@ -120,7 +123,10 @@ impl Monitor {
                 before
             });
             if let Some(after) = report {
-                crate::notify::on_state(app, before.as_ref(), after);
+                let first = !self.reported.swap(true, Ordering::Relaxed);
+                app.state::<Arc<crate::vpn::Vpn>>()
+                    .on_state(before.as_ref(), after);
+                crate::notify::on_state(app, before.as_ref(), after, first);
             }
         }
         // Send outside the lock: a send may wait on the web view.

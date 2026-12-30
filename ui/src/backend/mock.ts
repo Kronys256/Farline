@@ -25,6 +25,8 @@ import { platform } from '@/lib/platform';
 
 export interface MockOptions {
   scenario?: Scenario;
+  /** The user copies a token after opening the token page (`?copy`). */
+  copiesToken?: boolean;
   /** A newer version to offer (`?update=1.1.0`). */
   update?: string;
   /** The version whose changes were last seen (`?seen=0.9.0`): shows "What's new". */
@@ -50,7 +52,9 @@ export function createMockBackend(options: MockOptions = {}): Backend {
   let catalog: Catalog | undefined;
   const getCatalog = () => (catalog ??= buildMockCatalog());
 
-  let hasToken = scenario !== 'onboarding';
+  let signedIn = scenario !== 'onboarding';
+  let keyKept = false;
+  let tokenWatch = 0;
   let settings: Settings = defaultSettings();
   const shortcuts: Shortcuts = { desktop: true, startMenu: platform === 'windows' ? true : null };
   // As if a previous session had seen the user unprotected in Lyon.
@@ -161,21 +165,32 @@ export function createMockBackend(options: MockOptions = {}): Backend {
   };
 
   return {
-    async hasToken() {
+    async account() {
       await wait(80);
-      return hasToken;
+      return { signedIn, keyKept };
     },
-    async signIn(token) {
+    async signIn(token, keepKey) {
       await wait(700);
       const t = token.trim();
       if (!TOKEN_PATTERN.test(t) || t.includes(':') || /^x+$/i.test(t)) {
         throw fail('tokenRejected', 'the API refused the token');
       }
-      hasToken = true;
+      signedIn = true;
+      keyKept = keepKey;
+    },
+    async signInCopied(keepKey) {
+      await wait(700);
+      signedIn = true;
+      keyKept = keepKey;
+    },
+    async setKeyKept(keep) {
+      await wait(100);
+      keyKept = keep;
     },
     async signOut() {
       await wait(150);
-      hasToken = false;
+      signedIn = false;
+      keyKept = false;
       settings = defaultSettings();
     },
     async catalog() {
@@ -280,8 +295,20 @@ ${__CHANGELOG__}`;
       return { ...shortcuts };
     },
     async openReleasePage() {},
-    async openTokenPage() {
+    async openTokenPage(onWatch) {
       // The mock never opens anything.
+      const id = ++tokenWatch;
+      onWatch('waiting');
+      if (!options.copiesToken) return;
+      await wait(900);
+      if (id === tokenWatch) onWatch('copied');
+    },
+    async stopTokenWatch() {
+      tokenWatch++;
+    },
+    async setCountryNames() {},
+    async listen() {
+      return () => {};
     },
     window: {
       async minimize() {},

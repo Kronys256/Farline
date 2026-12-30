@@ -8,6 +8,7 @@ import { platformKey } from '@/lib/platform';
 import { shortName } from '@/lib/search';
 import { useCatalog } from '@/stores/catalog';
 import { useConnection } from '@/stores/connection';
+import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useUi } from '@/stores/ui';
 
@@ -15,6 +16,7 @@ const { t, te, locale } = useI18n();
 const app = __BRAND__.name;
 const catalog = useCatalog();
 const connection = useConnection();
+const session = useSession();
 const settings = useSettings();
 const ui = useUi();
 
@@ -65,6 +67,11 @@ const errorText = computed(() => {
   const e = connection.actionError ?? connection.report.error;
   return e ? t(platformKey(`error.${e.code}`, te), { app, service: __BRAND__.id }) : '';
 });
+
+/** Errors a new token solves. */
+const needsToken = computed(() =>
+  ['tokenRejected', 'tokenMissing', 'keyStale'].includes(connection.actionError?.code ?? ''),
+);
 
 function primary() {
   switch (state.value) {
@@ -132,7 +139,9 @@ const disabled = computed(
         {{ server.name }}<template v-if="server.load != null"> · {{ t('status.load', { load: formatPercent(server.load, locale) }) }}</template>
         <span v-if="server.virtual" class="tag" :title="t('status.virtualHint')">{{ t('status.virtual') }}</span>
       </p>
-      <p v-else-if="!placeTitle" class="meta">{{ t('status.quickHint') }}</p>
+      <p v-else-if="!placeTitle" class="meta">{{
+        catalog.preferred ? t('status.quickTo', { place: catalog.preferred.label }) : t('status.quickHint')
+      }}</p>
     </div>
 
     <button class="btn main" :class="primaryClass" type="button" :disabled="disabled" @click="primary">
@@ -148,6 +157,9 @@ const disabled = computed(
       <TriangleAlert :size="16" :stroke-width="2.2" aria-hidden="true" />
       <span>{{ errorText }}</span>
     </p>
+    <button v-if="needsToken" class="btn switch" type="button" @click="session.renew()">
+      {{ t('settings.renewToken') }}
+    </button>
 
     <div v-if="connection.report.trafficBlocked && state !== 'connected'" class="blocked">
       <p class="blocked-title"><ShieldCheck :size="16" aria-hidden="true" /> {{ t('status.blocked') }}</p>

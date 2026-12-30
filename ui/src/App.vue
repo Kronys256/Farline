@@ -5,6 +5,7 @@ import MapView from '@/components/MapView.vue';
 import NoticeBanner from '@/components/NoticeBanner.vue';
 import OnboardingView from '@/components/OnboardingView.vue';
 import PlaceBar from '@/components/PlaceBar.vue';
+import RecentPlaces from '@/components/RecentPlaces.vue';
 import SettingsSheet from '@/components/SettingsSheet.vue';
 import StatusPanel from '@/components/StatusPanel.vue';
 import TitleBar from '@/components/TitleBar.vue';
@@ -80,6 +81,7 @@ onBeforeUnmount(() => {
       <div class="chart">
         <NoticeBanner />
         <MapView class="map-area" />
+        <RecentPlaces />
         <PlaceBar />
       </div>
       <StatusPanel class="panel" />

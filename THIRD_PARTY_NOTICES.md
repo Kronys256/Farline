@@ -131,6 +131,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | alloc-no-stdlib (Rust crate) | 3.0.0 | BSD-3-Clause | https://github.com/dropbox/rust-alloc-no-stdlib |
 | alloc-stdlib (Rust crate) | 0.3.0 | BSD-3-Clause | https://github.com/dropbox/rust-alloc-no-stdlib |
 | anyhow (Rust crate) | 1.0.105 | MIT OR Apache-2.0 | https://github.com/dtolnay/anyhow |
+| arboard (Rust crate) | 3.7.0 | MIT OR Apache-2.0 | https://github.com/1Password/arboard |
 | array-const-fn-init (Rust crate) | 0.1.1 | MIT/Apache-2.0 | https://github.com/haraldh/array-const-fn-init |
 | ashpd (Rust crate) | 0.14.3 | MIT | https://github.com/bilelmoussaoui/ashpd |
 | async-broadcast (Rust crate) | 0.7.2 | MIT OR Apache-2.0 | https://github.com/smol-rs/async-broadcast |
@@ -177,6 +178,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | cfg-if (Rust crate) | 1.0.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/cfg-if |
 | chacha20 (Rust crate) | 0.10.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/stream-ciphers |
 | cipher (Rust crate) | 0.5.3 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits |
+| clipboard-win (Rust crate) | 5.5.1 | BSL-1.0 | https://github.com/DoumanAsh/clipboard-win |
 | cmake (Rust crate) | 0.1.58 | MIT OR Apache-2.0 | https://github.com/rust-lang/cmake-rs |
 | cmov (Rust crate) | 0.5.4 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils |
 | concurrent-queue (Rust crate) | 2.5.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/concurrent-queue |
@@ -211,6 +213,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | dlopen2 (Rust crate) | 0.8.2 | MIT | https://github.com/OpenByteDev/dlopen2 |
 | dlopen2_derive (Rust crate) | 0.4.3 | MIT | https://github.com/OpenByteDev/dlopen2 |
 | dom_query (Rust crate) | 0.30.1 | MIT | https://github.com/niklak/dom_query |
+| downcast-rs (Rust crate) | 1.2.1 | MIT/Apache-2.0 | https://github.com/marcianx/downcast-rs |
 | dpi (Rust crate) | 0.1.2 | Apache-2.0 AND MIT | https://github.com/rust-windowing/winit |
 | dtoa (Rust crate) | 1.0.11 | MIT OR Apache-2.0 | https://github.com/dtolnay/dtoa |
 | dtoa-short (Rust crate) | 0.3.5 | MPL-2.0 | https://github.com/upsuper/dtoa-short |
@@ -224,6 +227,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | equivalent (Rust crate) | 1.0.3 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/equivalent |
 | erased-serde (Rust crate) | 0.4.12 | MIT OR Apache-2.0 | https://github.com/dtolnay/erased-serde |
 | errno (Rust crate) | 0.3.15 | MIT OR Apache-2.0 | https://github.com/lambda-fairy/rust-errno |
+| error-code (Rust crate) | 3.4.1 | BSL-1.0 | https://github.com/DoumanAsh/error-code |
 | event-listener (Rust crate) | 5.4.2 | Apache-2.0 OR MIT | https://github.com/smol-rs/event-listener |
 | event-listener-strategy (Rust crate) | 0.5.4 | Apache-2.0 OR MIT | https://github.com/smol-rs/event-listener-strategy |
 | fastrand (Rust crate) | 2.5.0 | Apache-2.0 OR MIT | https://github.com/smol-rs/fastrand |
@@ -231,8 +235,10 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | field-offset (Rust crate) | 0.3.7 | MIT OR Apache-2.0 | https://github.com/Diggsey/rust-field-offset |
 | filetime (Rust crate) | 0.2.30 | MIT/Apache-2.0 | https://github.com/alexcrichton/filetime |
 | find-msvc-tools (Rust crate) | 0.1.18 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs |
+| fixedbitset (Rust crate) | 0.5.9 | MIT OR Apache-2.0 | https://github.com/petgraph/fixedbitset |
 | flate2 (Rust crate) | 1.1.11 | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs |
 | fnv (Rust crate) | 1.0.7 | Apache-2.0 / MIT | https://github.com/servo/rust-fnv |
+| foldhash (Rust crate) | 0.1.5 | Zlib | https://github.com/orlp/foldhash |
 | foldhash (Rust crate) | 0.2.0 | Zlib | https://github.com/orlp/foldhash |
 | form_urlencoded (Rust crate) | 1.2.3 | MIT OR Apache-2.0 | https://github.com/servo/rust-url |
 | futures-channel (Rust crate) | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs |
@@ -251,6 +257,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | gdkwayland-sys (Rust crate) | 0.19.0 | MIT | https://github.com/gtk-rs/gtk3-rs |
 | gdkx11 (Rust crate) | 0.19.0 | MIT | https://github.com/gtk-rs/gtk3-rs |
 | gdkx11-sys (Rust crate) | 0.19.0 | MIT | https://github.com/gtk-rs/gtk3-rs |
+| gethostname (Rust crate) | 1.1.0 | Apache-2.0 | https://codeberg.org/swsnr/gethostname.rs.git |
 | getrandom (Rust crate) | 0.2.17 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom |
 | getrandom (Rust crate) | 0.3.4 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom |
 | getrandom (Rust crate) | 0.4.4 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom |
@@ -266,6 +273,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | gtk3-macros (Rust crate) | 0.19.0 | MIT | https://github.com/gtk-rs/gtk3-rs |
 | h2 (Rust crate) | 0.4.21 | MIT | https://github.com/hyperium/h2 |
 | hashbrown (Rust crate) | 0.12.3 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown |
+| hashbrown (Rust crate) | 0.15.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown |
 | hashbrown (Rust crate) | 0.17.2 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown |
 | heck (Rust crate) | 0.5.0 | MIT OR Apache-2.0 | https://github.com/withoutboats/heck |
 | hex (Rust crate) | 0.4.3 | MIT OR Apache-2.0 | https://github.com/KokaKiwi/rust-hex |
@@ -337,6 +345,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | moxcms (Rust crate) | 0.8.2 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/moxcms.git |
 | muda (Rust crate) | 0.22.3 | Apache-2.0 OR MIT | https://github.com/tauri-apps/muda |
 | new_debug_unreachable (Rust crate) | 1.0.6 | MIT | https://github.com/mbrubeck/rust-debug-unreachable |
+| nom (Rust crate) | 8.0.0 | MIT | https://github.com/rust-bakery/nom |
 | notify-rust (Rust crate) | 4.19.1 | MIT OR Apache-2.0 | https://github.com/hoodie/notify-rust |
 | nu-ansi-term (Rust crate) | 0.50.3 | MIT | https://github.com/nushell/nu-ansi-term |
 | num (Rust crate) | 0.4.3 | MIT OR Apache-2.0 | https://github.com/rust-num/num |
@@ -354,6 +363,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | openssl-probe (Rust crate) | 0.2.2 | MIT OR Apache-2.0 | https://github.com/rustls/openssl-probe |
 | option-ext (Rust crate) | 0.2.0 | MPL-2.0 | https://github.com/soc/option-ext.git |
 | ordered-stream (Rust crate) | 0.2.1 | MIT OR Apache-2.0 | https://github.com/z-galaxy/ordered-stream |
+| os_pipe (Rust crate) | 1.2.4 | MIT | https://github.com/oconnor663/os_pipe.rs |
 | pango (Rust crate) | 0.22.9 | MIT | https://github.com/gtk-rs/gtk-rs-core |
 | pango-sys (Rust crate) | 0.22.11 | MIT | https://github.com/gtk-rs/gtk-rs-core |
 | parking (Rust crate) | 2.2.1 | Apache-2.0 OR MIT | https://github.com/smol-rs/parking |
@@ -361,6 +371,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | parking_lot_core (Rust crate) | 0.9.12 | MIT OR Apache-2.0 | https://github.com/Amanieu/parking_lot |
 | pbkdf2 (Rust crate) | 0.13.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/password-hashes |
 | percent-encoding (Rust crate) | 2.3.2 | MIT OR Apache-2.0 | https://github.com/servo/rust-url/ |
+| petgraph (Rust crate) | 0.8.3 | MIT OR Apache-2.0 | https://github.com/petgraph/petgraph |
 | phf (Rust crate) | 0.14.0 | MIT | https://github.com/rust-phf/rust-phf |
 | phf_codegen (Rust crate) | 0.14.0 | MIT | https://github.com/rust-phf/rust-phf |
 | phf_generator (Rust crate) | 0.14.0 | MIT | https://github.com/rust-phf/rust-phf |
@@ -381,6 +392,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | proc-macro-crate (Rust crate) | 3.5.0 | MIT OR Apache-2.0 | https://github.com/bkchr/proc-macro-crate |
 | proc-macro2 (Rust crate) | 1.0.107 | MIT OR Apache-2.0 | https://github.com/dtolnay/proc-macro2 |
 | pxfm (Rust crate) | 0.2.2 | BSD-3-Clause OR Apache-2.0 | https://github.com/awxkee/pxfm |
+| quick-xml (Rust crate) | 0.41.0 | MIT | https://github.com/tafia/quick-xml |
 | quick-xml (Rust crate) | 0.42.0 | MIT | https://github.com/tafia/quick-xml |
 | quinn (Rust crate) | 0.11.12 | MIT OR Apache-2.0 | https://github.com/quinn-rs/quinn |
 | quinn-proto (Rust crate) | 0.11.19 | MIT OR Apache-2.0 | https://github.com/quinn-rs/quinn |
@@ -505,6 +517,7 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | tracing-log (Rust crate) | 0.2.0 | MIT | https://github.com/tokio-rs/tracing |
 | tracing-subscriber (Rust crate) | 0.3.24 | MIT | https://github.com/tokio-rs/tracing |
 | tray-icon (Rust crate) | 0.27.0 | MIT OR Apache-2.0 | https://github.com/tauri-apps/tray-icon |
+| tree_magic_mini (Rust crate) | 3.2.2 | MIT | https://github.com/mbrubeck/tree_magic/ |
 | try-lock (Rust crate) | 0.2.5 | MIT | https://github.com/seanmonstar/try-lock |
 | typed-path (Rust crate) | 0.13.0 | MIT OR Apache-2.0 | https://github.com/chipsenkbeil/typed-path |
 | typeid (Rust crate) | 1.0.3 | MIT OR Apache-2.0 | https://github.com/dtolnay/typeid |
@@ -524,6 +537,12 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | vswhom-sys (Rust crate) | 0.1.3 | MIT | https://github.com/nabijaczleweli/vswhom-sys.rs |
 | walkdir (Rust crate) | 2.5.1 | Unlicense/MIT | https://github.com/BurntSushi/walkdir |
 | want (Rust crate) | 0.3.2 | MIT | https://github.com/seanmonstar/want |
+| wayland-backend (Rust crate) | 0.3.17 | MIT | https://github.com/smithay/wayland-rs |
+| wayland-client (Rust crate) | 0.31.15 | MIT | https://github.com/smithay/wayland-rs |
+| wayland-protocols (Rust crate) | 0.32.13 | MIT | https://github.com/smithay/wayland-rs |
+| wayland-protocols-wlr (Rust crate) | 0.3.12 | MIT | https://github.com/smithay/wayland-rs |
+| wayland-scanner (Rust crate) | 0.31.11 | MIT | https://github.com/smithay/wayland-rs |
+| wayland-sys (Rust crate) | 0.31.11 | MIT | https://github.com/smithay/wayland-rs |
 | web_atoms (Rust crate) | 0.3.0 | MIT OR Apache-2.0 | https://github.com/servo/html5ever |
 | web-time (Rust crate) | 1.1.0 | MIT OR Apache-2.0 | https://github.com/daxpedda/web-time |
 | webkit2gtk (Rust crate) | 3.1.0 | MIT | https://github.com/tauri-apps/webkit2gtk-rs |
@@ -567,10 +586,13 @@ wireguard-go is under the same MIT licence, copyright WireGuard LLC. The Go stan
 | windows-version (Rust crate) | 0.1.7 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs |
 | winnow (Rust crate) | 1.0.5 | MIT | https://github.com/winnow-rs/winnow |
 | winreg (Rust crate) | 0.56.0 | MIT | https://github.com/gentoo90/winreg-rs |
+| wl-clipboard-rs (Rust crate) | 0.9.5 | MIT OR Apache-2.0 | https://github.com/YaLTeR/wl-clipboard-rs |
 | writeable (Rust crate) | 0.6.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | wry (Rust crate) | 0.58.2 | Apache-2.0 OR MIT | https://github.com/tauri-apps/wry |
 | x11 (Rust crate) | 2.21.0 | MIT | https://github.com/AltF02/x11-rs.git |
 | x11-dl (Rust crate) | 2.21.0 | MIT | https://github.com/AltF02/x11-rs.git |
+| x11rb (Rust crate) | 0.13.2 | MIT OR Apache-2.0 | https://github.com/psychon/x11rb |
+| x11rb-protocol (Rust crate) | 0.13.2 | MIT OR Apache-2.0 | https://github.com/psychon/x11rb |
 | xattr (Rust crate) | 1.7.0 | MIT OR Apache-2.0 | https://github.com/Stebalien/xattr |
 | yoke (Rust crate) | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
 | yoke-derive (Rust crate) | 0.8.4 | Unicode-3.0 | https://github.com/unicode-org/icu4x |
@@ -1463,9 +1485,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @tauri-apps/api 2.13.0, fdeflate 0.3.7, field-offset 0.3.7, image 0.25.10, miniz_oxide 0.8.9, miniz_oxide 0.9.1 and 23 more
+### @tauri-apps/api 2.13.0, arboard 3.7.0, fdeflate 0.3.7, field-offset 0.3.7, image 0.25.10, miniz_oxide 0.8.9 and 24 more
 
-Used by: @tauri-apps/api 2.13.0, fdeflate 0.3.7, field-offset 0.3.7, image 0.25.10, miniz_oxide 0.8.9, miniz_oxide 0.9.1, num-conv 0.2.2, pin-project-lite 0.2.19, portable-atomic 1.15.0, raw-window-handle 0.6.2, sync_wrapper 1.0.3, tauri 2.13.1, tauri-build 2.8.1, tauri-codegen 2.8.1, tauri-macros 2.8.1, tauri-plugin-autostart 2.7.0, tauri-plugin-notification 2.8.1, tauri-plugin-opener 2.7.3, tauri-plugin-single-instance 2.5.5, tauri-plugin-updater 2.14.1, tauri-plugin-window-state 2.5.1, tauri-runtime 2.13.1, tauri-runtime-wry 2.14.0, tauri-utils 2.11.1, tauri-winrt-notification 0.8.1, time 0.3.55, time-core 0.1.9, time-macros 0.2.32, widestring 1.2.1.
+Used by: @tauri-apps/api 2.13.0, arboard 3.7.0, fdeflate 0.3.7, field-offset 0.3.7, image 0.25.10, miniz_oxide 0.8.9, miniz_oxide 0.9.1, num-conv 0.2.2, pin-project-lite 0.2.19, portable-atomic 1.15.0, raw-window-handle 0.6.2, sync_wrapper 1.0.3, tauri 2.13.1, tauri-build 2.8.1, tauri-codegen 2.8.1, tauri-macros 2.8.1, tauri-plugin-autostart 2.7.0, tauri-plugin-notification 2.8.1, tauri-plugin-opener 2.7.3, tauri-plugin-single-instance 2.5.5, tauri-plugin-updater 2.14.1, tauri-plugin-window-state 2.5.1, tauri-runtime 2.13.1, tauri-runtime-wry 2.14.0, tauri-utils 2.11.1, tauri-winrt-notification 0.8.1, time 0.3.55, time-core 0.1.9, time-macros 0.2.32, widestring 1.2.1.
 
 ```text
 Apache License
@@ -3122,6 +3144,32 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
+### arboard 3.7.0
+
+```text
+MIT License
+
+Copyright (c) 2022 The Arboard contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### array-const-fn-init 0.1.1
 
 ```text
@@ -3601,9 +3649,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0 and 104 more
+### async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0 and 109 more
 
-Used by: async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0, async-signal 0.2.15, async-task 4.8.0, atomic-waker 1.1.2, autocfg 1.4.0, base64 0.23.1, bitflags 2.13.2, blocking 1.7.0, camino 1.2.6, cc 1.15.0, cfg-if 1.0.5, cmake 0.1.58, concurrent-queue 2.5.0, critical-section 1.2.0, crossbeam-channel 0.5.17, crossbeam-epoch 0.9.21, crossbeam-utils 0.8.23, displaydoc 0.2.7, either 1.19.0, equivalent 1.0.3, errno 0.3.15, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, filetime 0.2.30, find-msvc-tools 0.1.18, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.3, futures-lite 2.7.0, glob 0.3.4, hashbrown 0.12.3, hashbrown 0.17.2, heck 0.5.0, html5ever 0.40.1, httparse 1.10.1, hyper-rustls 0.27.11, idna 1.1.0, idna_adapter 1.2.2, indexmap 1.9.3, indexmap 2.15.0, ipconfig 0.3.5, jobserver 0.1.36, keyboard-types 0.8.3, lazy_static 1.5.1, libappindicator 0.10.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, markup5ever 0.40.0, mime 0.3.18, muda 0.22.3, num 0.4.3, num-bigint 0.4.8, num-bigint-dig 0.9.1, num-complex 0.4.6, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, once_cell 1.21.4, openssl-probe 0.2.2, ordered-stream 0.2.1, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, pkg-config 0.3.34, png 0.18.1, polling 3.12.0, regex 1.13.2, regex-automata 0.4.19, regex-syntax 0.8.12, rustc_version 0.4.1, rustix 1.1.6, rustls 0.23.49, rustls-native-certs 0.8.5, scopeguard 1.2.0, sd-notify 0.5.0, serde_with 3.25.0, serde_with_macros 3.25.0, servo_arc 0.5.0, signal-hook-registry 1.4.9, smallvec 1.16.7, socket2 0.6.7, stable_deref_trait 1.2.1, string_cache 0.11.0, string_cache_codegen 0.11.2, symlink 0.1.0, system-deps 7.0.8, system-deps 9.0.1, tar 0.4.47, tempfile 3.27.0, tendril 0.5.1, thread_local 1.1.10, tray-icon 0.27.0, unicode-segmentation 1.14.0, url 2.5.9, uuid 1.29.3, version_check 0.9.5, web_atoms 0.3.0, window-vibrancy 0.8.1, wry 0.58.2, xattr 1.7.0.
+Used by: async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0, async-signal 0.2.15, async-task 4.8.0, atomic-waker 1.1.2, autocfg 1.4.0, base64 0.23.1, bitflags 2.13.2, blocking 1.7.0, camino 1.2.6, cc 1.15.0, cfg-if 1.0.5, cmake 0.1.58, concurrent-queue 2.5.0, critical-section 1.2.0, crossbeam-channel 0.5.17, crossbeam-epoch 0.9.21, crossbeam-utils 0.8.23, displaydoc 0.2.7, either 1.19.0, equivalent 1.0.3, errno 0.3.15, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, filetime 0.2.30, find-msvc-tools 0.1.18, fixedbitset 0.5.9, flate2 1.1.11, fnv 1.0.7, form_urlencoded 1.2.3, futures-lite 2.7.0, gethostname 1.1.0, glob 0.3.4, hashbrown 0.12.3, hashbrown 0.15.5, hashbrown 0.17.2, heck 0.5.0, html5ever 0.40.1, httparse 1.10.1, hyper-rustls 0.27.11, idna 1.1.0, idna_adapter 1.2.2, indexmap 1.9.3, indexmap 2.15.0, ipconfig 0.3.5, jobserver 0.1.36, keyboard-types 0.8.3, lazy_static 1.5.1, libappindicator 0.10.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, markup5ever 0.40.0, mime 0.3.18, muda 0.22.3, num 0.4.3, num-bigint 0.4.8, num-bigint-dig 0.9.1, num-complex 0.4.6, num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, once_cell 1.21.4, openssl-probe 0.2.2, ordered-stream 0.2.1, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, petgraph 0.8.3, piper 0.2.5, pkg-config 0.3.34, png 0.18.1, polling 3.12.0, regex 1.13.2, regex-automata 0.4.19, regex-syntax 0.8.12, rustc_version 0.4.1, rustix 1.1.6, rustls 0.23.49, rustls-native-certs 0.8.5, scopeguard 1.2.0, sd-notify 0.5.0, serde_with 3.25.0, serde_with_macros 3.25.0, servo_arc 0.5.0, signal-hook-registry 1.4.9, smallvec 1.16.7, socket2 0.6.7, stable_deref_trait 1.2.1, string_cache 0.11.0, string_cache_codegen 0.11.2, symlink 0.1.0, system-deps 7.0.8, system-deps 9.0.1, tar 0.4.47, tempfile 3.27.0, tendril 0.5.1, thread_local 1.1.10, tray-icon 0.27.0, unicode-segmentation 1.14.0, url 2.5.9, uuid 1.29.3, version_check 0.9.5, web_atoms 0.3.0, window-vibrancy 0.8.1, wl-clipboard-rs 0.9.5, wry 0.58.2, xattr 1.7.0.
 
 ```text
 Apache License
@@ -4514,7 +4562,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### bit-set 0.11.1, bit-vec 0.10.2, cfg-expr 0.20.11
+### bit-set 0.11.1, bit-vec 0.10.2, cfg-expr 0.20.11, downcast-rs 1.2.1
 
 ```text
 Apache License
@@ -5362,9 +5410,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### cmov 0.5.4, ctutils 0.4.9, lru-slab 0.1.3, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16 and 10 more
+### cmov 0.5.4, ctutils 0.4.9, lru-slab 0.1.3, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16 and 12 more
 
-Used by: cmov 0.5.4, ctutils 0.4.9, lru-slab 0.1.3, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, rustls-platform-verifier 0.7.1, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, siphasher 1.0.5, sys-locale 0.3.2, tinyvec 1.13.3, utf_types 1.0.0, utf8_iter 1.1.0, zeroize 1.9.2, zeroize_derive 1.5.0.
+Used by: cmov 0.5.4, ctutils 0.4.9, lru-slab 0.1.3, quinn 0.11.12, quinn-proto 0.11.19, quinn-udp 0.5.16, rustls-platform-verifier 0.7.1, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, siphasher 1.0.5, sys-locale 0.3.2, tinyvec 1.13.3, utf_types 1.0.0, utf8_iter 1.1.0, x11rb 0.13.2, x11rb-protocol 0.13.2, zeroize 1.9.2, zeroize_derive 1.5.0.
 
 ```text
 Apache License
@@ -8190,6 +8238,36 @@ derived from the "nipper" project (https://github.com/importcjj/nipper),
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 ```
 
+### downcast-rs 1.2.1
+
+```text
+Copyright (c) 2020 Ashish Myles and contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
 ### dpi 0.1.2
 
 ```text
@@ -8624,7 +8702,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-### either 1.19.0, serde_with 3.25.0, serde_with_macros 3.25.0
+### either 1.19.0, petgraph 0.8.3, serde_with 3.25.0, serde_with_macros 3.25.0
 
 ```text
 Copyright (c) 2015
@@ -8946,6 +9024,34 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
+### error-code 3.4.1
+
+```text
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
 ### fdeflate 0.3.7, image 0.25.10
 
 ```text
@@ -9000,6 +9106,36 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+### fixedbitset 0.5.9
+
+```text
+Copyright (c) 2015-2017
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 ```
 
 ### flate2 1.1.11
@@ -9062,7 +9198,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### foldhash 0.2.0
+### foldhash 0.1.5, foldhash 0.2.0
 
 ```text
 Copyright (c) 2024 Orson Peters
@@ -9687,7 +9823,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### hashbrown 0.12.3, hashbrown 0.17.2
+### hashbrown 0.12.3, hashbrown 0.15.5, hashbrown 0.17.2
 
 ```text
 Copyright (c) 2016 Amanieu d'Antras
@@ -13074,6 +13210,31 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
+### nom 8.0.0
+
+```text
+Copyright (c) 2014-2019 Geoffroy Couprie
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ### notify-rust 4.19.1
 
 ```text
@@ -13583,6 +13744,30 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.
+```
+
+### os_pipe 1.2.4
+
+```text
+The MIT License (MIT)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 ```
 
 ### parking 2.2.1
@@ -14230,7 +14415,7 @@ The RIPE Routing Information Service (RIS) is a RIPE NCC service. With the help 
 - RISwhois, that searches the latest RIS data for details of an IP address using a plaintext “whois”-style interface. It is useful when querying RIS data using scripts.
 ```
 
-### quick-xml 0.42.0
+### quick-xml 0.41.0, quick-xml 0.42.0
 
 ```text
 The MIT License (MIT)
@@ -17224,6 +17409,32 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tray-icon.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
+### tree_magic_mini 3.2.2
+
+```text
+MIT License
+
+Copyright (c) 2017 Aaron Hancock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### try-lock 0.2.5
 
 ```text
@@ -17824,6 +18035,30 @@ SOFTWARE.
 
 ```text
 Copyright (c) 2018-2019 Sean McArthur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+### wayland-backend 0.3.17, wayland-client 0.31.15, wayland-protocols 0.32.13, wayland-protocols-wlr 0.3.12, wayland-scanner 0.31.11, wayland-sys 0.31.11
+
+```text
+Copyright (c) 2015 Elinor Berger
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -18689,6 +18924,36 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
+### wl-clipboard-rs 0.9.5
+
+```text
+Copyright (c) 2019 Ivan Molodetskikh
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
 ### wry 0.58.2
 
 ```text
@@ -18738,6 +19003,36 @@ PackageDownloadLocation: git://github.com/tauri-apps/wry
 PackageDownloadLocation: git+https://github.com/tauri-apps/wry.git
 PackageDownloadLocation: git+ssh://github.com/tauri-apps/wry.git
 Creator: Person: Daniel Thompson-Yvetot
+```
+
+### x11rb 0.13.2, x11rb-protocol 0.13.2
+
+```text
+Copyright 2019 x11rb Contributers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
 ```
 
 ### zbus 5.19.0, zbus 6.8.0, zbus_macros 5.19.0, zbus_macros 6.8.0, zbus_names 4.3.5, zbus_utils 6.2.0 and 2 more
@@ -19279,6 +19574,7 @@ Their licence is the one declared in the table above, under its standard text.
 
 - @vue/devtools-api 6.6.4: MIT
 - alloc-stdlib 0.3.0: BSD-3-Clause
+- clipboard-win 5.5.1: BSL-1.0
 - dlopen2 0.8.2: MIT
 - dlopen2_derive 0.4.3: MIT
 - libappindicator-sys 0.10.0: Apache-2.0 OR MIT

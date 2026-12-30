@@ -38,6 +38,7 @@ export type ErrorCode =
   | 'untrustedService'
   | 'tokenRejected'
   | 'tokenMissing'
+  | 'keyStale'
   | 'noServer'
   | 'updateFailed';
 
@@ -160,6 +161,8 @@ export interface Settings {
   /** Started with Windows: stay in the notification area. */
   startMinimized: boolean;
   connectOnLaunch: LaunchConnection;
+  /** Where quick connect goes; `null` for the fastest server. */
+  preferred: PlaceKey | null;
   notifications: boolean;
   hideVirtual: boolean;
   /** Look for a new release on GitHub. */
@@ -187,6 +190,7 @@ export const defaultSettings = (): Settings => ({
   autostart: false,
   startMinimized: true,
   connectOnLaunch: 'off',
+  preferred: null,
   notifications: true,
   hideVirtual: false,
   checkUpdates: true,
@@ -206,14 +210,36 @@ export interface Subscription {
   onService?(error: AppError): void;
 }
 
+/** What this PC keeps to sign in. */
+export interface Account {
+  signedIn: boolean;
+  /** The WireGuard key is kept too: an expired token does not matter. */
+  keyKept: boolean;
+}
+
+/** The clipboard watch started by `openTokenPage`. */
+export type TokenWatch = 'waiting' | 'copied' | 'ended';
+
+/** Changes made outside the window, from the tray menu. */
+export interface AppEvents {
+  onSettingsChanged(): void;
+  onOpenSettings(): void;
+}
+
 export type Unsubscribe = () => void;
 
 export interface Backend {
-  /** `true` when a token is stored. */
-  hasToken(): Promise<boolean>;
-  /** Checks the token against the API, then stores it. Rejects with `tokenRejected`. */
-  signIn(token: string): Promise<void>;
-  /** Forgets the token, the catalog cache and the private settings. */
+  account(): Promise<Account>;
+  /**
+   * Checks the token against the API, then stores it, with the key if asked.
+   * Rejects with `tokenRejected`.
+   */
+  signIn(token: string, keepKey: boolean): Promise<void>;
+  /** The same with the token picked up from the clipboard, which never comes here. */
+  signInCopied(keepKey: boolean): Promise<void>;
+  /** Keeps the key of the current account, or erases it. */
+  setKeyKept(keep: boolean): Promise<void>;
+  /** Forgets the token, the key, the catalog cache and the private settings. */
   signOut(): Promise<void>;
 
   catalog(): Promise<Catalog>;
@@ -239,7 +265,12 @@ export interface Backend {
   openReleasePage(): Promise<void>;
 
   /** Opens the Nord Account page where access tokens are created. */
-  openTokenPage(): Promise<void>;
+  openTokenPage(onWatch: (w: TokenWatch) => void): Promise<void>;
+  stopTokenWatch(): Promise<void>;
+
+  /** Country names by ISO code, for the tray menu and the notifications. */
+  setCountryNames(names: Record<string, string>): Promise<void>;
+  listen(events: AppEvents): Promise<Unsubscribe>;
 
   window: {
     minimize(): Promise<void>;

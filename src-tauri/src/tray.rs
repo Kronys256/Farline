@@ -1,16 +1,25 @@
-//! The notification area icon: the state at a glance, quick connect and
-//! disconnect, and the way back to the window once it is closed.
+//! The notification area icon: the state at a glance, connecting (quick
+//! connect, favourites, recent places), changing server, disconnecting, and
+//! the way back to the window once it is closed.
 
 use std::sync::{Arc, Mutex};
 
 use app_ipc::{StatusReport, TunnelState};
 use tauri::image::Image;
-use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
+use tauri::menu::{IsMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
-use tauri::{AppHandle, Manager, Wry};
+use tauri::{AppHandle, Emitter as _, Manager, Wry};
 
+use crate::error::AppResult;
+use crate::places::{Places, short_name};
 use crate::store::{Settings, Store};
 use crate::vpn::{Target, Vpn};
+
+/// Sent to the window (`ui/src/backend/tauri.ts`).
+const EVENT_SETTINGS_CHANGED: &str = "settings-changed";
+const EVENT_OPEN_SETTINGS: &str = "open-settings";
+/// Prefix of the menu ids of places, before their key (`go:country:74`).
+const GO: &str = "go:";
 
 const ICON_OFF: &[u8] = include_bytes!("../icons/tray-off.png");
 const ICON_ON: &[u8] = include_bytes!("../icons/tray-on.png");
@@ -59,12 +68,31 @@ enum Text {
     Disconnect,
     Cancel,
     NoService,
+    ChangeServer,
+    Favorites,
+    Recents,
+    Settings,
 }
 
 /// The menu texts, the same words as the window (`ui/src/i18n`).
+#[allow(clippy::too_many_lines)] // One table, a line per text.
 fn text(lang: Lang, t: Text) -> &'static str {
-    use Text::{Cancel, Connect, Disconnect, NoService, Quit, Show};
-    let [show, quit, connect, disconnect, cancel, no_service] = match lang {
+    use Text::{
+        Cancel, ChangeServer, Connect, Disconnect, Favorites, NoService, Quit, Recents, Settings,
+        Show,
+    };
+    let [
+        show,
+        quit,
+        connect,
+        disconnect,
+        cancel,
+        no_service,
+        change,
+        favorites,
+        recents,
+        settings,
+    ] = match lang {
         Lang::En => [
             "Show",
             "Quit",
@@ -72,6 +100,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
             "Disconnect",
             "Cancel",
             "Service stopped",
+            "Change server",
+            "Favourites",
+            "Recent",
+            "Settings",
         ],
         Lang::Fr => [
             "Afficher",
@@ -80,6 +112,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
             "Couper",
             "Annuler",
             "Service arrêté",
+            "Changer de serveur",
+            "Favoris",
+            "Récents",
+            "Réglages",
         ],
         Lang::De => [
             "Anzeigen",
@@ -88,6 +124,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
             "Trennen",
             "Abbrechen",
             "Dienst gestoppt",
+            "Server wechseln",
+            "Favoriten",
+            "Zuletzt",
+            "Einstellungen",
         ],
         Lang::Es => [
             "Mostrar",
@@ -96,6 +136,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
             "Desconectar",
             "Cancelar",
             "Servicio detenido",
+            "Cambiar de servidor",
+            "Favoritos",
+            "Recientes",
+            "Ajustes",
         ],
         Lang::It => [
             "Mostra",
@@ -104,6 +148,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
             "Disconnetti",
             "Annulla",
             "Servizio arrestato",
+            "Cambia server",
+            "Preferiti",
+            "Recenti",
+            "Impostazioni",
         ],
         Lang::Pt => [
             "Mostrar",
@@ -112,6 +160,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
             "Desconectar",
             "Cancelar",
             "Serviço parado",
+            "Trocar de servidor",
+            "Favoritos",
+            "Recentes",
+            "Configurações",
         ],
     };
     match t {
@@ -121,6 +173,10 @@ fn text(lang: Lang, t: Text) -> &'static str {
         Disconnect => disconnect,
         Cancel => cancel,
         NoService => no_service,
+        ChangeServer => change,
+        Favorites => favorites,
+        Recents => recents,
+        Settings => settings,
     }
 }
 
@@ -186,18 +242,141 @@ pub(crate) fn state_word(lang: Lang, state: TunnelState) -> &'static str {
     }]
 }
 
-#[derive(Debug)]
+/// What the menu and the icon show. Built off the main thread, and applied
+/// only when it changes: the menu may be open.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct Model {
+    on: bool,
+    status: String,
+    /// Name of the server, under the status.
+    server: Option<String>,
+    toggle: String,
+    toggle_enabled: bool,
+    change: Option<String>,
+    favorites: PlaceMenu,
+    recents: PlaceMenu,
+    settings: &'static str,
+    show: &'static str,
+    quit: &'static str,
+}
+
+/// A submenu: its title and its places (key and label).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct PlaceMenu {
+    title: &'static str,
+    enabled: bool,
+    items: Vec<(String, String)>,
+}
+
+/// `&` marks a shortcut letter in menus.
+fn escape(label: &str) -> String {
+    label.replace('&', "&&")
+}
+
+impl Model {
+    fn new(settings: &Settings, places: &Places, report: Option<&StatusReport>) -> Self {
+        let lang = Lang::of(settings);
+        let ready = report.is_some_and(|r| r.state != TunnelState::Disconnecting);
+        let submenu = |title: Text, keys: &[String]| {
+            let items: Vec<_> = keys
+                .iter()
+                .filter_map(|k| Some((k.clone(), places.of_key(k)?)))
+                .collect();
+            PlaceMenu {
+                title: text(lang, title),
+                enabled: ready && !items.is_empty(),
+                items,
+            }
+        };
+        let quick = match settings.preferred.as_deref().and_then(|k| places.of_key(k)) {
+            Some(place) => format!("{} · {place}", text(lang, Text::Connect)),
+            None => text(lang, Text::Connect).to_owned(),
+        };
+        let mut model = Self {
+            on: false,
+            status: text(lang, Text::NoService).to_owned(),
+            server: None,
+            toggle: quick,
+            toggle_enabled: ready,
+            change: None,
+            favorites: submenu(Text::Favorites, &settings.favorites),
+            recents: submenu(Text::Recents, &settings.recents),
+            settings: text(lang, Text::Settings),
+            show: text(lang, Text::Show),
+            quit: text(lang, Text::Quit),
+        };
+        let Some(report) = report else {
+            return model;
+        };
+        model.on = report.state == TunnelState::Connected;
+        state_word(lang, report.state).clone_into(&mut model.status);
+        if let Some(server) = &report.server {
+            let name = short_name(&server.hostname).to_owned();
+            if let Some(place) = places.of_server(server.id) {
+                model.status = format!("{} · {place}", model.status);
+                model.server = Some(name);
+            } else {
+                model.status = format!("{} · {name}", model.status);
+            }
+        }
+        match report.state {
+            TunnelState::Connected | TunnelState::Reconnecting => {
+                text(lang, Text::Disconnect).clone_into(&mut model.toggle);
+                model.change = Some(text(lang, Text::ChangeServer).to_owned());
+            }
+            TunnelState::Connecting => text(lang, Text::Cancel).clone_into(&mut model.toggle),
+            _ => {}
+        }
+        model
+    }
+
+    fn fill(&self, app: &AppHandle, menu: &Menu<Wry>) -> tauri::Result<()> {
+        let item = |id: &str, label: &str, enabled: bool| {
+            MenuItem::with_id(app, id, escape(label), enabled, None::<&str>)
+        };
+        let submenu = |id: &str, places: &PlaceMenu| {
+            let items = places
+                .items
+                .iter()
+                .map(|(key, label)| item(&format!("{GO}{key}"), label, places.enabled))
+                .collect::<tauri::Result<Vec<_>>>()?;
+            let refs: Vec<&dyn IsMenuItem<Wry>> = items.iter().map(|i| i as _).collect();
+            Submenu::with_id_and_items(app, id, places.title, places.enabled, &refs)
+        };
+        for old in menu.items()? {
+            menu.remove(&old)?;
+        }
+        menu.append(&item("status", &self.status, false)?)?;
+        if let Some(server) = &self.server {
+            menu.append(&item("server", server, false)?)?;
+        }
+        menu.append(&PredefinedMenuItem::separator(app)?)?;
+        menu.append(&item("toggle", &self.toggle, self.toggle_enabled)?)?;
+        if let Some(change) = &self.change {
+            menu.append(&item("change", change, true)?)?;
+        }
+        menu.append(&submenu("favorites", &self.favorites)?)?;
+        menu.append(&submenu("recents", &self.recents)?)?;
+        menu.append(&PredefinedMenuItem::separator(app)?)?;
+        menu.append(&item("settings", self.settings, true)?)?;
+        menu.append(&item("show", self.show, true)?)?;
+        menu.append(&PredefinedMenuItem::separator(app)?)?;
+        menu.append(&item("quit", self.quit, true)?)?;
+        Ok(())
+    }
+}
+
+#[derive(Debug, Default)]
 struct Inner {
-    lang: Lang,
     report: Option<StatusReport>,
+    wanted: Model,
+    shown: Option<Model>,
 }
 
 pub struct Tray {
     icon: TrayIcon<Wry>,
-    status: MenuItem<Wry>,
-    toggle: MenuItem<Wry>,
-    show: MenuItem<Wry>,
-    quit: MenuItem<Wry>,
+    /// Its content is replaced, never the menu itself (Linux cannot).
+    menu: Menu<Wry>,
     inner: Mutex<Inner>,
 }
 
@@ -208,50 +387,28 @@ impl std::fmt::Debug for Tray {
 }
 
 impl Tray {
-    /// Applies the current state to the menu and the icon. Runs on the main
+    /// Applies the wanted content to the menu and the icon. Runs on the main
     /// thread only, and never while holding `inner`: from another thread each
     /// menu call waits for the main thread, which may itself be waiting.
-    fn render(&self) {
-        let (lang, report) = match self.inner.lock() {
-            Ok(inner) => (inner.lang, inner.report.clone()),
+    fn render(&self, app: &AppHandle) {
+        let model = match self.inner.lock() {
+            Ok(mut inner) => {
+                if inner.shown.as_ref() == Some(&inner.wanted) {
+                    return;
+                }
+                inner.shown = Some(inner.wanted.clone());
+                inner.wanted.clone()
+            }
             Err(_) => return,
         };
-        let _ = self.show.set_text(text(lang, Text::Show));
-        let _ = self.quit.set_text(text(lang, Text::Quit));
-        let Some(report) = report else {
-            let _ = self.status.set_text(text(lang, Text::NoService));
-            let _ = self.toggle.set_text(text(lang, Text::Connect));
-            let _ = self.toggle.set_enabled(false);
-            let _ = self.icon.set_icon(Image::from_bytes(ICON_OFF).ok());
-            let _ = self.icon.set_tooltip(Some(format!(
-                "{} · {}",
-                app_brand::NAME,
-                text(lang, Text::NoService)
-            )));
-            return;
-        };
-        let word = state_word(lang, report.state);
-        let line = match &report.server {
-            Some(s) => format!("{word} · {}", s.hostname),
-            None => word.to_owned(),
-        };
-        let action = match report.state {
-            TunnelState::Connected | TunnelState::Reconnecting => Text::Disconnect,
-            TunnelState::Connecting => Text::Cancel,
-            _ => Text::Connect,
-        };
-        let _ = self.status.set_text(&line);
-        let _ = self.toggle.set_text(text(lang, action));
-        let _ = self
-            .toggle
-            .set_enabled(report.state != TunnelState::Disconnecting);
-        let on = report.state == TunnelState::Connected;
+        if let Err(e) = model.fill(app, &self.menu) {
+            tracing::warn!("tray menu not updated: {e}");
+        }
+        let icon = if model.on { ICON_ON } else { ICON_OFF };
+        let _ = self.icon.set_icon(Image::from_bytes(icon).ok());
         let _ = self
             .icon
-            .set_icon(Image::from_bytes(if on { ICON_ON } else { ICON_OFF }).ok());
-        let _ = self
-            .icon
-            .set_tooltip(Some(format!("{} · {line}", app_brand::NAME)));
+            .set_tooltip(Some(format!("{} · {}", app_brand::NAME, model.status)));
     }
 }
 
@@ -263,68 +420,73 @@ pub fn show_main(app: &AppHandle) {
     }
 }
 
-/// Quick connect with the saved options, or disconnect, from the menu.
-fn toggle(app: &AppHandle) {
-    let state = app
-        .try_state::<Arc<Tray>>()
-        .and_then(|t| t.inner.lock().ok()?.report.as_ref().map(|r| r.state));
-    let vpn = app.state::<Arc<Vpn>>().inner().clone();
-    let settings = app.state::<Store>().load_settings();
+/// Runs a connection asked for in the menu; its failure is a notification.
+fn act(app: &AppHandle, action: impl Future<Output = AppResult<()>> + Send + 'static) {
+    let app = app.clone();
     tauri::async_runtime::spawn(async move {
-        let result = match state {
-            Some(TunnelState::Disconnected | TunnelState::Error) => {
-                let options = settings.connect_options();
-                vpn.connect(&Target::Quick { p2p: false }, options).await
-            }
-            Some(_) => vpn.disconnect().await,
-            None => return,
-        };
-        if let Err(e) = result {
+        if let Err(e) = action.await {
             tracing::warn!("tray action failed: {e}");
+            crate::notify::failed(&app, &e);
         }
     });
 }
 
-pub fn build(app: &AppHandle, settings: &Settings) -> tauri::Result<()> {
-    let lang = Lang::of(settings);
-    let status = MenuItem::with_id(
-        app,
-        "status",
-        text(lang, Text::NoService),
-        false,
-        None::<&str>,
-    )?;
-    let toggle_item = MenuItem::with_id(
-        app,
-        "toggle",
-        text(lang, Text::Connect),
-        false,
-        None::<&str>,
-    )?;
-    let show = MenuItem::with_id(app, "show", text(lang, Text::Show), true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, "quit", text(lang, Text::Quit), true, None::<&str>)?;
-    let menu = Menu::with_items(
-        app,
-        &[
-            &status,
-            &PredefinedMenuItem::separator(app)?,
-            &toggle_item,
-            &show,
-            &PredefinedMenuItem::separator(app)?,
-            &quit,
-        ],
-    )?;
+fn on_menu(app: &AppHandle, id: &str) {
+    let report = app
+        .try_state::<Arc<Tray>>()
+        .and_then(|t| t.inner.lock().ok()?.report.clone());
+    let vpn = app.state::<Arc<Vpn>>().inner().clone();
+    let store = app.state::<Store>().inner().clone();
+    match id {
+        "show" => show_main(app),
+        "settings" => {
+            show_main(app);
+            let _ = app.emit(EVENT_OPEN_SETTINGS, ());
+        }
+        "quit" => app.exit(0),
+        "toggle" => match report.map(|r| r.state) {
+            Some(TunnelState::Disconnected | TunnelState::Error) => {
+                act(app, async move { vpn.quick(&store.load_settings()).await });
+            }
+            Some(_) => act(app, async move { vpn.disconnect().await }),
+            None => {}
+        },
+        "change" => {
+            if let Some(server) = report.and_then(|r| r.server) {
+                act(app, async move {
+                    let options = store.load_settings().connect_options();
+                    vpn.change_server(server.id, options).await
+                });
+            }
+        }
+        _ => {
+            let Some(key) = id.strip_prefix(GO).map(str::to_owned) else {
+                return;
+            };
+            let Some(target) = Target::from_place_key(&key) else {
+                return;
+            };
+            let handle = app.clone();
+            act(app, async move {
+                let options = store.load_settings().connect_options();
+                vpn.connect(&target, options).await?;
+                store.push_recent(&key)?;
+                let _ = handle.emit(EVENT_SETTINGS_CHANGED, ());
+                refresh(&handle);
+                Ok(())
+            });
+        }
+    }
+}
+
+pub fn build(app: &AppHandle) -> tauri::Result<()> {
+    let menu = Menu::new(app)?;
     let icon = TrayIconBuilder::with_id("main")
         .icon(Image::from_bytes(ICON_OFF)?)
         .tooltip(app_brand::NAME)
         .menu(&menu)
         .show_menu_on_left_click(false)
-        .on_menu_event(|app, event| match event.id().as_ref() {
-            "toggle" => toggle(app),
-            "show" => show_main(app),
-            "quit" => app.exit(0),
-            _ => {}
-        })
+        .on_menu_event(|app, event| on_menu(app, event.id().as_ref()))
         .on_tray_icon_event(|tray, event| {
             if let TrayIconEvent::Click {
                 button: MouseButton::Left,
@@ -336,45 +498,45 @@ pub fn build(app: &AppHandle, settings: &Settings) -> tauri::Result<()> {
             }
         })
         .build(app)?;
-    let tray = Arc::new(Tray {
+    app.manage(Arc::new(Tray {
         icon,
-        status,
-        toggle: toggle_item,
-        show,
-        quit,
-        inner: Mutex::new(Inner { lang, report: None }),
-    });
-    tray.render();
-    app.manage(tray);
+        menu,
+        inner: Mutex::default(),
+    }));
+    refresh(app);
     Ok(())
 }
 
 /// Called by the monitor on every state change (`None`: service unreachable).
 pub fn update(app: &AppHandle, report: Option<&StatusReport>) {
+    rebuild(app, |inner| inner.report = report.cloned());
+}
+
+/// Called when what the menu lists may have changed: settings, language,
+/// catalog.
+pub fn refresh(app: &AppHandle) {
+    rebuild(app, |_| {});
+}
+
+fn rebuild(app: &AppHandle, change: impl FnOnce(&mut Inner)) {
     let Some(tray) = app.try_state::<Arc<Tray>>() else {
         return;
     };
-    if let Ok(mut inner) = tray.inner.lock() {
-        inner.report = report.cloned();
+    let vpn = app.state::<Arc<Vpn>>();
+    let store = app.state::<Store>();
+    {
+        let Ok(mut inner) = tray.inner.lock() else {
+            return;
+        };
+        change(&mut inner);
+        // Read under the lock, so the last change always wins.
+        let settings = store.load_settings();
+        let places = Places::load(&vpn, &store);
+        inner.wanted = Model::new(&settings, &places, inner.report.as_ref());
     }
-    render_later(app, &tray);
-}
-
-/// Queues a render on the main thread without waiting for it.
-fn render_later(app: &AppHandle, tray: &Arc<Tray>) {
-    let tray = Arc::clone(tray);
-    if let Err(e) = app.run_on_main_thread(move || tray.render()) {
+    let tray = Arc::clone(&tray);
+    let handle = app.clone();
+    if let Err(e) = app.run_on_main_thread(move || tray.render(&handle)) {
         tracing::debug!("tray not updated: {e}");
     }
-}
-
-/// Called when the settings change: the language may have changed.
-pub fn relabel(app: &AppHandle, settings: &Settings) {
-    let Some(tray) = app.try_state::<Arc<Tray>>() else {
-        return;
-    };
-    if let Ok(mut inner) = tray.inner.lock() {
-        inner.lang = Lang::of(settings);
-    }
-    render_later(app, &tray);
 }

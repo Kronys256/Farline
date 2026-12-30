@@ -15,21 +15,24 @@ import {
 } from 'reka-ui';
 import { computed, nextTick, onMounted, ref, watch, type Component } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { LaunchConnection, LocalePreference, ShortcutKind, Shortcuts, ThemePreference } from '@/backend';
+import type { LaunchConnection, LocalePreference, PlaceKey, ShortcutKind, Shortcuts, ThemePreference } from '@/backend';
 import { useBackend } from '@/backend/instance';
 import { LANGUAGES } from '@/i18n';
 import { parseDnsList } from '@/lib/dns';
 import { PALETTES, type PaletteId } from '@/lib/palettes';
 import { platformKey } from '@/lib/platform';
+import type { Place } from '@/lib/search';
+import { useCatalog } from '@/stores/catalog';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useUi } from '@/stores/ui';
 import { useUpdates } from '@/stores/updates';
 
-const { t, te } = useI18n();
+const { t, te, locale } = useI18n();
 const ui = useUi();
 const store = useSettings();
 const session = useSession();
+const catalog = useCatalog();
 const updates = useUpdates();
 const app = __BRAND__.name;
 const version = __VERSION__;
@@ -59,6 +62,37 @@ function commitDns() {
   }
   dnsError.value = '';
   void store.update({ dns: { kind: 'custom', servers: parsed.servers } });
+}
+
+const label = (p: Place) =>
+  p.kind === 'country' ? p.label : `${p.label} (${catalog.index?.byKey.get(`country:${p.country.id}`)?.label ?? p.country.name})`;
+
+/** Quick connect: the favourites (the way to choose a city), then every country. */
+const preferredChoices = computed(() => {
+  const places = (keys: PlaceKey[]) => keys.map((k) => catalog.place(k)).filter((p): p is Place => !!p);
+  const { preferred, favorites } = s.value;
+  const saved = preferred && !preferred.startsWith('country:') && !favorites.includes(preferred) ? [preferred] : [];
+  return {
+    favorites: places([...saved, ...favorites.filter((k) => !k.startsWith('country:'))]),
+    countries: places((catalog.catalog?.countries ?? []).map((c): PlaceKey => `country:${c.id}`)).sort((a, b) =>
+      a.label.localeCompare(b.label, locale.value),
+    ),
+  };
+});
+
+const keyBusy = ref(false);
+const keyError = ref(false);
+
+async function setKeyKept(keep: boolean) {
+  keyError.value = false;
+  keyBusy.value = true;
+  try {
+    await session.setKeyKept(keep);
+  } catch {
+    keyError.value = true;
+  } finally {
+    keyBusy.value = false;
+  }
 }
 
 const confirmSignOut = ref(false);
@@ -207,6 +241,26 @@ watch(
 
           <section>
             <h2 class="section-title">{{ t('settings.servers') }}</h2>
+            <div class="setting">
+              <div class="text">
+                <label for="preferred" class="label">{{ t('settings.preferred') }}</label>
+                <p class="hint">{{ t('settings.preferredHint') }}</p>
+              </div>
+              <select
+                id="preferred"
+                class="field select"
+                :value="catalog.preferred?.key ?? ''"
+                @change="(e) => store.update({ preferred: ((e.target as HTMLSelectElement).value || null) as PlaceKey | null })"
+              >
+                <option value="">{{ t('settings.preferredFastest') }}</option>
+                <optgroup v-if="preferredChoices.favorites.length" :label="t('place.favorites')">
+                  <option v-for="p in preferredChoices.favorites" :key="p.key" :value="p.key">{{ label(p) }}</option>
+                </optgroup>
+                <optgroup :label="t('countries.title')">
+                  <option v-for="p in preferredChoices.countries" :key="p.key" :value="p.key">{{ p.label }}</option>
+                </optgroup>
+              </select>
+            </div>
             <div class="setting">
               <div class="text">
                 <label for="hide-virtual" class="label">{{ t('settings.hideVirtual') }}</label>
@@ -387,7 +441,27 @@ watch(
 
           <section>
             <h2 class="section-title">{{ t('settings.account') }}</h2>
-            <p class="hint">{{ t('settings.signOutHint') }}</p>
+            <div class="setting">
+              <div class="text">
+                <label for="keep-key" class="label">{{ t('settings.keepKey') }}</label>
+                <p class="hint">{{ t('settings.keepKeyHint') }}</p>
+              </div>
+              <SwitchRoot
+                id="keep-key"
+                class="switch"
+                :disabled="keyBusy"
+                :model-value="session.account.keyKept"
+                @update:model-value="setKeyKept"
+              >
+                <SwitchThumb class="thumb" />
+              </SwitchRoot>
+            </div>
+            <p v-if="keyError" class="error" role="alert">{{ t('settings.keepKeyFailed') }}</p>
+            <div class="setting">
+              <p class="hint">{{ t('settings.renewHint') }}</p>
+              <button class="btn check" type="button" @click="session.renew()">{{ t('settings.renewToken') }}</button>
+            </div>
+            <p class="hint forget">{{ t('settings.signOutHint') }}</p>
             <p v-if="confirmSignOut" class="confirm">{{ t('settings.signOutConfirm') }}</p>
             <button class="btn" :class="{ 'btn-danger': confirmSignOut }" type="button" @click="signOut">
               {{ t('settings.signOut') }}
@@ -573,6 +647,10 @@ watch(
 html[data-palette='arcenciel'] .sheet .switch[data-state='checked'] {
   border-color: transparent;
   background: var(--rainbow);
+}
+
+.sheet .forget {
+  margin-top: var(--space-3);
 }
 
 .sheet .radios {

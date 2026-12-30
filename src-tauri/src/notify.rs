@@ -1,17 +1,25 @@
-//! Windows notifications on connection changes, sent only while the window
-//! is out of sight: in front of it they would repeat what it shows.
+//! System notifications each time the connection is made, lost or cut, and
+//! when one asked for outside the window (at launch, from the tray) fails.
+
+use std::sync::Arc;
 
 use app_ipc::{StatusReport, TunnelState};
 use tauri::{AppHandle, Manager};
 use tauri_plugin_notification::NotificationExt as _;
 
+use crate::error::AppError;
+use crate::places::{Places, short_name};
 use crate::store::Store;
 use crate::tray::{Lang, state_word};
+use crate::vpn::Vpn;
 
 #[derive(Debug, Clone, Copy)]
 enum Line {
     Unprotected,
     Blocked,
+    NotConnected,
+    RenewToken,
+    TryAgain,
 }
 
 fn line(lang: Lang, l: Line) -> &'static str {
@@ -28,6 +36,30 @@ fn line(lang: Lang, l: Line) -> &'static str {
         (Lang::Es, Line::Blocked) => "El tráfico fuera del túnel está bloqueado.",
         (Lang::It, Line::Blocked) => "Il traffico fuori dal tunnel è bloccato.",
         (Lang::Pt, Line::Blocked) => "O tráfego fora do túnel está bloqueado.",
+        (Lang::En, Line::NotConnected) => "Could not connect",
+        (Lang::Fr, Line::NotConnected) => "Connexion impossible",
+        (Lang::De, Line::NotConnected) => "Verbindung nicht möglich",
+        (Lang::Es, Line::NotConnected) => "No se pudo conectar",
+        (Lang::It, Line::NotConnected) => "Connessione non riuscita",
+        (Lang::Pt, Line::NotConnected) => "Não foi possível conectar",
+        (Lang::En, Line::RenewToken) => "Your token is no longer valid. Renew it in the settings.",
+        (Lang::Fr, Line::RenewToken) => {
+            "Ton jeton n’est plus valable. Renouvelle-le dans les réglages."
+        }
+        (Lang::De, Line::RenewToken) => {
+            "Dein Token ist nicht mehr gültig. Erneuere es in den Einstellungen."
+        }
+        (Lang::Es, Line::RenewToken) => "Tu token ya no es válido. Renuévalo en los ajustes.",
+        (Lang::It, Line::RenewToken) => {
+            "Il tuo token non è più valido. Rinnovalo nelle impostazioni."
+        }
+        (Lang::Pt, Line::RenewToken) => "Seu token não é mais válido. Renove-o nas configurações.",
+        (Lang::En, Line::TryAgain) => "Open the app to try again.",
+        (Lang::Fr, Line::TryAgain) => "Ouvre l’app pour réessayer.",
+        (Lang::De, Line::TryAgain) => "Öffne die App, um es erneut zu versuchen.",
+        (Lang::Es, Line::TryAgain) => "Abre la app para volver a intentarlo.",
+        (Lang::It, Line::TryAgain) => "Apri l’app per riprovare.",
+        (Lang::Pt, Line::TryAgain) => "Abra o app para tentar de novo.",
     }
 }
 
@@ -42,41 +74,59 @@ fn worth_telling(before: TunnelState, after: TunnelState) -> bool {
     }
 }
 
-fn window_in_sight(app: &AppHandle) -> bool {
-    app.get_webview_window("main").is_some_and(|w| {
-        w.is_visible().unwrap_or(false)
-            && !w.is_minimized().unwrap_or(false)
-            && w.is_focused().unwrap_or(false)
-    })
-}
-
-/// Called with each new state; `before` is `None` right after start, when
-/// nothing changed yet from the user's point of view.
-pub fn on_state(app: &AppHandle, before: Option<&StatusReport>, after: &StatusReport) {
-    let Some(before) = before else { return };
-    if !worth_telling(before.state, after.state) {
-        return;
-    }
-    let settings = app.state::<Store>().load_settings();
-    if !settings.notifications || window_in_sight(app) {
-        return;
-    }
-    let lang = Lang::of(&settings);
-    let hostname = after.server.as_ref().map(|s| s.hostname.as_str());
-    let body = match after.state {
-        TunnelState::Connected | TunnelState::Reconnecting => hostname.unwrap_or_default(),
-        TunnelState::Error if after.traffic_blocked => line(lang, Line::Blocked),
-        _ => line(lang, Line::Unprotected),
-    };
-    let sent = app
-        .notification()
-        .builder()
-        .title(state_word(lang, after.state))
-        .body(body)
-        .show();
+fn send(app: &AppHandle, title: &str, body: &str) {
+    let sent = app.notification().builder().title(title).body(body).show();
     if let Err(e) = sent {
         tracing::info!("notification not shown: {e}");
     }
+}
+
+/// Called with each new state. `before` is `None` when the service has just
+/// (re)appeared; `first` is its first report since the app started.
+pub fn on_state(app: &AppHandle, before: Option<&StatusReport>, after: &StatusReport, first: bool) {
+    let settings = app.state::<Store>().load_settings();
+    let tell = match before {
+        Some(before) => worth_telling(before.state, after.state),
+        // The connection asked for at launch may be up before the first report.
+        None => {
+            first && after.state == TunnelState::Connected && settings.connect_on_launch != "off"
+        }
+    };
+    if !tell || !settings.notifications {
+        return;
+    }
+    let lang = Lang::of(&settings);
+    let body = match (after.state, &after.server) {
+        (TunnelState::Connected | TunnelState::Reconnecting, Some(server)) => {
+            let name = short_name(&server.hostname);
+            let places = Places::load(
+                app.state::<Arc<Vpn>>().inner(),
+                app.state::<Store>().inner(),
+            );
+            match places.of_server(server.id) {
+                Some(place) => format!("{place} · {name}"),
+                None => name.to_owned(),
+            }
+        }
+        (TunnelState::Connected | TunnelState::Reconnecting, None) => String::new(),
+        (TunnelState::Error, _) if after.traffic_blocked => line(lang, Line::Blocked).to_owned(),
+        _ => line(lang, Line::Unprotected).to_owned(),
+    };
+    send(app, state_word(lang, after.state), &body);
+}
+
+/// A connection asked for outside the window did not start.
+pub fn failed(app: &AppHandle, error: &AppError) {
+    let settings = app.state::<Store>().load_settings();
+    if !settings.notifications {
+        return;
+    }
+    let lang = Lang::of(&settings);
+    let body = match error.code.as_str() {
+        "tokenRejected" | "tokenMissing" | "keyStale" => Line::RenewToken,
+        _ => Line::TryAgain,
+    };
+    send(app, line(lang, Line::NotConnected), line(lang, body));
 }
 
 #[cfg(test)]

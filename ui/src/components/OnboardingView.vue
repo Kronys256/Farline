@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { platformKey } from '@/lib/platform';
-import { ExternalLink, Eye, EyeOff, TriangleAlert } from '@lucide/vue';
+import { ArrowLeft, ExternalLink, Eye, EyeOff, TriangleAlert } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useBackend } from '@/backend/instance';
 import { useSession } from '@/stores/session';
 
 const { t, te } = useI18n();
@@ -13,35 +12,66 @@ const service = __BRAND__.id;
 
 const token = ref('');
 const reveal = ref(false);
+// Offered first when signing in; a renewal keeps the choice made then.
+const keepKey = ref(session.renewing ? session.account.keyKept : true);
 const canSubmit = computed(() => token.value.trim().length >= 16 && !session.signingIn);
 
 function submit() {
   if (!canSubmit.value) return;
-  void session.signIn(token.value);
+  void session.signIn(token.value, keepKey.value);
 }
 </script>
 
 <template>
   <main class="onboarding">
     <div class="column card">
-      <p class="eyebrow">{{ t('onboarding.eyebrow') }}</p>
-      <h1>{{ t('onboarding.title', { app }) }}</h1>
-      <p class="intro">{{ t(platformKey('onboarding.intro', te), { app }) }}</p>
+      <template v-if="session.renewing">
+        <button class="btn btn-quiet back" type="button" @click="session.cancelRenewal()">
+          <ArrowLeft :size="16" aria-hidden="true" />
+          {{ t('onboarding.back') }}
+        </button>
+        <h1>{{ t('onboarding.renewTitle') }}</h1>
+        <p class="intro">{{ t('onboarding.renewIntro') }}</p>
+      </template>
+      <template v-else>
+        <p class="eyebrow">{{ t('onboarding.eyebrow') }}</p>
+        <h1>{{ t('onboarding.title', { app }) }}</h1>
+        <p class="intro">{{ t(platformKey('onboarding.intro', te), { app }) }}</p>
+      </template>
 
       <ol class="steps">
         <li>
           <span class="n num" aria-hidden="true">1</span>
-          <div>
-            <p>{{ t('onboarding.step1') }}</p>
-            <button class="btn" type="button" @click="useBackend().openTokenPage()">
-              {{ t('onboarding.step1Button') }}
-              <ExternalLink :size="16" aria-hidden="true" />
-            </button>
-          </div>
+          <fieldset class="keep">
+            <legend>{{ t('onboarding.keepTitle') }}</legend>
+            <label class="choice">
+              <input v-model="keepKey" type="radio" name="keep" :value="true" />
+              <span>
+                {{ t('onboarding.keepKey') }}
+                <span class="hint">{{ t('onboarding.keepKeyHint', { app }) }}</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input v-model="keepKey" type="radio" name="keep" :value="false" />
+              <span>
+                {{ t('onboarding.tokenOnly') }}
+                <span class="hint">{{ t('onboarding.tokenOnlyHint') }}</span>
+              </span>
+            </label>
+          </fieldset>
         </li>
         <li>
           <span class="n num" aria-hidden="true">2</span>
-          <p>{{ t('onboarding.step2') }}</p>
+          <div>
+            <p>{{ t('onboarding.step1', { app }) }}</p>
+            <button class="btn" type="button" @click="session.openTokenPage(() => keepKey)">
+              {{ t('onboarding.step1Button') }}
+              <ExternalLink :size="16" aria-hidden="true" />
+            </button>
+            <p v-if="session.watching" class="hint waiting" role="status">
+              {{ session.signingIn ? t('onboarding.checking') : t('onboarding.waiting') }}
+            </p>
+          </div>
         </li>
         <li>
           <span class="n num" aria-hidden="true">3</span>
@@ -93,28 +123,75 @@ function submit() {
   place-items: center;
   height: 100%;
   overflow: auto;
-  padding: var(--space-6) var(--space-5);
+  padding: var(--space-4) var(--space-5);
   background: var(--paper);
 }
 
 .column {
   width: min(500px, 100%);
-  padding: var(--space-6);
+  padding: var(--space-5);
   box-shadow: var(--shadow-sm);
+}
+
+.eyebrow {
+  margin: 0;
 }
 
 h1 {
   margin: var(--space-2) 0 var(--space-3);
   font-family: var(--font-display);
-  font-size: 1.875rem;
+  font-size: 1.625rem;
   font-weight: 400;
   line-height: 1.2;
 }
 
 .intro {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   color: var(--ink-2);
   font-size: var(--text-md);
+}
+
+.back {
+  margin: calc(-1 * var(--space-2)) 0 0 calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+}
+
+.keep {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.keep legend {
+  margin: 2px 0 var(--space-2);
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-1) 0;
+  cursor: pointer;
+}
+
+.choice input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--accent-fill);
+}
+
+.hint {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.steps .waiting {
+  margin: var(--space-2) 0 0;
 }
 
 .steps {

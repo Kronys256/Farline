@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { History, Search, Star } from '@lucide/vue';
+import { Search, Star } from '@lucide/vue';
 import {
   ComboboxAnchor,
   ComboboxContent,
@@ -34,8 +34,7 @@ const query = ref('');
 const results = computed(() => catalog.index?.search(query.value, 9) ?? []);
 
 const favorites = computed(() => resolve(settings.settings.favorites));
-const recents = computed(() => resolve(settings.settings.recents));
-const listOpen = ref<'favorites' | 'recents' | null>(null);
+const favoritesOpen = ref(false);
 
 function resolve(keys: PlaceKey[]): Place[] {
   return keys.map((k) => catalog.place(k)).filter((p): p is Place => !!p);
@@ -44,7 +43,7 @@ function resolve(keys: PlaceKey[]): Place[] {
 function choose(key: PlaceKey | null) {
   if (key) ui.select(key);
   query.value = '';
-  listOpen.value = null;
+  favoritesOpen.value = false;
 }
 
 function detail(p: Place): string {
@@ -98,7 +97,7 @@ function context(p: Place): string | undefined {
       </ComboboxPortal>
     </ComboboxRoot>
 
-    <PopoverRoot :open="listOpen === 'favorites'" @update:open="(o) => (listOpen = o ? 'favorites' : null)">
+    <PopoverRoot v-model:open="favoritesOpen">
       <PopoverTrigger class="btn btn-quiet tab" :aria-label="t('place.favorites')">
         <Star :size="16" aria-hidden="true" />
         <span>{{ t('place.favorites') }}</span>
@@ -108,29 +107,6 @@ function context(p: Place): string | undefined {
           <p v-if="!favorites.length" class="empty">{{ t('place.noFavorites') }}</p>
           <ul v-else class="list plain">
             <li v-for="p in favorites" :key="p.key">
-              <button class="item" type="button" @click="choose(p.key)">
-                <span class="code num">{{ p.countryCode }}</span>
-                <span class="label">
-                  <span :class="p.kind === 'server' ? 'num' : 'place'">{{ p.label }}</span>
-                  <span v-if="context(p)" class="context">{{ context(p) }}</span>
-                </span>
-              </button>
-            </li>
-          </ul>
-        </PopoverContent>
-      </PopoverPortal>
-    </PopoverRoot>
-
-    <PopoverRoot :open="listOpen === 'recents'" @update:open="(o) => (listOpen = o ? 'recents' : null)">
-      <PopoverTrigger class="btn btn-quiet tab" :aria-label="t('place.recents')">
-        <History :size="16" aria-hidden="true" />
-        <span>{{ t('place.recents') }}</span>
-      </PopoverTrigger>
-      <PopoverPortal>
-        <PopoverContent class="popover" side="top" :side-offset="6" align="start">
-          <p v-if="!recents.length" class="empty">{{ t('place.noRecents') }}</p>
-          <ul v-else class="list plain">
-            <li v-for="p in recents" :key="p.key">
               <button class="item" type="button" @click="choose(p.key)">
                 <span class="code num">{{ p.countryCode }}</span>
                 <span class="label">

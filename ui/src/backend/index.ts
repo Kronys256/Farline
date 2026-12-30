@@ -22,6 +22,7 @@ export async function createBackend(): Promise<Backend> {
     const params = new URLSearchParams(window.location.search);
     return createMockBackend({
       ...(scenario ? { scenario } : {}),
+      ...(params.has('copy') ? { copiesToken: true } : {}),
       ...(params.get('update') ? { update: params.get('update') as string } : {}),
       ...(params.get('seen') ? { lastSeen: params.get('seen') as string } : {}),
     });

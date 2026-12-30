@@ -64,6 +64,14 @@ export const useConnection = defineStore('connection', () => {
     const s = report.value.state;
     return request.value && s !== 'connecting' && s !== 'reconnecting' ? 'connecting' : s;
   });
+  /** No connection can be asked for right now. */
+  const locked = computed(
+    () =>
+      busy.value ||
+      !!serviceError.value ||
+      state.value === 'disconnecting' ||
+      (state.value === 'disconnected' && !!report.value.conflict),
+  );
   const isActive = computed(() => ['connecting', 'connected', 'reconnecting'].includes(state.value));
   const elapsedMs = computed(() => Math.max(0, now.value - report.value.sinceUnixMs));
 
@@ -175,8 +183,10 @@ export const useConnection = defineStore('connection', () => {
     await refreshInsights();
   }
 
-  async function connect(key: PlaceKey | null) {
+  /** `null` is quick connect: the preferred place, or the fastest server. */
+  async function connect(place: PlaceKey | null) {
     const settings = useSettings();
+    const key = place ?? useCatalog().preferred?.key ?? null;
     actionError.value = null;
     pendingPlace.value = key;
     busy.value = true;
@@ -229,6 +239,7 @@ export const useConnection = defineStore('connection', () => {
     busy,
     p2pOnly,
     state,
+    locked,
     isActive,
     elapsedMs,
     destination,

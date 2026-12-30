@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { computed, shallowRef } from 'vue';
+import { computed, shallowRef, watch } from 'vue';
 import type { Catalog, PlaceKey } from '@/backend';
 import { useBackend } from '@/backend/instance';
 import { countryName, i18n, type Locale } from '@/i18n';
@@ -27,6 +27,13 @@ export const useCatalog = defineStore('catalog', () => {
     }
   }
 
+  // The tray menu and the notifications name countries as the window does.
+  watch([raw, locale], ([c, lang]) => {
+    if (!c) return;
+    const names = Object.fromEntries(c.countries.map((x) => [x.code, countryName(x.code, lang) ?? x.name]));
+    void useBackend().setCountryNames(names).catch(() => {});
+  });
+
   const index = computed(() => {
     const c = catalog.value;
     if (!c) return undefined;
@@ -48,5 +55,8 @@ export const useCatalog = defineStore('catalog', () => {
 
   const serverById = (id: number) => catalog.value?.servers.find((s) => s.id === id);
 
-  return { catalog, loading, load, index, place, serverById };
+  /** Where quick connect goes, if it is a place still offered. */
+  const preferred = computed(() => place(settings.settings.preferred));
+
+  return { catalog, loading, load, index, place, preferred, serverById };
 });

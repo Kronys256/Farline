@@ -18,6 +18,8 @@ export const useCatalog = defineStore('catalog', () => {
   const locale = computed(() => i18n.global.locale.value as Locale);
 
   async function load() {
+    // Signed in again: signing out erased the names, not this copy.
+    if (raw.value) shareNames();
     if (raw.value || loading.value) return;
     loading.value = true;
     try {
@@ -27,12 +29,14 @@ export const useCatalog = defineStore('catalog', () => {
     }
   }
 
-  // The tray menu and the notifications name countries as the window does.
-  watch([raw, locale], ([c, lang]) => {
-    if (!c) return;
-    const names = Object.fromEntries(c.countries.map((x) => [x.code, countryName(x.code, lang) ?? x.name]));
+  /** The tray menu and the notifications name countries as the window does. */
+  function shareNames() {
+    const lang = locale.value;
+    if (!raw.value) return;
+    const names = Object.fromEntries(raw.value.countries.map((c) => [c.code, countryName(c.code, lang) ?? c.name]));
     void useBackend().setCountryNames(names).catch(() => {});
-  });
+  }
+  watch([raw, locale], shareNames);
 
   const index = computed(() => {
     const c = catalog.value;

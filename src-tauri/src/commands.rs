@@ -112,6 +112,7 @@ pub async fn sign_out(app: AppHandle, vpn: State<'_, Arc<Vpn>>) -> AppResult<()>
     token::delete_all()?;
     vpn.forget();
     let _ = app.autolaunch().disable();
+    crate::tray::refresh(&app);
     tracing::info!("signed out");
     Ok(())
 }

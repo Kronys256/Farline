@@ -66,7 +66,10 @@ The script writes details to `%TEMP%\farline-leak-test`.
 
 - [ ] The interface opens without administrator rights (Task Manager, Details tab: the `Elevated` column says No for `farline.exe`), including when started from the installer's last page.
 - [ ] Pasting the token, connecting from the map, the country list and the search, switching countries and disconnecting all work, and the tray icon follows the state.
-- [ ] With the window hidden, a connection change shows a Windows notification (setting on), and none shows while the window is in front.
+- [ ] Each connection, cut and interruption shows a notification with the place (setting on), window in front or not.
+- [ ] Copying a token after "Open Nord Account" signs in, brings the window back and empties the clipboard.
+- [ ] With "Stay signed in", the app connects after a restart without a valid token; "Forget the token" removes both `farline/` entries of the Credential Manager.
+- [ ] The tray menu connects to a favourite and a recent place, changes server within the country and opens the settings.
 - [ ] The desktop and Start menu shortcut switches add and remove `Farline.lnk` in the user's Desktop and Start menu Programs folders; the app pinned from either shows a single taskbar button when running.
 - [ ] "Start with Windows" plus "Start in the notification area": after signing in again, only the tray icon appears. "When the app starts: Quick connect" connects once the service answers.
 - [ ] "Hide virtual locations": virtual cities disappear from the chart, the list and the search, and a country connection never picks a virtual server.

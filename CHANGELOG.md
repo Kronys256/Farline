@@ -2,6 +2,22 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). The app shows these notes when it offers an update and after it is updated.
 
+## [1.2.0] - 2026-12-30
+
+### Added
+
+- Stay signed in: Farline can keep your WireGuard key next to the token, in the credential store of the system. An expired token then no longer stops the app, and the code Nord sends by email is not asked again on this PC. Or keep the token only, as before. The choice is made when signing in and can be changed in the settings.
+- The token is picked up by itself once you copy it in Nord Account, then removed from the clipboard. Pasting it still works.
+- Renew the token from the settings, without losing them.
+- Preferred place: quick connect goes to the country or the city of your choice, or to the fastest server.
+- Recent places as cards under the map: one click connects.
+- Tray menu: current place and server, change server within the same country, favourites, recent places and settings.
+
+### Changed
+
+- Notifications show each time the connection is made, cut or interrupted, even with the window in front, and name the place. A connection from the tray menu or at launch that fails is announced too.
+- The connection at launch waits for the network when it is not there yet.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

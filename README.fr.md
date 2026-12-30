@@ -13,8 +13,8 @@ Un client Windows léger et libre qui se connecte aux serveurs NordVPN en WireGu
 - Kill switch activé par défaut : rien ne sort du PC hors du tunnel, IPv6 compris, même pendant un changement de serveur ou après un plantage du tunnel.
 - DNS de Nord, ou un ou deux résolveurs publics de ton choix.
 - Accès au réseau local en option (imprimantes, NAS, diffusion) pendant la connexion, le DNS restant dans le tunnel.
-- Connexion au lancement (connexion rapide ou dernier lieu), notifications, lieux virtuels masquables, raccourcis bureau et menu Démarrer modifiables à tout moment.
-- Favoris, lieux récents, filtre P2P, démarrage avec Windows (réduit ou non), icône dans la zone de notification, thème clair, sombre ou celui du système, en français, anglais, allemand, espagnol, italien et portugais du Brésil (la langue de Windows par défaut).
+- Connexion au lancement (connexion rapide ou dernier lieu), lieu préféré pour la connexion rapide, notification à chaque connexion ou coupure, lieux virtuels masquables, raccourcis bureau et menu Démarrer modifiables à tout moment.
+- Favoris, lieux récents, filtre P2P, démarrage avec Windows (réduit ou non), icône dans la zone de notification avec favoris, lieux récents et changement de serveur, thème clair, sombre ou celui du système, en français, anglais, allemand, espagnol, italien et portugais du Brésil (la langue de Windows par défaut).
 - Mises à jour : l'app propose chaque nouvelle version avec ses changements et montre les nouveautés une fois à jour. Sous Windows, elle l'installe elle-même après avoir vérifié sa signature ; sous Linux, elle donne le lien du paquet. Désactivable.
 - Aucune télémétrie. Les appels réseau vont à l'API NordVPN (liste des serveurs, recommandations, ta clé WireGuard, ton IP publique) et, sauf si tu désactives la vérification des mises à jour, à GitHub (le `latest.json` des releases de ce dépôt, puis l'installeur).
 
@@ -36,9 +36,9 @@ L'app officielle NordVPN n'est pas nécessaire. Elle peut rester installée : Fa
    ```
 
 3. Lance-le. Les binaires ne sont pas encore signés : Windows SmartScreen peut avertir d'un éditeur inconnu. Choisis **Informations complémentaires**, puis **Exécuter quand même**. Windows demande ensuite les droits administrateur, pour le service.
-4. Colle ton jeton d'accès sur le premier écran.
+4. Clique sur **Ouvrir Nord Account**, génère un jeton d'accès et copie-le : Farline le récupère. Tu peux aussi le coller.
 
-Le jeton est gardé dans le Gestionnaire d'identifiants de Windows, pour ton compte Windows seulement. **Réglages > Oublier le jeton** l'efface du PC. Il reste valable chez Nord tant que tu ne le révoques pas dans Nord Account.
+Le jeton est gardé dans le Gestionnaire d'identifiants de Windows, pour ton compte Windows seulement. Si tu choisis **Rester connecté**, ta clé WireGuard y est gardée aussi : l'app marche encore quand le jeton expire, et révoquer le jeton chez Nord ne suffit plus à couper ce PC ([détails, en anglais](SECURITY.md#the-token-and-the-key)). **Réglages > Oublier le jeton** efface les deux du PC. Le jeton reste valable chez Nord tant que tu ne le révoques pas dans Nord Account.
 
 ## Installation sous Linux
 
@@ -51,7 +51,7 @@ sudo dnf install ./Farline-1.1.0-1.x86_64.rpm     # Fedora
 
 Le service démarre tout seul. Pour mettre à jour, c'est la même commande avec le nouveau paquet ; une connexion en cours y survit.
 
-- Le jeton est gardé dans le trousseau du système (GNOME Keyring ou KWallet), qui doit être installé et déverrouillé.
+- Le jeton (et la clé) sont gardés dans le trousseau du système (GNOME Keyring ou KWallet), qui doit être installé et déverrouillé.
 - Sous GNOME, l'icône de la zone de notification demande l'[extension AppIndicator](https://extensions.gnome.org/extension/615/appindicator-support/) (déjà présente sous Ubuntu). Sans elle, relance l'app pour retrouver sa fenêtre.
 - Avec le kill switch, les conteneurs et machines virtuelles passent par le tunnel. Pour les joindre depuis le PC, active **Accès au réseau local**.
 
@@ -59,7 +59,7 @@ Le service démarre tout seul. Pour mettre à jour, c'est la même commande avec
 
 **Linux** : `sudo apt remove farline` ou `sudo dnf remove farline`. Cela retire le tunnel, les règles de pare-feu, les réglages DNS et les données du service. Utilise d'abord **Oublier le jeton** pour l'effacer du trousseau.
 
-**Windows** : Paramètres Windows > Applications > Farline > Désinstaller. Cela retire le service, l'adaptateur réseau, les règles de pare-feu et les données du service. Pour effacer aussi le jeton, utilise d'abord **Oublier le jeton**, ou supprime l'entrée `farline/nord-access-token` dans le Gestionnaire d'identifiants (Informations d'identification Windows).
+**Windows** : Paramètres Windows > Applications > Farline > Désinstaller. Cela retire le service, l'adaptateur réseau, les règles de pare-feu et les données du service. Pour effacer aussi le jeton, utilise d'abord **Oublier le jeton**, ou supprime les entrées `farline/nord-access-token` et `farline/wireguard-key` dans le Gestionnaire d'identifiants (Informations d'identification Windows).
 
 ## Fonctionnement
 

@@ -15,8 +15,8 @@ For Windows and Linux.
 - Kill switch on by default: nothing leaves the PC outside the tunnel, IPv6 included, even while switching servers or after a tunnel crash.
 - DNS through Nord, or one or two public resolvers of your choice.
 - Optional local network access (printers, NAS, casting) while connected, with DNS kept in the tunnel.
-- Connect when the app starts (quick connect or last place), notifications, hide virtual locations, desktop and Start menu shortcuts that can be changed at any time.
-- Favourites, recent places, a P2P filter, start with Windows (in the notification area or not), tray icon, light, dark or system theme, in English, French, German, Spanish, Italian and Brazilian Portuguese (the Windows language by default).
+- Connect when the app starts (quick connect or last place), a preferred place for quick connect, a notification each time the connection is made or lost, hide virtual locations, desktop and Start menu shortcuts that can be changed at any time.
+- Favourites, recent places, a P2P filter, start with Windows (in the notification area or not), tray icon with favourites, recent places and server change, light, dark or system theme, in English, French, German, Spanish, Italian and Brazilian Portuguese (the Windows language by default).
 - Updates: the app offers each new release with its changes and shows what changed once updated. On Windows it installs it itself, after verifying its signature; on Linux it links to the package. It can be turned off.
 - No telemetry. Network calls go to the NordVPN API (server list, recommendations, your WireGuard key, your public IP) and, unless you turn update checks off, to GitHub (`latest.json` of this repository's releases, then the installer).
 
@@ -38,9 +38,9 @@ The official NordVPN app is not needed. It can stay installed: Farline only refu
    ```
 
 3. Run it. The binaries are not signed yet, so Windows SmartScreen may warn about an unknown publisher: choose **More info**, then **Run anyway**. Windows then asks for administrator rights, for the service.
-4. Paste your access token on the first screen.
+4. Click **Open Nord Account**, generate an access token and copy it: Farline picks it up. You can also paste it.
 
-The token is kept in the Windows Credential Manager, for your Windows account only. **Settings > Forget the token** erases it from the PC. It stays valid at Nord until you revoke it in Nord Account.
+The token is kept in the Windows Credential Manager, for your Windows account only. If you choose **Stay signed in**, your WireGuard key is kept there too: the app goes on working when the token expires, and revoking the token at Nord is not enough to cut the PC off ([details](SECURITY.md#the-token-and-the-key)). **Settings > Forget the token** erases both from the PC. The token stays valid at Nord until you revoke it in Nord Account.
 
 ## Install on Linux
 
@@ -53,7 +53,7 @@ sudo dnf install ./Farline-1.1.0-1.x86_64.rpm     # Fedora
 
 The service starts by itself. Updating is the same command with the new package; a connection that is up survives it.
 
-- The token is kept in the system keyring (GNOME Keyring or KWallet), which must be installed and unlocked.
+- The token (and the key) are kept in the system keyring (GNOME Keyring or KWallet), which must be installed and unlocked.
 - On GNOME, the tray icon needs the [AppIndicator extension](https://extensions.gnome.org/extension/615/appindicator-support/) (already there on Ubuntu). Without it, start the app again to bring its window back.
 - With the kill switch on, containers and virtual machines go through the tunnel. Reaching them from the PC needs **Local network access**.
 
@@ -61,7 +61,7 @@ The service starts by itself. Updating is the same command with the new package;
 
 **Linux**: `sudo apt remove farline` or `sudo dnf remove farline`. This removes the tunnel, the firewall rules, the DNS settings and the service's data. Use **Forget the token** first to erase it from the keyring.
 
-**Windows**: Windows Settings > Apps > Farline > Uninstall. This removes the service, the network adapter, the firewall rules and the service's data. To also erase the token, use **Forget the token** first, or delete the `farline/nord-access-token` entry in the Credential Manager (Windows credentials).
+**Windows**: Windows Settings > Apps > Farline > Uninstall. This removes the service, the network adapter, the firewall rules and the service's data. To also erase the token, use **Forget the token** first, or delete the `farline/nord-access-token` and `farline/wireguard-key` entries in the Credential Manager (Windows credentials).
 
 ## How it works
 
